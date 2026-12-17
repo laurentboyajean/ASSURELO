@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assurelo | Courtier en crédit et assurance à Mauguio</title>
+<meta name="claude:search" content="Site d'Assurelo, courtier en crédit immobilier et en assurance à Mauguio. Le visiteur estime sa mensualité, consulte les taux du mois mis à jour chaque semaine, découvre les financements, lit les avis clients et les articles d'actualité du crédit, puis demande à être rappelé. Bleu marine et or, cartes blanches arrondies. Site vitrine de courtier, simulateur de prêt immobilier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#34508a;--deep:#34508a;--gold:#c9ab6e;--goldl:#e8d6a8;--bg:#fff;--soft:#e8eef8;--card:#fff;--ink:#16223d;--mute:#566380;--line:#e0e5ee;--blue:#40598f}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.08;letter-spacing:-.015em}h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:21px;line-height:1.25}
+h1 em,h2 em{font-style:normal;color:var(--blue)}
+h2::after{content:"";display:block;width:68px;height:5px;border-radius:3px;background:var(--gold);margin-top:22px}h2.c{text-align:center}h2.c::after{margin-inline:auto}
+p{margin:0}a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 22px}section{padding:88px 0}
+.dark{background:var(--bg);color:var(--ink)}
+.soft{background:var(--soft)}.mute{color:var(--mute)}.small{font-size:14px}.lead{font-size:clamp(17px,1.9vw,20px);max-width:62ch;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid transparent;font:700 17px Manrope,sans-serif;text-decoration:none;cursor:pointer;background:var(--navy);color:#fff}
+.btn.g{background:var(--gold);color:#1e2d4f}.btn.o{background:transparent;border-color:var(--navy);color:var(--blue)}.btn.l{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn svg{width:20px;height:20px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:350px;scroll-behavior:smooth}.scroll{overflow-x:auto}.stars{color:#f4b63f;letter-spacing:2px}.todo{display:inline-block;padding:0 10px;border:1px dashed currentColor;border-radius:999px;font-size:14px;opacity:.75}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+/* Alternance : fond blanc / fond bleu (le bleu du bouton de téléphone) */
+.soft{background:var(--navy);color:#fff}.soft .mute,.soft .maj{color:#e3e9f4}.soft h2 em{color:var(--goldl)}
+.soft :is(.rc,.ic,.f,.cf,.ar,.cc,.tabs){color:var(--ink)}.soft :is(.rc,.ic,.f,.cf,.ar,.cc) .mute{color:var(--mute)}
+.soft .btn:not(.g):not(.l){background:var(--gold);color:#1e2d4f}.soft :is(.cf,.f) .btn:not(.g):not(.l){background:var(--navy);color:#fff}
+.soft .checks li::before{background:var(--gold);color:#1e2d4f}.soft .maj a{color:#fff}
+.soft .cabc,.soft .res2{background:#2a4271;box-shadow:none;border:1px solid rgba(255,255,255,.22)}
+</style>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:#090101;color:#fff;box-shadow:0 8px 24px rgba(20,34,61,.12);--L:208px;--B:44px}header.sc{--L:84px;--B:36px}
+/* en-tête : photo à gauche, logo + téléphone au centre, avis Google à droite, menu dessous */
+.hdr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px 16px;padding-block:10px 0}
+.hdr .me{justify-self:start;display:block;width:auto;height:calc(var(--L) + 32px + var(--B))}
+.tag{color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-align:center;max-width:470px;transition:font-size .25s}header.sc .tag{font-size:14px}@media(min-width:1150px){.tag{white-space:nowrap;max-width:none}}@media(max-width:1149px){header{--L:150px}.tag{max-width:330px;font-size:14px}}@media(max-width:860px){header .hg{padding:10px 16px;font-size:15px}header .hg .t b{font-size:22px}header .hg .stars{font-size:15px}header{--L:110px}.tag{max-width:250px;font-size:12.5px}.hdr .me{max-height:170px}}
+.bcol{display:grid;justify-items:center;gap:6px}.logo{display:block;text-decoration:none}.bcol .lg{display:block;width:auto;height:var(--L);transition:height .25s}
+nav{grid-column:1/-1;display:flex;justify-content:center;gap:26px;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.15);margin-top:6px}nav::-webkit-scrollbar{display:none}nav a{flex:none;text-decoration:none;font-weight:600;font-size:17px;padding:10px 0;white-space:nowrap;border-bottom:3px solid transparent}nav a:hover,nav a.on{color:var(--goldl);border-bottom-color:var(--gold)}
+.gbadge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#fff;color:#16223d;border:1px solid rgba(30,45,79,.15);border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}.gbadge span{font-weight:600;color:var(--mute)}
+.hright{justify-self:end;display:grid;justify-items:center;gap:8px}.hright .nm{font-weight:700;font-size:17px;color:#fff;text-align:center;line-height:1.2;letter-spacing:.02em}
+.hg{flex-direction:column;gap:4px;padding:16px 28px;border-radius:22px;line-height:1.2;font-size:19px}.hg .t{display:flex;align-items:center;gap:10px}.hg .t b{font-size:30px}.hg .stars{font-size:22px}header.sc .hg{padding:10px 20px;font-size:16px}header.sc .hg .t b{font-size:22px}header.sc .hg .stars{font-size:17px}
+header .btn{background:var(--gold);color:#1e2d4f;min-height:0;height:var(--B);padding:0 22px;justify-content:center;white-space:nowrap;margin:0!important;font-size:16px;transition:height .25s}header.sc .btn{font-size:15px}
+@media(max-width:640px){header{--L:76px;--B:38px}header.sc{--L:50px;--B:34px}.hdr{gap:4px 8px;padding-top:8px}header .btn{padding:0 12px;font-size:14px;gap:6px}.hg{padding:6px 10px!important;font-size:13px!important}.hg .t b{font-size:16px!important}.tag{font-size:10.5px;max-width:150px;line-height:1.25}header.sc .tag{font-size:10px}.hdr .me{max-height:112px}.hg .stars,.hg .g{display:none}.hg .t b::after{content:' ★';color:#f4b63f}nav{justify-content:flex-start;gap:22px}nav a{font-size:15px}}
+@media(max-width:380px){header .btn{font-size:13px;padding:0 9px}}
+</style>
+<header>
+  <div class="w hdr">
+    <img class="me" src="photo.png" alt="Laurent Boyajean" width="246" height="318">
+    <div class="bcol"><a class="logo" href="#top"><img class="lg" src="logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"></a>
+      <span class="tag">Laurent BOYAJEAN - courtier en crédit et assurance à Mauguio</span>
+      <a class="btn cfg-tel" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="cfg-telt">06 47 17 16 42</span></a></div>
+    <div class="hright"><a class="gbadge hg cfg-google" href="#"><span class="t"><b class="cfg-note">5,0</b><i class="stars" aria-hidden="true">★★★★★</i></span><span><span class="cfg-nbn">43</span> avis<span class="g"> Google</span></span></a></div>
+    <nav aria-label="Menu principal">
+      <a href="#financements">Financements</a><a href="#simulateurs">Simulateurs</a><a href="#methode">Méthode</a><a href="#avis">Avis</a><a href="#actualites">Actualités</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:72px 0 96px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px 56px;align-items:center}.hero .brand{grid-column:1/-1}
+.brand b{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px .55em;font-size:clamp(34px,5vw,66px);font-weight:700;line-height:1.05;color:var(--ink)}.brand .a{letter-spacing:.2em}.brand .n{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4;color:var(--mute)}
+.brand>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:10px;font-weight:600;color:var(--mute)}.brand i{font:400 clamp(30px,3.2vw,42px)/1 Allura,cursive;color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:#5fd37f}
+.hero h1{font-size:clamp(40px,5.6vw,72px);margin-top:0;line-height:1.02}
+.hero .sub{font-size:clamp(20px,2.2vw,26px);font-weight:800;margin-top:34px}.hero .sub em{font-style:normal;color:var(--blue)}
+.hero .lead{color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hmail{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:700;font-size:18px;color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.hmail svg{width:22px;height:22px;flex:none;color:var(--gold)}.hmail:hover span{text-decoration:underline}
+.stats{display:flex;flex-wrap:wrap;gap:22px 40px;margin-top:44px;align-items:center}
+.stats>div{display:grid;gap:2px}.stats b{font-size:32px;font-weight:800;line-height:1.1}.stats a,.stats span{color:var(--mute);font-size:17px}
+.stats .sep{width:1px;height:58px;background:var(--line)}.stats .orb{font-size:clamp(24px,2.4vw,30px)}.stats .orb span{font-size:inherit;color:var(--ink)}.cabc .sc em{font-size:24px!important}
+.since b{font-size:20px!important;font-weight:700!important;line-height:1.25!important}.since b em{color:var(--blue)}.since b em,.cabc .sc em{font-style:normal;font-weight:800;font-size:30px;margin-right:4px}.cabc .sc em{color:var(--goldl)}.cfg-since em{font-style:normal;font-weight:800}
+.simc{position:relative;background:var(--card);color:var(--ink);border-radius:30px;padding:34px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(20,34,61,.14)}
+.simc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;background:#f3ecdc;color:#6b5427;font-size:14px;font-weight:700}
+.simc label{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline;font-weight:700;margin-top:26px}.simc label b{font-size:26px;color:var(--blue);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--navy);height:34px;margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:var(--soft);border-radius:16px;margin-top:10px}
+.seg button{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 17px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.res1{background:var(--deep);color:#fff;border-radius:20px;padding:24px 26px;margin-top:22px}
+.res1 .r{font-size:clamp(40px,4.6vw,54px);font-weight:800;line-height:1.1;margin:10px 0 14px}.res1 .r small{font-size:17px;color:var(--goldl);margin-left:6px}
+.res1 .ln b{white-space:nowrap}.res1 .ln{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+.simc .btn{width:100%;margin-top:20px}
+.float{position:absolute;top:-26px;right:-18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 18px;box-shadow:0 12px 30px rgba(20,34,61,.14);font-size:14px;font-weight:600;line-height:1.3}
+@media(max-width:980px){.hero .w{grid-template-columns:minmax(0,1fr)}.float{right:10px}}
+@media(max-width:520px){.float{display:none}.simc{padding:24px 20px}.stats .sep{display:none}.stats{gap:18px 28px}.hero{padding:44px 0 64px}}
+</style>
+<section class="hero dark" id="top">
+  <div class="w">
+    <div class="brand"><b><span class="a">ASSURELO</span></b><span><i>Assurances &amp; Crédits</i>Courtier en crédit et assurance à Mauguio</span></div>
+    <div>
+      <h1>Votre crédit immobilier, <em>défendu auprès des banques.</em></h1>
+      <p class="sub">Un seul interlocuteur, <em>de la simulation à la signature</em></p>
+      <p class="lead">Assurelo étudie votre projet, présente votre dossier à plusieurs banques et négocie pour vous le taux, l'assurance et les frais.</p>
+      <div class="cta">
+        <a class="btn g" href="#contact">Être rappelé</a>
+        <a class="btn o cfg-tel" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="cfg-telt">06 47 17 16 42</span></a>
+      </div>
+      <a class="hmail cfg-mail1" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg><span>laurent@assurelo.fr</span></a>
+      <div class="stats">
+        <a class="cfg-google rl" href="#" style="display:grid;gap:2px;text-decoration:none;color:inherit"><b><span class="cfg-note" style="font-size:32px">5,0</span> <i class="stars" style="font-size:22px">★★★★★</i></b><span class="cfg-nbl" style="text-decoration:underline">43 avis Google</span></a>
+        <i class="sep"></i>
+        <div><b class="orb">ORIAS n°&nbsp;<span class="cfg-orias">17000527</span></b><a class="cfg-oriasl" href="#">courtier immatriculé, vérifiable sur orias.fr</a></div>
+        <i class="sep"></i>
+        <div class="since"><span>Existe depuis</span><b class="cfg-since">9 ans, 11 mois et 18 jours</b></div>
+      </div>
+    </div>
+    <div class="simc">
+      <a class="float cfg-google" href="#" style="text-decoration:none"><i class="stars">★★★★★</i><br><span class="cfg-float">5,0 sur 5, 43 avis Google</span></a>
+      <div class="top"><h3>Estimez votre mensualité</h3><span class="chip" id="h-chip">Taux de décembre 2026</span></div>
+      <label for="h-mnt">Montant à emprunter <b id="h-mntv">250 000 €</b></label>
+      <input id="h-mnt" type="range" min="50000" max="800000" step="5000" value="250000">
+      <div style="font-weight:700;margin-top:22px">Durée du prêt</div>
+      <div class="seg" id="h-dur" role="group" aria-label="Durée du prêt"><button type="button" data-d="15" aria-pressed="false">15 ans</button><button type="button" data-d="20" aria-pressed="true">20 ans</button><button type="button" data-d="25" aria-pressed="false">25 ans</button></div>
+      <div class="res1" aria-live="polite">
+        <div style="font-weight:700;font-size:19px">Mensualité estimée</div>
+        <div class="small" id="h-tx">au taux nominal moyen de 3,80 %</div>
+        <div class="r" id="h-res">1 489 €<small>/mois</small></div>
+        <div class="ln"><span>Coût total des intérêts</span><b id="h-int">107 296 €</b></div>
+      </div>
+      <a class="btn" href="#simulateurs">Affiner ma simulation</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.strip{background:var(--goldl);color:#1e2d4f;overflow:hidden;padding:22px 0}
+.strip div{display:flex;gap:44px;width:max-content;animation:mq 46s linear infinite;font-weight:800;font-size:clamp(18px,2vw,24px);white-space:nowrap}
+.strip span::after{content:"✦";margin-left:44px;font-size:14px;vertical-align:middle;color:var(--navy)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+<style>
+.tx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:44px;align-items:start}
+.tx .lead{font-size:17px}
+.rate3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rc{background:var(--card);border-radius:24px;padding:30px;border-top:8px solid var(--navy);box-shadow:0 18px 40px rgba(20,34,61,.08)}
+.rc:nth-child(2){border-top-color:var(--gold)}
+.rc .d{font-weight:700;color:var(--mute)}.rc .chip{font-size:13px}.rc .v{white-space:nowrap;font-size:clamp(38px,3.7vw,56px);font-weight:800;line-height:1.1;margin:10px 0 18px;letter-spacing:-.02em}
+.rc .chip{background:#e8edf7;color:var(--blue)}
+.info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.ic{background:var(--card);border-radius:22px;padding:24px 26px;border:1px solid var(--line)}
+.ic .k{font-size:36px;font-weight:800;line-height:1.15;margin:6px 0}.ic .k small{display:block;font-size:15px;font-weight:700;color:var(--gold);margin-top:2px}
+.ic summary{cursor:pointer;font-weight:700;color:var(--blue);margin-top:10px;min-height:32px}
+.ic table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.ic td{padding:6px 0;border-bottom:1px solid var(--line)}.ic td:last-child{text-align:right;font-weight:800}
+.ic .src,.maj{font-size:13px;color:var(--mute)}.ic .src a,.maj a{color:inherit}
+.maj{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 18px}
+@media(max-width:980px){.tx{grid-template-columns:minmax(0,1fr)}.info3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.rate3{grid-template-columns:minmax(0,1fr)}.rc{padding:22px 24px}}
+</style>
+<section class="soft" id="taux">
+  <div class="w tx">
+    <div>
+      <h2 id="tx-h">Les taux de <em>décembre 2026</em></h2>
+      <p class="lead mute" id="tx-lib"></p>
+    </div>
+    <div>
+      <div class="rate3" id="rate3"></div>
+      <div class="info3">
+        <div class="ic"><div class="small mute">Taux moyen des prêts accordés</div><div class="k" id="i-moy"></div><div class="small" id="i-moyl"></div><div class="src" id="i-moys"></div></div>
+        <div class="ic"><div class="small mute">Taux d'usure, prêts de 20 ans et plus</div><div class="k" id="i-us"></div><div class="small">Le TAEG, assurance et frais compris, ne peut pas le dépasser.</div>
+          <details><summary>Voir tous les plafonds</summary><table><tbody id="i-ust"></tbody></table></details><div class="src" id="i-uss"></div></div>
+        <div class="ic"><div class="small mute">Taux de dépôt de la BCE</div><div class="k" id="i-bce"></div><div class="small" id="i-bcel"></div><div class="src" id="i-bces"></div></div>
+      </div>
+      <div class="maj" id="maj"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:52px}
+.fc{border:1px solid var(--line);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.ico{width:66px;height:66px;border-radius:18px;background:var(--navy);display:grid;place-items:center;box-shadow:0 10px 22px rgba(43,65,112,.25);margin-bottom:8px}
+.ico.g{background:var(--gold)}.ico svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ico.g svg{stroke:#1e2d4f}
+.fc p{color:var(--mute)}.fc .go{margin-top:auto;padding-top:12px;font-weight:800;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.go i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e8edf7;font-style:normal}
+.fc.cta2{background:var(--navy);color:#fff;border:0;justify-content:center}.fc.cta2 p{color:#e3e9f4}.fc.cta2 h3{font-size:30px}.fc.cta2 .btn{align-self:flex-start;margin-top:12px}
+@media(max-width:1000px){.fin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.fin{grid-template-columns:minmax(0,1fr)}.fc{padding:28px}}
+</style>
+<section id="financements">
+  <div class="w">
+    <h2>Un financement adapté à <em>chaque projet</em></h2>
+    <p class="lead mute">Acheter, investir ou revoir un crédit en cours : nous recherchons la solution la moins coûteuse sur toute la durée de votre prêt.</p>
+    <div class="fin" id="fin"></div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:40px;width:fit-content;max-width:100%}
+.tabs button{min-height:48px;padding:0 20px;border:0;border-radius:13px;background:transparent;color:var(--ink);font:700 16px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:26px;align-items:start}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:var(--card);border-radius:26px;padding:30px;border:1px solid var(--line)}
+label.i{display:grid;gap:8px;font-weight:700;font-size:15px}
+input:not([type=range]),select,textarea{font:500 16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:54px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.res2{background:var(--deep);color:#fff;border-radius:26px;padding:32px}
+.res2 .r{display:inline-block;font-size:clamp(38px,4.6vw,56px);font-weight:800;line-height:1.1;color:var(--goldl);margin:8px 0 22px}
+.res2 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;margin:0}.res2 dt{color:#e3e9f4}.res2 dd{margin:0;font-weight:800;text-align:right}
+.res2 .warn{font-size:13px;color:#d9e1ee;margin-top:22px}.res2 .alert{margin-top:16px;font-weight:700;color:var(--goldl)}
+.res2 .btn{margin-top:22px}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.f{grid-template-columns:minmax(0,1fr);padding:22px}}
+</style>
+<section class="soft" id="simulateurs">
+  <div class="w">
+    <h2>Trois simulateurs pour <em>y voir clair</em></h2>
+    <p class="lead mute">Une première estimation avant notre rendez-vous, avec les taux du mois préremplis. Pour un chiffrage précis, nous étudions votre dossier.</p>
+    <div class="tabs" role="group" aria-label="Choix du simulateur">
+      <button type="button" data-m="men" aria-pressed="true">Ma mensualité</button>
+      <button type="button" data-m="cap" aria-pressed="false">Ma capacité d'emprunt</button>
+      <button type="button" data-m="ass" aria-pressed="false">Mon assurance emprunteur</button>
+    </div>
+    <div class="sim">
+      <form class="f" id="simf" onsubmit="return false">
+        <label class="i m-men m-ass">Montant emprunté (€)<input id="s-mnt" type="number" inputmode="numeric" min="0" step="1000" value="250000"></label>
+        <label class="i m-cap" hidden>Revenus nets du foyer (€/mois)<input id="s-rev" type="number" inputmode="numeric" min="0" step="50" value="3800"></label>
+        <label class="i m-cap" hidden>Crédits en cours (€/mois)<input id="s-chg" type="number" inputmode="numeric" min="0" step="10" value="0"></label>
+        <label class="i m-cap" hidden>Apport personnel (€)<input id="s-app" type="number" inputmode="numeric" min="0" step="1000" value="20000"></label>
+        <label class="i">Durée<select id="s-dur"><option value="15">15 ans</option><option value="20" selected>20 ans</option><option value="25">25 ans</option></select></label>
+        <label class="i m-men m-cap">Taux du prêt (%)<input id="s-tx" type="number" inputmode="decimal" min="0" max="15" step="0.01" value="3.80"></label>
+        <label class="i m-men m-cap">Assurance (% par an)<input id="s-ass" type="number" inputmode="decimal" min="0" max="2" step="0.01" value="0.30"></label>
+        <label class="i m-ass" hidden>Assurance de la banque (% par an)<input id="s-ab" type="number" inputmode="decimal" min="0" max="2" step="0.01" value="0.34"></label>
+        <label class="i m-ass" hidden>Assurance déléguée (% par an)<input id="s-ad" type="number" inputmode="decimal" min="0" max="2" step="0.01" value="0.12"></label>
+        <p class="small mute" style="grid-column:1/-1" id="s-note"></p>
+      </form>
+      <div class="res2" aria-live="polite">
+        <div id="r-lib">Votre mensualité, assurance comprise</div>
+        <div class="r" id="r-main">—</div>
+        <dl id="r-dl"></dl>
+        <p class="alert" id="r-alert"></p>
+        <p class="warn" id="r-warn"></p>
+        <a class="btn g" href="#contact">Faire étudier mon dossier</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:52px;position:relative}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:34px 30px;position:relative}
+.st b{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--gold);color:#1e2d4f;font-size:28px;font-weight:800;margin-bottom:24px;position:relative;z-index:1}
+.st::before{content:"";position:absolute;left:110px;right:-30px;top:69px;border-top:2px dashed #c3cde0}.st:last-child::before{display:none}
+.st p{color:var(--mute);margin-top:12px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st::before{display:none}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="dark" id="methode">
+  <div class="w">
+    <h2>Quatre étapes, <em>un seul interlocuteur</em></h2>
+    <p class="lead mute">Du premier appel à la remise des clés, vous savez toujours où en est votre dossier.</p>
+    <div class="steps">
+      <div class="st"><b>1</b><h3>On fait le point</h3><p>Au cabinet, par téléphone ou en visio : votre projet, vos revenus, vos charges et votre apport.</p></div>
+      <div class="st"><b>2</b><h3>Nous montons le dossier</h3><p>Nous réunissons les pièces et présentons votre situation sous son meilleur jour.</p></div>
+      <div class="st"><b>3</b><h3>Les banques sont mises en concurrence</h3><p>Nous négocions le taux, l'assurance emprunteur, les frais de dossier et la garantie.</p></div>
+      <div class="st"><b>4</b><h3>Vous signez</h3><p>Vous choisissez l'offre qui vous convient ; nous restons à vos côtés jusque chez le notaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cab .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.cabc{background:var(--navy);color:#fff;border-radius:34px;padding:52px;box-shadow:0 30px 60px rgba(20,34,61,.2)}
+.cabc img{height:auto;display:block}.cabtop{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.cabtop .mef{margin:0;flex:none;display:grid;justify-items:center;gap:10px}.cabtop .me{width:150px}.cabtop figcaption{font-weight:800;font-size:18px;color:#fff;letter-spacing:.02em;white-space:nowrap}.cabtop .lg{flex:1 1 180px;max-width:300px;width:100%;border-radius:12px;background:#090101}
+.cabc .n{font-size:64px;font-weight:800;line-height:1;margin-top:30px}.cabc .n i{font-size:30px;margin-left:12px;font-style:normal}
+.cabc a,.cabc p{display:block;font-size:19px;margin-top:14px;color:#e3e9f4}.cabc .sc{border-top:1px solid rgba(255,255,255,.2);padding-top:16px;margin-top:20px}
+.checks{list-style:none;padding:0;margin:30px 0 34px;display:grid;gap:16px}
+.checks li{display:flex;gap:16px;align-items:flex-start;font-weight:600;font-size:18px}
+.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:16px;margin-top:-2px}
+.cab p.mute+p.mute{margin-top:16px}
+@media(max-width:940px){.cab .w{grid-template-columns:minmax(0,1fr);gap:40px}.cabc{padding:36px}}
+</style>
+<section class="cab soft">
+  <div class="w">
+    <div class="cabc">
+      <div class="cabtop"><figure class="mef"><img class="me" src="photo.png" alt="Laurent Boyajean, courtier Assurelo" width="246" height="318"><figcaption>Laurent BOYAJEAN</figcaption></figure><img class="lg" src="logo.png" alt="Logo Assurelo, assurances et crédits" width="518" height="274"></div>
+      <a class="n cfg-google" href="#" style="text-decoration:none;color:#fff"><span class="cfg-note">5,0</span><i class="stars">★★★★★</i></a>
+      <a class="cfg-google cfg-nbl2" href="#">43 avis sur Google</a>
+      <p class="cfg-adr">137 rue Madeleine Brès, 34130 Mauguio</p>
+      <a class="cfg-mail1" href="#" style="overflow-wrap:anywhere">laurent@assurelo.fr</a>
+      <p>ORIAS n°&nbsp;<b class="cfg-orias">17000527</b> · SIREN <span class="cfg-siren">824 134 373</span></p>
+      <p class="sc">Existe depuis <span class="cfg-since">9 ans, 11 mois et 18 jours</span></p>
+    </div>
+    <div>
+      <h2>Assurelo, <em>votre courtier à Mauguio</em></h2>
+      <p class="lead mute">Le cabinet vous reçoit au 137 rue Madeleine Brès. Notre métier : porter votre dossier auprès des banques et des assureurs, et vous obtenir les meilleures conditions possibles.</p>
+      <p class="mute" style="margin-top:16px;font-size:18px">Vous n'avez pas à multiplier les rendez-vous en agence ni à comparer seul des offres difficiles à lire. Nous faisons ce travail, nous vous expliquons chaque proposition, et c'est vous qui décidez.</p>
+      <ul class="checks">
+        <li>Un interlocuteur unique, du premier appel à la signature chez le notaire</li>
+        <li>Votre dossier présenté à plusieurs banques, pour comparer de vraies offres</li>
+        <li>Salariés, fonctionnaires, indépendants, premiers achats : tous les profils sont étudiés</li>
+        <li>Un suivi au cabinet, par téléphone, par e-mail ou en visio</li>
+      </ul>
+      <a class="btn" href="#contact">Prendre rendez-vous</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.banks{background:#090101;color:#fff;padding:44px 0 30px}
+.banks .bt{text-align:center;font-weight:700;font-size:clamp(17px,1.8vw,20px);color:var(--goldl)}
+.bk{overflow:hidden;margin:22px 0 18px}
+.bk div{display:flex;gap:56px;width:max-content;animation:mq 70s linear infinite;font-weight:800;font-size:clamp(20px,2.2vw,28px);white-space:nowrap}
+.bk:hover div{animation-play-state:paused}
+.bk span::after{content:"✦";margin-left:56px;color:var(--gold);font-size:14px;vertical-align:middle}
+.banks .bn{text-align:center;font-size:13px;color:#a9b3c7;max-width:none}
+@media (prefers-reduced-motion:reduce){.bk div{flex-wrap:wrap;width:auto;justify-content:center;gap:12px 40px;padding:0 22px}}
+</style>
+<section class="banks" aria-label="Établissements ayant financé nos clients">
+  <div class="w"><p class="bt">Nos clients ont déjà obtenu leur financement auprès de</p></div>
+  <div class="bk"><div id="banks"></div></div>
+  <div class="w"><p class="bn">Liste non exhaustive d'établissements ayant déjà financé des clients du cabinet. Elle ne signifie pas un partenariat ou une convention avec ces établissements.</p></div>
+</section>
+
+<style>
+.avh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:40px}
+.avh .n{display:flex;align-items:center;gap:20px}.avh .n b{font-size:76px;font-weight:800;line-height:1}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:min(400px,84vw);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 22px 30px;scrollbar-width:none;max-width:1284px;margin:0 auto}
+.car::-webkit-scrollbar{display:none}
+.rv{scroll-snap-align:start;background:var(--card);border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:16px;box-shadow:0 16px 40px rgba(20,34,61,.08);border:1px solid var(--line)}
+.rv q{font-size:20px;font-weight:700;line-height:1.4;quotes:"« " " »"}
+.rv .who{margin-top:auto;display:flex;align-items:center;gap:14px}
+.rv .av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;font-size:19px;flex:none}
+.rv:nth-child(3n+2) .av{background:var(--gold);color:#1e2d4f}
+.rv .who small{display:block;color:var(--mute);font-size:14px}
+.carnav{display:flex;gap:10px;justify-content:flex-end}
+.carnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section id="avis" style="padding-bottom:64px">
+  <div class="w">
+    <h2>Ce que disent <em>nos clients</em></h2>
+    <div class="avh">
+      <a class="n cfg-google" href="#" style="text-decoration:none;color:inherit"><b class="cfg-note">5,0</b><div><i class="stars" style="font-size:30px;font-style:normal">★★★★★</i><div class="mute cfg-nbl3" style="text-decoration:underline">43 avis sur Google</div></div></a>
+      <div class="cta" style="margin:0"><a class="btn cfg-google cfg-nbl4" href="#">Lire les 43 avis sur Google</a><a class="btn l cfg-review" href="#">Laisser un avis</a></div>
+    </div>
+  </div>
+  <div class="car" id="car" tabindex="0" aria-label="Avis clients"></div>
+  <div class="w"><div class="carnav"><span class="small mute" style="margin-right:auto;align-self:center">Extraits d'avis publiés sur la fiche Google du cabinet.</span><button type="button" id="c-prev" aria-label="Avis précédents">←</button><button type="button" id="c-next" aria-label="Avis suivants">→</button></div></div>
+</section>
+
+<style>
+.ach{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:52px}
+.ar{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(20,34,61,.07)}
+.ar .il{background:#4a639b;aspect-ratio:16/9;position:relative;overflow:hidden}
+.il svg{position:absolute;inset:0;width:100%;height:100%}
+.ar .bd{padding:28px 32px 32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:var(--mute);font-size:15px;font-weight:600}
+.meta .chip{background:#e8edf7;color:var(--blue)}
+.ar h3{font-size:24px}.ar p{color:var(--mute)}
+.ar button.go{margin-top:auto;padding:12px 0 0;border:0;background:none;font:800 17px Manrope,sans-serif;color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;gap:10px;align-self:flex-start}
+@media(max-width:1000px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.arts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="soft" id="actualites">
+  <div class="w">
+    <div class="ach">
+      <div><h2>Les actualités <em>du crédit</em></h2>
+      <p class="lead mute">Taux, plafonds, assurance : ce qui change pour votre projet, expliqué simplement. Nouveaux articles chaque semaine.</p></div>
+    </div>
+    <div class="arts" id="arts"></div>
+  </div>
+</section>
+
+<style>
+.reader{position:fixed;inset:0;z-index:50;background:rgba(10,18,36,.6);display:grid;place-items:start center;overflow-y:auto;padding:28px 14px}
+.rd{background:var(--card);color:var(--ink);border-radius:28px;max-width:780px;width:100%;overflow:hidden;position:relative}
+.rd .il{background:#4a639b;aspect-ratio:16/7;position:relative}
+.rd .bd{padding:34px clamp(22px,5vw,52px) 44px;display:grid;gap:18px}
+.rd h2{font-size:clamp(28px,3.6vw,38px)}.rd h2::after{margin-top:16px}
+.rd .chapo{font-size:20px;font-weight:700}.rd .bd>p{font-size:18px;line-height:1.7}
+.rd .srcs{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}.rd .srcs a{display:block;margin-top:6px;color:var(--blue)}
+.rd .x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#16223d;font-size:26px;cursor:pointer;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+</style>
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rd-t">
+  <article class="rd"><button class="x" type="button" id="rd-x" aria-label="Fermer l'article">×</button><div class="il" id="rd-il"></div>
+    <div class="bd"><div class="meta" id="rd-meta"></div><h2 id="rd-t"></h2><p class="chapo" id="rd-c"></p><div id="rd-body" style="display:grid;gap:16px;font-size:18px;line-height:1.7"></div><div class="srcs" id="rd-s"></div><a class="btn" href="#contact" id="rd-cta" style="justify-self:start">Parler de mon projet</a></div>
+  </article>
+</div>
+
+<style>
+.faq{max-width:1000px;margin:52px auto 0;display:grid;gap:18px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:0 34px}
+.faq details[open]{border-color:var(--blue);box-shadow:0 14px 34px rgba(20,34,61,.08)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:88px;font-weight:800;font-size:20px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1e2d4f;font-size:24px;font-weight:700}
+.faq details[open] summary::after{content:"−";background:var(--navy);color:#fff}
+.faq details p{color:var(--mute);font-size:18px;padding-bottom:28px;margin-top:-6px}
+@media(max-width:560px){.faq details{padding:0 20px}.faq summary{font-size:18px;min-height:76px}}
+</style>
+<section id="faq">
+  <div class="w">
+    <h2 class="c">Vos questions <em>avant de vous lancer</em></h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<style>
+#contact .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.cc{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 28px;margin-top:24px;text-decoration:none}
+.cc .gi{flex:none;width:70px;height:70px;border-radius:18px;background:var(--gold);display:grid;place-items:center}.cc .gi svg{width:30px;height:30px;fill:#1e2d4f}
+.cc b{display:block;font-size:22px;color:var(--ink)}.cc span{color:var(--mute)}.cc a{color:var(--blue)}
+.cf{background:var(--card);color:var(--ink);border-radius:34px;padding:44px;display:grid;gap:18px;border:1px solid var(--line);box-shadow:0 24px 50px rgba(20,34,61,.1)}
+.cf h3{font-size:30px}.cf .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cf .btn{width:100%}
+.dark .cf .mute{color:var(--mute)}#cf-out{display:none;gap:12px;border-top:1px solid var(--line);padding-top:18px}#cf-out.on{display:grid}
+#cf-out pre{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:16px;font:500 15px/1.5 Manrope,sans-serif;margin:0}
+@media(max-width:940px){#contact .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cf{padding:26px 20px}.cf .two{grid-template-columns:minmax(0,1fr)}.cc{padding:20px}}
+</style>
+<section class="dark soft" id="contact">
+  <div class="w">
+    <div>
+      <h2>Parlons de <em>votre projet</em></h2>
+      <p class="lead mute">Un premier échange suffit pour savoir ce que vous pouvez emprunter et quel taux viser.</p>
+      <a class="cc cfg-tel" href="#"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b class="cfg-telt">06 47 17 16 42</b><span class="cfg-hor">Lundi au vendredi 9h–19h30, samedi 9h–12h30</span></span></a>
+      <div class="cc"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span><b class="cfg-adr">137 rue Madeleine Brès, 34130 Mauguio</b><a class="cfg-iti" href="#">Voir l'itinéraire</a></span></div>
+      <div class="cc"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></span><span><b>E-mail</b><span class="cfg-mails"></span></span></div>
+    </div>
+    <form class="cf" id="cf">
+      <h3>Demander à être rappelé</h3>
+      <div class="two"><label class="i">Nom et prénom<input id="c-nom" required autocomplete="name"></label><label class="i">Téléphone<input id="c-tel" type="tel" required autocomplete="tel"></label></div>
+      <label class="i">E-mail<input id="c-mail" type="email" autocomplete="email"></label>
+      <div class="two">
+        <label class="i">Votre projet<select id="c-proj"><option>Achat de résidence principale</option><option>Investissement locatif</option><option>Renégociation ou rachat de prêt</option><option>Regroupement de crédits</option><option>Assurance emprunteur</option><option>Autre demande</option></select></label>
+        <label class="i">Quand vous rappeler ?<select id="c-quand"><option>Dès que possible</option><option>En matinée</option><option>Entre midi et deux</option><option>L'après-midi</option><option>En fin de journée</option><option>Le samedi matin</option></select></label>
+      </div>
+      <label class="i">Un mot sur votre projet<textarea id="c-msg" placeholder="Bien repéré, compromis signé, budget envisagé…"></textarea></label>
+      <button class="btn" type="submit">Demander à être rappelé</button>
+      <p class="small mute">Vos coordonnées servent uniquement à vous recontacter au sujet de votre projet.</p>
+      <div id="cf-out" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy);color:#e3e9f4;padding:64px 0 40px;border-top:5px solid var(--gold)}
+.fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:44px}
+.fg img{width:260px;height:auto;border-radius:10px;display:block;background:#090101}
+.fg h4{color:#fff;font-size:20px;margin:0 0 16px}.fg a{color:#e3e9f4;text-decoration:none;display:block;margin-bottom:10px}.fg a:hover{color:#fff}
+.fg .gbadge{display:inline-flex;background:#fff;color:#16223d;border:0;margin-top:22px}.fg .gbadge span{color:#566380}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:48px;padding-top:28px;font-size:14px;display:grid;gap:12px}.legal p{max-width:120ch}.legal a{color:#fff}
+.legal .todo{opacity:.8}
+.call{position:fixed;right:20px;bottom:20px;z-index:40;width:64px;height:64px;border-radius:50%;background:var(--navy);display:grid;place-items:center;box-shadow:0 10px 28px rgba(8,16,36,.4);border:3px solid rgba(255,255,255,.7)}
+.call svg{width:28px;height:28px;fill:#fff}
+@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+  <div class="w">
+    <div class="fg">
+      <div><img src="logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"><p style="margin-top:20px">Courtier en crédit et en assurance à Mauguio.<br>Des projets accompagnés à Mauguio et dans ses environs.</p>
+        <a class="gbadge cfg-google" href="#"><b class="cfg-note">5,0</b><i class="stars" aria-hidden="true">★★★★★</i><span class="cfg-nb">43 avis Google</span></a></div>
+      <div><h4>Le cabinet</h4><a href="#financements">Financements</a><a href="#simulateurs">Simulateurs de crédit</a><a href="#methode">Méthode</a><a href="#avis">Avis clients</a><a href="#actualites">Actualités</a><a href="#legal">Mentions légales</a></div>
+      <div><h4>Contact</h4><a class="cfg-tel cfg-telt" href="#">06 47 17 16 42</a><span class="cfg-mails"></span><a class="cfg-iti cfg-adr" href="#">137 rue Madeleine Brès, 34130 Mauguio</a><p class="cfg-hor" style="margin-bottom:10px">Lundi au vendredi 9h–19h30, samedi 9h–12h30</p><a class="cfg-google" href="#">Fiche Google</a><p style="margin-top:6px">ORIAS n°&nbsp;<span class="cfg-orias">17000527</span><br>Existe depuis <span class="cfg-since">9 ans, 11 mois et 18 jours</span></p></div>
+    </div>
+    <div class="legal" id="legal"></div>
+  </div>
+</footer>
+<a class="call cfg-tel" href="#" aria-label="Appeler le cabinet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+
+<script>
+{
+/* ——— Coordonnées du cabinet ——— */
+const CONFIG = {
+  nom: "Assurelo assurances et crédits",
+  tel: "06 47 17 16 42",
+  adresse: "137 rue Madeleine Brès, 34130 Mauguio",
+  horaires: "Lundi au vendredi 9h–19h30, samedi 9h–12h30",
+  email: "laurent@assurelo.fr",
+  email2: "contact@assurelo.fr",
+  note: "5,0", avis: 43,
+  orias: "17000527", siren: "824 134 373", mediateur: "ANM Conso (crédit) et La Médiation de l'Assurance (assurance), via ENDYA", hebergeur: "",
+  reclamations: "reclamations@assurelo.fr",
+  exploitant: "Laurent Boyajean, entrepreneur individuel",
+  depuis: "2016-12-28", /* indépendant depuis le 28 décembre 2016 */
+  statut: "Courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA)",
+  laisserAvis: "https://g.page/r/CbnuwaUmYqc7EBM/review",
+  google: "https://www.google.com/maps/search/?api=1&query=Assurelo+137+rue+Madeleine+Br%C3%A8s+34130+Mauguio",
+  itineraire: "https://www.google.com/maps/dir/?api=1&destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio"
+};
+const SERVICES = [
+  {t: "Achat de résidence principale", p: "Premier achat ou nouveau projet : étude de votre capacité, recherche du meilleur taux et des prêts aidés (PTZ, Action Logement) quand vous y avez droit.", i: "M4 11 12 4l8 7M7 9.5V20h10V9.5M10 20v-5h4v5", proj: "Achat de résidence principale"},
+  {t: "Investissement locatif", p: "Un montage pensé pour la rentabilité : durée, différé, assurance et prise en compte des loyers futurs par la banque.", i: "M5 21V4h10v17M15 9h4v12M8 8h2M8 12h2M8 16h2M18 13h0M18 17h0", g: 1, proj: "Investissement locatif"},
+  {t: "Renégociation et rachat de prêt", p: "Votre prêt a été signé à un taux élevé ? Nous chiffrons le gain réel, frais compris, avant toute démarche.", i: "M4 8h14l-3-3M20 16H6l3 3", proj: "Renégociation ou rachat de prêt"},
+  {t: "Regroupement de crédits", p: "Plusieurs crédits réunis en un seul, avec une mensualité adaptée à votre budget. Allonger la durée réduit la mensualité mais augmente le coût total.", i: "M5 5v6a7 7 0 0 0 14 0V5M12 18v3M9 21h6", proj: "Regroupement de crédits"},
+  {t: "Assurance emprunteur", p: "Vous pouvez changer d'assurance de prêt à tout moment. Sur la durée d'un crédit, l'économie se chiffre souvent en milliers d'euros.", i: "M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6zM9 12l2 2 4-4", g: 1, proj: "Assurance emprunteur"}
+];
+const BANKS = ["La Banque Postale", "CIC", "Société Générale", "Banque Populaire", "Crédit Agricole", "LCL", "Dupuy de Parseval", "Crédit Mutuel", "Caisse d'Épargne", "BNP Paribas", "CFCAL", "My Money Bank", "Crédit Lift", "Créatis", "Sygma", "CGI Finance", "Crédit Municipal de Toulon", "Bank B", "Arkéa Financements"];
+const STRIP = ["Rachat de prêt", "Regroupement de crédits", "Assurance emprunteur", "Prêt à taux zéro", "Premier achat", "Achat dans le neuf", "Crédit immobilier", "Investissement locatif"];
+const AVIS = [
+  ["Virginie F.", "Son accompagnement a abouti à l'achat de notre nouvelle maison !"],
+  ["Salomé M.", "Les informations et les conseils sont toujours au plus justes."],
+  ["Vincent M.", "Ton professionnalisme, l'écoute du client et ses projets"],
+  ["Laurence B.", "Très réactif, prix très intéressants et suivi assuré"],
+  ["Laurine B.", "C'est la deuxième fois que nous faisons appel à Mr Boyajean"],
+  ["David F.", "À l'écoute, réactif et très efficace"],
+  ["Patrice R.", "Sérieux et professionnalisme pour trouver la meilleure solution à ma situation"]
+];
+const FAQ = [
+  ["Combien coûte un courtier en crédit ?", "Nos honoraires vous sont présentés par écrit dès le départ, dans la convention que nous signons ensemble. La loi est protectrice : aucune somme ne peut vous être demandée avant l'obtention de votre prêt. Si le financement n'aboutit pas, vous ne nous devez rien."],
+  ["Combien puis-je emprunter ?", "Les banques limitent en général le taux d'endettement à 35 % de vos revenus nets, assurance comprise, sur 25 ans au plus (27 ans pour certains achats dans le neuf). Le reste à vivre, la stabilité des revenus et l'apport comptent aussi. Notre simulateur donne un premier ordre de grandeur."],
+  ["Ma banque a refusé mon dossier, est-ce terminé ?", "Non. Chaque banque a ses propres critères et ses priorités du moment. Un dossier refusé par l'une peut être accepté par une autre, parfois avec un montage différent : durée, apport, assurance ou garantie."],
+  ["Quel apport faut-il pour acheter ?", "Les banques demandent le plus souvent un apport couvrant au moins les frais de notaire et de garantie, soit environ 8 à 10 % du prix dans l'ancien. Un financement avec peu d'apport reste possible pour certains profils, notamment les jeunes actifs aux revenus solides."],
+  ["Faut-il renégocier son crédit en ce moment ?", "Avec des taux en hausse, la renégociation du taux intéresse surtout les prêts signés à un taux nettement supérieur au marché actuel. Changer d'assurance emprunteur, en revanche, est possible à tout moment et souvent rentable. Nous faisons le calcul pour vous, frais compris."],
+  ["Accompagnez-vous des projets hors de Mauguio ?", "Oui. Le cabinet est à Mauguio, mais nous accompagnons des projets partout dans l'Hérault et au-delà, avec un suivi par téléphone, par e-mail ou en visio."]
+];
+
+const FALLBACK = /*FALLBACK*/{"maj":"2026-12-16","marche":{"mois":"décembre 2026","texte":"Taux nominaux moyens du marché, hors assurance, relevés début décembre 2026. Indicatifs et non contractuels.","source":"Journal de l'économie","url":"https://journaldeleconomie.fr/immobilier-les-taux-de-credit-progressent-au-quatrieme-trimestre-2026/","lignes":[{"d":15,"v":3.59,"best":3.4},{"d":20,"v":3.8,"best":3.45},{"d":25,"v":3.91,"best":3.55}]},"moyen":{"valeur":3.66,"mois":"novembre 2026","un_an":3.12,"source":"Observatoire Crédit Logement/CSA","url":"https://lobservatoire.creditlogement.fr/"},"historique":[{"mois":"nov. 2025","v":3.12},{"mois":"déc. 2025","v":3.17},{"mois":"mars 2026","v":3.23},{"mois":"sept. 2026","v":3.4},{"mois":"oct. 2026","v":3.48},{"mois":"nov. 2026","v":3.66}],"durees":{"mois":"novembre 2026","mois_prec":"octobre 2026","source":"Observatoire Crédit Logement/CSA","url":"https://lobservatoire.creditlogement.fr/","lignes":[{"d":15,"v":3.44,"prec":3.32},{"d":20,"v":3.69,"prec":3.54},{"d":25,"v":3.72,"prec":3.57}]},"usure":{"periode":"4e trimestre 2026","source":"Banque de France","url":"https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4","immo":[{"l":"Taux fixe, moins de 10 ans","v":4.09},{"l":"Taux fixe, 10 à moins de 20 ans","v":4.68},{"l":"Taux fixe, 20 ans et plus","v":5.4},{"l":"Taux variable","v":5.52},{"l":"Prêt relais","v":6.49}],"conso":[{"l":"Jusqu'à 3 000 €","v":23.6},{"l":"De 3 000 à 6 000 €","v":15.76},{"l":"Plus de 6 000 €","v":8.56}]},"bce":{"depot":2.5,"depuis":"16 septembre 2026","note":"Prochaine décision le 17 décembre 2026 : une hausse à 2,75 % est largement attendue.","url":"https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.fr.html"},"oat":null,"articles":[{"cat":"Taux","date":"2026-12-16","lecture":"3 min","titre":"Crédit immobilier : la hausse des taux s'accélère en fin d'année","chapo":"Le taux moyen des prêts accordés a pris 0,18 point en un mois. Ce que cela change pour votre projet.","corps":["D'après l'Observatoire Crédit Logement/CSA, les crédits immobiliers accordés en novembre 2026 l'ont été à 3,66 % en moyenne, hors assurance, contre 3,48 % en octobre. La hausse est deux fois plus forte que celle du mois précédent. Il y a un an, ce même taux était de 3,12 %.","Toutes les durées suivent le mouvement : 3,44 % en moyenne sur 15 ans, 3,69 % sur 20 ans et 3,72 % sur 25 ans. En décembre, les barèmes des banques montent encore, autour de 3,59 % sur 15 ans, 3,80 % sur 20 ans et 3,91 % sur 25 ans, les meilleurs profils obtenant de 3,40 % à 3,55 %.","Pour garder une mensualité supportable, les emprunteurs allongent leurs prêts : la durée moyenne atteint un record de 256 mois.","Ce qu'il faut retenir : quand les taux montent, le temps compte. Un dossier complet, présenté rapidement à plusieurs banques, permet de décrocher une proposition avant de nouvelles hausses. L'assurance emprunteur et les frais de garantie restent aussi de vrais leviers sur le coût total."],"sources":[{"nom":"MySweetimmo, d'après l'Observatoire Crédit Logement/CSA","url":"https://www.mysweetimmo.com/2026/12/05/taux-de-credit-immobilier-le-taux-moyen-grimpe-a-366-en-novembre-selon-credit-logement/"},{"nom":"Journal de l'économie","url":"https://journaldeleconomie.fr/immobilier-les-taux-de-credit-progressent-au-quatrieme-trimestre-2026/"}]},{"cat":"Banques","date":"2026-12-16","lecture":"3 min","titre":"Taux d'usure : pourquoi certains dossiers se retrouvent bloqués","chapo":"Le plafond légal du crédit monte moins vite que les taux. Les leviers pour repasser sous la barre.","corps":["Le taux d'usure est le taux maximal qu'une banque a le droit de pratiquer. La Banque de France le fixe chaque trimestre, et il s'applique au TAEG, c'est-à-dire au coût global du prêt : intérêts, assurance emprunteur, frais de dossier et de garantie compris.","Au 4e trimestre 2026, il est de 4,09 % pour les prêts à taux fixe de moins de 10 ans, 4,68 % entre 10 et 20 ans et 5,40 % à partir de 20 ans. Sur les prêts longs, il n'a gagné que 0,11 point en un trimestre, alors que les taux pratiqués par les banques ont progressé bien plus vite.","Conséquence : un dossier avec un taux correct mais une assurance chère, notamment pour un emprunteur plus âgé, peut dépasser le plafond et être refusé, même avec de bons revenus.","Plusieurs leviers existent : une assurance emprunteur externe moins chère que celle de la banque, la négociation des frais de dossier, une garantie moins coûteuse, ou un ajustement de la durée et de l'apport. Les seuils applicables au 1er janvier 2027 seront publiés par la Banque de France fin décembre."],"sources":[{"nom":"Banque de France, taux d'usure du 4e trimestre 2026","url":"https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4"},{"nom":"MySweetimmo","url":"https://www.mysweetimmo.com/2026/09/29/credit-immobilier-le-taux-dusure-passe-a-540/"}]},{"cat":"Assurance","date":"2026-12-16","lecture":"3 min","titre":"Assurance emprunteur : changer de contrat pour alléger son prêt","chapo":"Depuis la loi Lemoine, vous pouvez changer d'assurance de prêt à tout moment. Une économie souvent sous-estimée.","corps":["L'assurance emprunteur pèse lourd dans le coût d'un crédit immobilier, et elle n'a pas à être celle de votre banque. Depuis la loi Lemoine de 2022, chaque emprunteur peut résilier son contrat à tout moment, sans préavis ni frais, pour en choisir un autre.","La seule condition : le nouveau contrat doit offrir des garanties au moins équivalentes à celles exigées par la banque (décès, perte totale et irréversible d'autonomie, incapacité, invalidité). La banque étudie la demande et doit motiver un éventuel refus ; elle ne peut pas modifier le taux du prêt en contrepartie.","Avec des taux élevés, changer d'assurance permet aussi de faire baisser le TAEG, et donc de rester sous le taux d'usure. Selon votre âge et votre profil, l'écart entre le contrat de la banque et une délégation peut atteindre plusieurs milliers d'euros sur la durée du prêt.","La même loi a supprimé le questionnaire de santé pour les prêts dont la part assurée ne dépasse pas 200 000 € par personne et qui sont remboursés avant les 60 ans de l'emprunteur."],"sources":[{"nom":"ANIL : puis-je changer d'assurance emprunteur ?","url":"https://www.anil.org/parole-expert-logement-changer-assurance-emprunteur/"},{"nom":"UFC-Que Choisir","url":"https://www.quechoisir.org/conseils-assurance-emprunteur-questions-reponses-sur-la-resiliation-annuelle-n50208/"}]}]};
+
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url = u => /^https:\/\//.test(String(u || "")) ? esc(u) : "#";
+const num = (v, d = 2) => Number(v).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pc = v => num(v) + "\u00a0%";
+const eur = v => Math.round(v).toLocaleString("fr-FR") + "\u00a0€";
+const day = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"}); };
+const signed = v => (v >= 0 ? "+" : "−") + num(Math.abs(v)) + " pt";
+const todo = v => v ? esc(v) : `<span class="todo">à compléter</span>`;
+const ext = (h, t) => `<a href="${url(h)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+let DATA = FALLBACK;
+
+/* ——— Coordonnées partout dans la page ——— */
+const telHref = "tel:" + CONFIG.tel.replace(/\s/g, "");
+$$(".cfg-tel").forEach(a => a.href = telHref);
+$$(".cfg-telt").forEach(e => e.textContent = CONFIG.tel);
+$$(".cfg-google").forEach(a => { a.href = CONFIG.google; a.target = "_blank"; a.rel = "noopener"; });
+$$(".cfg-iti").forEach(a => { a.href = CONFIG.itineraire; a.target = "_blank"; a.rel = "noopener"; });
+$$(".cfg-adr").forEach(e => e.textContent = CONFIG.adresse);
+$$(".cfg-hor").forEach(e => e.textContent = CONFIG.horaires);
+$$(".cfg-note").forEach(e => e.textContent = CONFIG.note);
+$$(".cfg-nb").forEach(e => e.textContent = CONFIG.avis + " avis" + (e.closest("footer") ? " Google" : ""));
+$(".cfg-nbl").textContent = CONFIG.avis + " avis Google";
+$(".cfg-nbl2").textContent = CONFIG.avis + " avis sur Google";
+$(".cfg-nbl3").textContent = CONFIG.avis + " avis sur Google";
+$(".cfg-nbl4").textContent = `Lire les ${CONFIG.avis} avis sur Google`;
+$(".cfg-float").textContent = `${CONFIG.note} sur 5, ${CONFIG.avis} avis Google`;
+$$(".cfg-orias").forEach(e => e.textContent = CONFIG.orias);
+$$(".cfg-review").forEach(a => { a.href = CONFIG.laisserAvis; a.target = "_blank"; a.rel = "noopener"; });
+$$(".cfg-nbn").forEach(e => e.textContent = CONFIG.avis);
+const MAILS = [CONFIG.email, CONFIG.email2].filter(Boolean);
+$$(".cfg-mail1").forEach(a => { a.href = "mailto:" + CONFIG.email; (a.querySelector("span") || a).textContent = CONFIG.email; });
+$$(".cfg-mails").forEach(e => e.innerHTML = MAILS.map(m => `<a href="mailto:${esc(m)}" style="display:block;overflow-wrap:anywhere">${esc(m)}</a>`).join(""));
+$$(".cfg-siren").forEach(e => e.textContent = CONFIG.siren);
+$$(".cfg-oriasl").forEach(a => { a.href = "https://www.orias.fr"; a.target = "_blank"; a.rel = "noopener"; });
+/* Compteur « existe depuis » : calculé chaque jour à partir de CONFIG.depuis */
+function since() {
+  const [sy, sm, sd] = CONFIG.depuis.split("-").map(Number), t = new Date();
+  let y = t.getFullYear() - sy, m = t.getMonth() + 1 - sm, d = t.getDate() - sd;
+  if (d < 0) { m--; d += new Date(t.getFullYear(), t.getMonth(), 0).getDate(); }
+  if (m < 0) { y--; m += 12; }
+  const w = (n, one, many) => `<em>${n}</em>${n > 1 ? many : one}`;
+  return `${w(y, "\u00a0an", "\u00a0ans")}, ${w(m, "\u00a0mois", "\u00a0mois")} et ${w(d, "\u00a0jour", "\u00a0jours")}`;
+}
+$$(".cfg-since").forEach(e => e.innerHTML = since());
+
+const navLinks = [...$$("nav a")], secs = navLinks.map(a => $(a.getAttribute("href"))).filter(Boolean);
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+secs.forEach(s => spy.observe(s));
+const bcolBox = $(".bcol"), mePhoto = $(".hdr .me");
+new ResizeObserver(() => { mePhoto.style.height = bcolBox.offsetHeight + "px"; }).observe(bcolBox);
+const hdr = $("header"); addEventListener("scroll", () => hdr.classList.toggle("sc", scrollY > 60), {passive: true});
+for (let i = BANKS.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [BANKS[i], BANKS[j]] = [BANKS[j], BANKS[i]]; }
+$("#banks").innerHTML = [...BANKS, ...BANKS].map((n, i) => `<span${i >= BANKS.length ? ' aria-hidden="true"' : ""}>${esc(n)}</span>`).join("");
+$("#strip").innerHTML = [...STRIP, ...STRIP].map(s => `<span>${esc(s)}</span>`).join("");
+$("#fin").innerHTML = SERVICES.map(s => `<article class="fc"><span class="ico${s.g ? " g" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.i}"/></svg></span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><a class="go" href="#contact" data-proj="${esc(s.proj)}">Parler de ce projet <i>→</i></a></article>`).join("")
+  + `<article class="fc cta2"><h3>Un doute sur votre capacité d'emprunt ?</h3><p>Trois simulateurs pour y voir clair avant le premier rendez-vous.</p><a class="btn g" href="#simulateurs">Ouvrir les simulateurs</a></article>`;
+$$("[data-proj]").forEach(a => a.addEventListener("click", () => { $("#c-proj").value = a.dataset.proj; }));
+$("#car").innerHTML = AVIS.map(([n, t]) => `<figure class="rv" style="margin:0"><a href="${url(CONFIG.google)}" target="_blank" rel="noopener" style="text-decoration:none" aria-label="Voir les avis sur Google"><i class="stars" style="font-style:normal;font-size:20px">★★★★★</i></a><q>${esc(t)}</q><figcaption class="who"><span class="av">${esc(n[0])}</span><span><b>${esc(n)}</b><small><a href="${url(CONFIG.google)}" target="_blank" rel="noopener" style="color:inherit">Avis Google</a></small></span></figcaption></figure>`).join("");
+const car = $("#car"), stepW = () => car.firstElementChild.getBoundingClientRect().width + 22;
+$("#c-prev").addEventListener("click", () => car.scrollBy({left: -stepW(), behavior: "smooth"}));
+$("#c-next").addEventListener("click", () => car.scrollBy({left: stepW(), behavior: "smooth"}));
+$("#faqs").innerHTML = FAQ.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+$("#legal").innerHTML = `
+  <p id="mentions"><strong style="color:#fff">ASSURELO</strong> – Laurent BOYAJEAN, entrepreneur individuel – ${esc(CONFIG.adresse)} – ${esc(CONFIG.tel)} – ${esc(CONFIG.email)} – RCS Montpellier ${esc(CONFIG.siren)}.</p>
+  <p>${esc(CONFIG.statut)}, immatriculé à l'ORIAS sous le n° 17 000 527 (vérifiable sur <a href="https://www.orias.fr" target="_blank" rel="noopener">orias.fr</a>), et mandataire d'intermédiaire en opérations de banque et en services de paiement (MIOBSP) de FBS CONSULTING (ORIAS n° 19 003 084) pour le regroupement de crédits. Laurent BOYAJEAN, en sa qualité de courtier, agit dans le cadre des dispositions de l'article L.521-2 II 1° b du Code des assurances. Assuré en responsabilité civile professionnelle et garantie financière conformes aux articles L.512-6 et L.512-7 du Code des assurances. Activité exercée sous le contrôle de l'ACPR, 4 place de Budapest, CS 92459, 75436 Paris Cedex 09.</p>
+  <p>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent (article L.519-6 du Code monétaire et financier). Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Pour un crédit immobilier, l'emprunteur dispose d'un délai de réflexion de dix jours avant d'accepter l'offre de prêt ; si le prêt n'est pas obtenu, le vendeur doit rembourser les sommes versées.</p>
+  <p>Réclamations : ASSURELO Service Réclamation, ${esc(CONFIG.adresse)}, ou <a href="mailto:${esc(CONFIG.reclamations)}">${esc(CONFIG.reclamations)}</a>. Un accusé de réception vous est adressé sous 10 jours ouvrables maximum et une réponse dans un délai maximum de 2 mois. En cas de désaccord avec la réponse, ou sans réponse dans ce délai, vous pouvez saisir gratuitement le médiateur désigné par ENDYA, association professionnelle agréée par l'ACPR dont ASSURELO est adhérent :</p>
+  <p>• Pour le crédit : <strong style="color:#fff">ANM Conso</strong> (Association Nationale des Médiateurs), 2 rue de Colmar, 94300 Vincennes – <a href="https://www.anm-conso.com" target="_blank" rel="noopener">anm-conso.com</a>.<br>• Pour l'assurance : <strong style="color:#fff">La Médiation de l'Assurance</strong>, TSA 50110, 75441 Paris Cedex 09 – <a href="https://www.mediation-assurance.org" target="_blank" rel="noopener">mediation-assurance.org</a>.</p>
+  <p>Données personnelles : conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement (UE) 2016/679 (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité des données vous concernant. Vous pouvez l'exercer par e-mail à <a href="mailto:${esc(CONFIG.reclamations)}">${esc(CONFIG.reclamations)}</a> ou par courrier à ASSURELO Service Contentieux, ${esc(CONFIG.adresse)}. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+  <p>Éditeur et directeur de la publication : Laurent BOYAJEAN. Hébergeur : ${todo(CONFIG.hebergeur)}. Les taux affichés sont des moyennes publiées par les sources citées et ne constituent pas une offre de prêt.</p>`;
+
+/* ——— Illustrations des articles ——— */
+function illus(a, D, fit) {
+  const W = 400, H = 225, t = c => `<text x="${c[0]}" y="${c[1]}" fill="${c[3] || "#fff"}" font-family="Manrope,sans-serif" font-weight="${c[4] || 700}" font-size="${c[2]}"${c[5] ? ` text-anchor="${c[5]}"` : ""}>${esc(c[6])}</text>`;
+  let s = `<circle cx="340" cy="40" r="110" fill="#fff" opacity=".06"/><circle cx="40" cy="230" r="90" fill="#fff" opacity=".06"/>`;
+  const cat = String(a.cat || "").toLowerCase();
+  if (cat.startsWith("taux")) {
+    const h = D.historique.slice(-6), lo = Math.min(...h.map(x => x.v)) - .1, hi = Math.max(...h.map(x => x.v)) + .05;
+    const P = h.map((x, i) => [40 + i * (310 / (h.length - 1)), 180 - (x.v - lo) / (hi - lo) * 130]);
+    s += [60, 100, 140].map(y => `<line x1="40" x2="350" y1="${y}" y2="${y}" stroke="#fff" opacity=".15"/>`).join("");
+    s += `<line x1="40" x2="350" y1="${P.at(-1)[1]}" y2="${P.at(-1)[1]}" stroke="#fff" opacity=".5" stroke-dasharray="6 6"/>`;
+    s += `<path d="M${P.map(p => p.join(" ")).join("L")}L350 180L40 180Z" fill="#fff" opacity=".1"/><polyline points="${P.map(p => p.join(",")).join(" ")}" fill="none" stroke="#e8d6a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<circle cx="${P.at(-1)[0]}" cy="${P.at(-1)[1]}" r="9" fill="#e8d6a8" stroke="#fff" stroke-width="3"/>` + t([P.at(-1)[0] - 14, P.at(-1)[1] - 16, 20, "#fff", 800, "end", pc(h.at(-1).v)]);
+    s += t([40, 210, 13, "#dfe6f3", 600, "", h[0].mois]) + t([350, 210, 13, "#dfe6f3", 600, "end", h.at(-1).mois]);
+  } else if (cat.startsWith("banque") || cat.startsWith("usure")) {
+    const u = D.usure.immo[2].v;
+    s += t([36, 44, 24, "#fff", 800, "", "Plafond : " + pc(u)]) + `<line x1="36" x2="364" y1="64" y2="64" stroke="#fff" stroke-width="3" stroke-dasharray="10 7"/>`;
+    [70, 85, 100, 118, 150].forEach((hh, i) => s += `<rect x="${60 + i * 60}" y="${190 - hh}" width="40" height="${hh}" rx="7" fill="${i === 4 ? "#e8d6a8" : "#fff"}" opacity="${i === 4 ? 1 : .35 + i * .1}"/>`);
+    s += `<circle cx="320" cy="64" r="5" fill="#fff"/>` + t([60, 212, 12, "#dfe6f3", 600, "", "Taux + assurance + frais"]) + t([360, 212, 12, "#dfe6f3", 600, "end", "= TAEG"]);
+  } else if (cat.startsWith("assur")) {
+    s += `<path d="M160 40 110 60v42c0 36 22 62 50 74 28-12 50-38 50-74V60z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="m137 108 17 17 32-34" fill="none" stroke="#e8d6a8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += t([236, 112, 46, "#fff", 800, "", "−€"]) + t([238, 146, 16, "#fff", 700, "", "Assurance de prêt"]);
+  } else if (cat.startsWith("aide")) {
+    s += `<path d="M90 110 160 50l70 60M110 95v85h100V95" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="146" y="135" width="28" height="45" fill="#e8d6a8"/>` + t([250, 140, 60, "#fff", 800, "", "0 %"]) + t([252, 168, 15, "#fff", 700, "", "Prêt à taux zéro"]);
+  } else {
+    s += `<path d="M110 80h180L200 40z" fill="#fff"/>` + [130, 170, 210, 250].map(x => `<rect x="${x - 8}" y="88" width="16" height="80" fill="#fff" opacity=".8"/>`).join("") + `<rect x="100" y="172" width="200" height="14" fill="#fff"/>` + t([200, 72, 22, "#1e2d4f", 800, "middle", "%"]);
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid ${fit ? "meet" : "slice"}" aria-hidden="true">${s}</svg>`;
+}
+
+/* ——— Données de taux ——— */
+function render(D) {
+  const m = D.marche, mo = D.moyen, u = D.usure;
+  $("#tx-h").innerHTML = `Les taux de <em>${esc(m.mois)}</em>`;
+  $("#h-chip").textContent = "Taux de " + m.mois;
+  $("#tx-lib").textContent = m.texte;
+  $("#rate3").innerHTML = m.lignes.map(l => `<div class="rc"><div class="d">Sur ${esc(l.d)} ans</div><div class="v">${pc(l.v)}</div>${l.best != null ? `<span class="chip">Meilleurs dossiers&nbsp; ${pc(l.best)}</span>` : ""}</div>`).join("");
+  $("#i-moy").innerHTML = pc(mo.valeur) + (mo.un_an != null ? `<small>${signed(mo.valeur - mo.un_an)} en un an</small>` : "");
+  $("#i-moyl").textContent = `Prêts accordés en ${mo.mois}, toutes durées, hors assurance.`;
+  $("#i-moys").innerHTML = "Source : " + ext(mo.url, mo.source);
+  $("#i-us").textContent = pc(u.immo[2].v);
+  $("#i-ust").innerHTML = [...u.immo, ...u.conso.map(c => ({l: "Crédit conso, " + c.l.toLowerCase(), v: c.v}))].map(r => `<tr><td>${esc(r.l)}</td><td>${pc(r.v)}</td></tr>`).join("");
+  $("#i-uss").innerHTML = "Source : " + ext(u.url, `${u.source}, ${u.periode}`);
+  $("#i-bce").textContent = pc(D.bce.depot);
+  $("#i-bcel").textContent = `En vigueur depuis le ${D.bce.depuis}. ${D.bce.note || ""}`;
+  $("#i-bces").innerHTML = "Source : " + ext(D.bce.url, "Banque centrale européenne") + (D.oat && D.oat.valeur != null ? ` · OAT 10 ans : ${pc(D.oat.valeur)} (${esc(D.oat.date || "")})` : "");
+  $("#maj").innerHTML = `<span>Mis à jour le ${esc(day(D.maj))}</span><span>Taux du mois : ${ext(m.url, m.source)}</span>`;
+  $("#arts").innerHTML = (D.articles || []).slice(0, 3).map((a, i) => `<article class="ar"><div class="il">${illus(a, D)}</div><div class="bd"><div class="meta"><span class="chip">${esc(a.cat)}</span><span>${esc(day(a.date))}</span><span>${esc(a.lecture || "3 min")} de lecture</span></div><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><button type="button" class="go" data-a="${i}">Lire l'article <i>→</i></button></div></article>`).join("");
+  $$("[data-a]").forEach(b => b.addEventListener("click", () => openArt(+b.dataset.a, b)));
+  setRates(); hero(); calc();
+}
+
+/* ——— Lecteur d'article ——— */
+let lastBtn = null;
+function openArt(i, btn) {
+  const a = DATA.articles[i]; if (!a) return; lastBtn = btn;
+  $("#rd-il").innerHTML = illus(a, DATA, 1);
+  $("#rd-meta").innerHTML = `<span class="chip">${esc(a.cat)}</span><span>${esc(day(a.date))}</span><span>${esc(a.lecture || "3 min")} de lecture</span>`;
+  $("#rd-t").textContent = a.titre; $("#rd-c").textContent = a.chapo;
+  $("#rd-body").innerHTML = (a.corps || []).map(p => `<p>${esc(p).replace(/ ([%€:;!?])/g, "&nbsp;$1")}</p>`).join("");
+  $("#rd-s").innerHTML = (a.sources || []).length ? "Sources :" + a.sources.map(s => ext(s.url, s.nom)).join("") : "";
+  $("#reader").hidden = false; document.body.style.overflow = "hidden"; $("#reader").scrollTop = 0; $("#rd-x").focus();
+}
+function closeArt() { $("#reader").hidden = true; document.body.style.overflow = ""; if (lastBtn) lastBtn.focus(); }
+$("#rd-x").addEventListener("click", closeArt);
+$("#rd-cta").addEventListener("click", closeArt);
+$("#reader").addEventListener("click", e => { if (e.target.id === "reader") closeArt(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#reader").hidden) closeArt(); });
+
+/* ——— Calculs ——— */
+const rateFor = d => (DATA.marche.lignes.find(l => l.d === d) || DATA.marche.lignes.at(-1)).v;
+const kf = (t, n) => { const r = t / 100 / 12; return r ? r / (1 - (1 + r) ** -n) : 1 / n; };
+let hd = 20;
+function hero() {
+  const M = +$("#h-mnt").value, t = rateFor(hd), n = hd * 12, men = M * kf(t, n);
+  $("#h-mntv").textContent = eur(M);
+  $("#h-tx").textContent = `au taux nominal moyen de ${pc(t)}, hors assurance`;
+  $("#h-res").innerHTML = `${eur(men)}<small>/mois</small>`;
+  $("#h-int").textContent = eur(men * n - M);
+}
+$("#h-mnt").addEventListener("input", hero);
+$$("#h-dur button").forEach(b => b.addEventListener("click", () => { hd = +b.dataset.d; $$("#h-dur button").forEach(x => x.setAttribute("aria-pressed", x === b)); hero(); }));
+
+let mode = "men";
+const v = id => Math.max(0, parseFloat($(id).value) || 0);
+function setRates() { const d = +$("#s-dur").value; $("#s-tx").value = rateFor(d).toFixed(2); $("#s-note").textContent = `Taux prérempli : taux moyen du marché sur ${d} ans en ${DATA.marche.mois}. Vous pouvez le modifier.`; }
+function calc() {
+  const yrs = +$("#s-dur").value, n = yrs * 12, k = kf(v("#s-tx"), n), a = v("#s-ass") / 100 / 12;
+  const usure = DATA.usure.immo[yrs >= 20 ? 2 : yrs >= 10 ? 1 : 0];
+  let main = "", rows = [], lib = "", warn = "Simulation indicative, sans valeur d'offre de prêt : assurance calculée sur le capital initial, hors frais de garantie et de dossier. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.", alert = "";
+  if (mode === "men") {
+    const C = v("#s-mnt"), Mc = C * k, Ma = C * a;
+    lib = "Votre mensualité, assurance comprise"; main = eur(Mc + Ma);
+    rows = [["Dont assurance", eur(Ma) + " /mois"], ["Revenus nets conseillés (35 %)", eur((Mc + Ma) / .35) + " /mois"], ["Coût des intérêts", eur(Mc * n - C)], ["Coût de l'assurance", eur(Ma * n)]];
+  } else if (mode === "cap") {
+    const M = v("#s-rev") * .35 - v("#s-chg"), C = M > 0 ? M / (k + a) : 0, Mc = C * k, Ma = C * a;
+    lib = "Vous pouvez emprunter environ"; main = eur(C);
+    rows = [["Budget total avec votre apport", eur(C + v("#s-app"))], ["Mensualité, assurance comprise", eur(Mc + Ma)], ["Coût des intérêts", eur(Mc * n - C)], ["Coût de l'assurance", eur(Ma * n)]];
+    warn = "Taux d'endettement maximal de 35 %, assurance comprise. " + warn;
+  } else {
+    const C = v("#s-mnt"), b = C * v("#s-ab") / 100 * yrs, d = C * v("#s-ad") / 100 * yrs;
+    lib = "Votre économie estimée sur la durée du prêt"; main = eur(Math.max(0, b - d));
+    rows = [["Coût avec l'assurance de la banque", eur(b)], ["Coût avec une assurance déléguée", eur(d)], ["Économie par mois", eur(Math.max(0, b - d) / n)]];
+    warn = "Taux d'assurance d'exemple, à remplacer par ceux de vos devis. Calcul sur le capital initial ; un contrat calculé sur le capital restant dû coûte moins cher en fin de prêt. Le nouveau contrat doit offrir des garanties équivalentes à celles exigées par la banque.";
+  }
+  if (mode !== "ass" && v("#s-tx") + v("#s-ass") > usure.v - .3) alert = `Attention : avec ces taux, le TAEG risque d'approcher le taux d'usure (${pc(usure.v)}). Parlons-en.`;
+  $("#r-lib").textContent = lib; $("#r-main").textContent = main;
+  $("#r-dl").innerHTML = rows.map(([t, x]) => `<dt>${t}</dt><dd>${x}</dd>`).join("");
+  $("#r-alert").textContent = alert; $("#r-warn").textContent = warn;
+}
+$$(".tabs button").forEach(b => b.addEventListener("click", () => {
+  mode = b.dataset.m; $$(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$("#simf label.i").forEach(l => { const ms = [...l.classList].filter(c => c.startsWith("m-")); l.hidden = ms.length > 0 && !ms.includes("m-" + mode); });
+  calc();
+}));
+$("#s-dur").addEventListener("change", () => { setRates(); calc(); });
+$("#simf").addEventListener("input", calc);
+
+/* ——— Formulaire (sans serveur : prépare le message) ——— */
+$("#cf").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = `Demande de rappel – ${$("#c-proj").value}\n\nNom : ${$("#c-nom").value}\nTéléphone : ${$("#c-tel").value}\nE-mail : ${$("#c-mail").value}\nÀ rappeler : ${$("#c-quand").value}\n\n${$("#c-msg").value}`;
+  const out = $("#cf-out");
+  out.innerHTML = `<pre></pre>${CONFIG.email ? `<a class="btn g" href="mailto:${encodeURIComponent(CONFIG.email)}?subject=${encodeURIComponent("Demande de rappel – " + $("#c-proj").value)}&body=${encodeURIComponent(t)}">Envoyer par e-mail</a>` : ""}<p class="small mute">Le message s'ouvre dans votre messagerie, adressé à ${esc(CONFIG.email)}. Vous pouvez aussi appeler directement le ${esc(CONFIG.tel)}.</p><button type="button" class="btn l" id="cf-copy">Copier le message</button>`;
+  out.querySelector("pre").textContent = t; out.classList.add("on");
+  $("#cf-copy").addEventListener("click", async ev => { try { await navigator.clipboard.writeText(t); ev.target.textContent = "Message copié"; } catch { ev.target.textContent = "Copie impossible : sélectionnez le texte"; } });
+});
+
+render(DATA);
+fetch("taux.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.marche && d.articles) { DATA = d; render(d); } }).catch(() => {});
+}
+</script>
+</body>
+</html>

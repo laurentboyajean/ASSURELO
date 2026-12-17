@@ -1,0 +1,117 @@
+{
+  "maj": "2026-12-16",
+  "marche": {
+    "mois": "décembre 2026",
+    "texte": "Taux nominaux moyens du marché, hors assurance, relevés début décembre 2026. Indicatifs et non contractuels.",
+    "source": "Journal de l'économie",
+    "url": "https://journaldeleconomie.fr/immobilier-les-taux-de-credit-progressent-au-quatrieme-trimestre-2026/",
+    "lignes": [
+      { "d": 15, "v": 3.59, "best": 3.40 },
+      { "d": 20, "v": 3.80, "best": 3.45 },
+      { "d": 25, "v": 3.91, "best": 3.55 }
+    ]
+  },
+  "moyen": {
+    "valeur": 3.66,
+    "mois": "novembre 2026",
+    "un_an": 3.12,
+    "source": "Observatoire Crédit Logement/CSA",
+    "url": "https://lobservatoire.creditlogement.fr/"
+  },
+  "historique": [
+    { "mois": "nov. 2025", "v": 3.12 },
+    { "mois": "déc. 2025", "v": 3.17 },
+    { "mois": "mars 2026", "v": 3.23 },
+    { "mois": "sept. 2026", "v": 3.40 },
+    { "mois": "oct. 2026", "v": 3.48 },
+    { "mois": "nov. 2026", "v": 3.66 }
+  ],
+  "durees": {
+    "mois": "novembre 2026",
+    "mois_prec": "octobre 2026",
+    "source": "Observatoire Crédit Logement/CSA",
+    "url": "https://lobservatoire.creditlogement.fr/",
+    "lignes": [
+      { "d": 15, "v": 3.44, "prec": 3.32 },
+      { "d": 20, "v": 3.69, "prec": 3.54 },
+      { "d": 25, "v": 3.72, "prec": 3.57 }
+    ]
+  },
+  "usure": {
+    "periode": "4e trimestre 2026",
+    "source": "Banque de France",
+    "url": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4",
+    "immo": [
+      { "l": "Taux fixe, moins de 10 ans", "v": 4.09 },
+      { "l": "Taux fixe, 10 à moins de 20 ans", "v": 4.68 },
+      { "l": "Taux fixe, 20 ans et plus", "v": 5.40 },
+      { "l": "Taux variable", "v": 5.52 },
+      { "l": "Prêt relais", "v": 6.49 }
+    ],
+    "conso": [
+      { "l": "Jusqu'à 3 000 €", "v": 23.60 },
+      { "l": "De 3 000 à 6 000 €", "v": 15.76 },
+      { "l": "Plus de 6 000 €", "v": 8.56 }
+    ]
+  },
+  "bce": {
+    "depot": 2.50,
+    "depuis": "16 septembre 2026",
+    "note": "Prochaine décision le 17 décembre 2026 : une hausse à 2,75 % est largement attendue.",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.fr.html"
+  },
+  "oat": null,
+  "articles": [
+    {
+      "cat": "Taux",
+      "date": "2026-12-16",
+      "lecture": "3 min",
+      "titre": "Crédit immobilier : la hausse des taux s'accélère en fin d'année",
+      "chapo": "Le taux moyen des prêts accordés a pris 0,18 point en un mois. Ce que cela change pour votre projet.",
+      "corps": [
+        "D'après l'Observatoire Crédit Logement/CSA, les crédits immobiliers accordés en novembre 2026 l'ont été à 3,66 % en moyenne, hors assurance, contre 3,48 % en octobre. La hausse est deux fois plus forte que celle du mois précédent. Il y a un an, ce même taux était de 3,12 %.",
+        "Toutes les durées suivent le mouvement : 3,44 % en moyenne sur 15 ans, 3,69 % sur 20 ans et 3,72 % sur 25 ans. En décembre, les barèmes des banques montent encore, autour de 3,59 % sur 15 ans, 3,80 % sur 20 ans et 3,91 % sur 25 ans, les meilleurs profils obtenant de 3,40 % à 3,55 %.",
+        "Pour garder une mensualité supportable, les emprunteurs allongent leurs prêts : la durée moyenne atteint un record de 256 mois.",
+        "Ce qu'il faut retenir : quand les taux montent, le temps compte. Un dossier complet, présenté rapidement à plusieurs banques, permet de décrocher une proposition avant de nouvelles hausses. L'assurance emprunteur et les frais de garantie restent aussi de vrais leviers sur le coût total."
+      ],
+      "sources": [
+        { "nom": "MySweetimmo, d'après l'Observatoire Crédit Logement/CSA", "url": "https://www.mysweetimmo.com/2026/12/05/taux-de-credit-immobilier-le-taux-moyen-grimpe-a-366-en-novembre-selon-credit-logement/" },
+        { "nom": "Journal de l'économie", "url": "https://journaldeleconomie.fr/immobilier-les-taux-de-credit-progressent-au-quatrieme-trimestre-2026/" }
+      ]
+    },
+    {
+      "cat": "Banques",
+      "date": "2026-12-16",
+      "lecture": "3 min",
+      "titre": "Taux d'usure : pourquoi certains dossiers se retrouvent bloqués",
+      "chapo": "Le plafond légal du crédit monte moins vite que les taux. Les leviers pour repasser sous la barre.",
+      "corps": [
+        "Le taux d'usure est le taux maximal qu'une banque a le droit de pratiquer. La Banque de France le fixe chaque trimestre, et il s'applique au TAEG, c'est-à-dire au coût global du prêt : intérêts, assurance emprunteur, frais de dossier et de garantie compris.",
+        "Au 4e trimestre 2026, il est de 4,09 % pour les prêts à taux fixe de moins de 10 ans, 4,68 % entre 10 et 20 ans et 5,40 % à partir de 20 ans. Sur les prêts longs, il n'a gagné que 0,11 point en un trimestre, alors que les taux pratiqués par les banques ont progressé bien plus vite.",
+        "Conséquence : un dossier avec un taux correct mais une assurance chère, notamment pour un emprunteur plus âgé, peut dépasser le plafond et être refusé, même avec de bons revenus.",
+        "Plusieurs leviers existent : une assurance emprunteur externe moins chère que celle de la banque, la négociation des frais de dossier, une garantie moins coûteuse, ou un ajustement de la durée et de l'apport. Les seuils applicables au 1er janvier 2027 seront publiés par la Banque de France fin décembre."
+      ],
+      "sources": [
+        { "nom": "Banque de France, taux d'usure du 4e trimestre 2026", "url": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4" },
+        { "nom": "MySweetimmo", "url": "https://www.mysweetimmo.com/2026/09/29/credit-immobilier-le-taux-dusure-passe-a-540/" }
+      ]
+    },
+    {
+      "cat": "Assurance",
+      "date": "2026-12-16",
+      "lecture": "3 min",
+      "titre": "Assurance emprunteur : changer de contrat pour alléger son prêt",
+      "chapo": "Depuis la loi Lemoine, vous pouvez changer d'assurance de prêt à tout moment. Une économie souvent sous-estimée.",
+      "corps": [
+        "L'assurance emprunteur pèse lourd dans le coût d'un crédit immobilier, et elle n'a pas à être celle de votre banque. Depuis la loi Lemoine de 2022, chaque emprunteur peut résilier son contrat à tout moment, sans préavis ni frais, pour en choisir un autre.",
+        "La seule condition : le nouveau contrat doit offrir des garanties au moins équivalentes à celles exigées par la banque (décès, perte totale et irréversible d'autonomie, incapacité, invalidité). La banque étudie la demande et doit motiver un éventuel refus ; elle ne peut pas modifier le taux du prêt en contrepartie.",
+        "Avec des taux élevés, changer d'assurance permet aussi de faire baisser le TAEG, et donc de rester sous le taux d'usure. Selon votre âge et votre profil, l'écart entre le contrat de la banque et une délégation peut atteindre plusieurs milliers d'euros sur la durée du prêt.",
+        "La même loi a supprimé le questionnaire de santé pour les prêts dont la part assurée ne dépasse pas 200 000 € par personne et qui sont remboursés avant les 60 ans de l'emprunteur."
+      ],
+      "sources": [
+        { "nom": "ANIL : puis-je changer d'assurance emprunteur ?", "url": "https://www.anil.org/parole-expert-logement-changer-assurance-emprunteur/" },
+        { "nom": "UFC-Que Choisir", "url": "https://www.quechoisir.org/conseils-assurance-emprunteur-questions-reponses-sur-la-resiliation-annuelle-n50208/" }
+      ]
+    }
+  ]
+}
