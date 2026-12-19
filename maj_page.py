@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
-"""Recopie les données de taux.json dans le HTML statique du site Assurelo.
+"""Met à jour les pages statiques du site Assurelo à partir de taux.json.
 
-Pourquoi : la page affiche les taux et les articles avec JavaScript. Les robots
-qui ne lancent pas JavaScript (une partie des robots d'IA) ne verraient sinon
-que des cases vides. Ce script écrit les mêmes contenus directement dans
-index.html, met à jour la date de sitemap.xml, le JSON-LD et la partie
-« taux » de llms.txt. Au chargement, le JavaScript de la page réécrit ces zones
-à l'identique : rien ne change pour le visiteur.
+Pourquoi : la page d'accueil affiche les taux et les articles avec JavaScript.
+Les robots qui ne lancent pas JavaScript (une partie des robots d'IA) ne verraient
+sinon que des cases vides. Ce script :
+  - recopie les taux et les articles dans index.html (le JavaScript de la page
+    réécrit ces zones à l'identique au chargement : rien ne change pour le visiteur) ;
+  - archive chaque article dans _outils/archive.json et lui crée sa propre page
+    dans actualites/, ainsi que la liste actualites.html ;
+  - régénère les pages services (contenu dans _outils/contenu.py) ;
+  - régénère sitemap.xml et llms.txt.
 
-Usage (après chaque mise à jour de taux.json) :  python3 maj_page.py
-Le script ne touche qu'aux zones prévues ; en cas d'anomalie il s'arrête
-sans rien écrire.
+Usage (après chaque mise à jour de taux.json) :  python3 -B maj_page.py
+Le script ne touche qu'aux fichiers prévus ; en cas d'anomalie il s'arrête
+sans rien écrire. Il affiche la liste des fichiers modifiés.
 """
 import json, math, os, re, sys
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, "_outils"))
+import gabarits as G  # noqa: E402
+from contenu import MAJ_PAGES, PAGES, GROUPES  # noqa: E402
 P = lambda f: os.path.join(ICI, f)
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
@@ -93,9 +99,9 @@ def blocs(D):
         "arts": "".join(
             f'<article class="ar"><div class="il"></div><div class="bd"><div class="meta"><span class="chip">{esc(a["cat"])}</span>'
             f'<span>{esc(day(a["date"]))}</span><span>{esc(a.get("lecture") or "3 min")} de lecture</span></div>'
-            f'<h3>{esc(a["titre"])}</h3><p>{esc(a["chapo"])}</p>'
-            f'<button type="button" class="go" data-a="{i}">Lire l\'article <i>→</i></button></div></article>'
-            for i, a in enumerate((D.get("articles") or [])[:3])),
+            f'<h3><a href="actualites/{G.slug_article(a)}.html">{esc(a["titre"])}</a></h3><p>{esc(a["chapo"])}</p>'
+            f'<a class="go" href="actualites/{G.slug_article(a)}.html">Lire l\'article <i>→</i></a></div></article>'
+            for a in (D.get("articles") or [])[:3]),
         "h-tx": esc(f"au taux nominal moyen de {pc(t)}, hors assurance"),
         "h-res": f"{eur(men)}<small>/mois</small>",
         "h-int": esc(eur(men * n - M)),
@@ -131,10 +137,72 @@ def llms_taux(D):
                      for x in m["lignes"]) + ".",
          f"- Taux moyen des prêts accordés en {mo['mois']} : {pc(mo['valeur'])} ({mo['source']}).",
          f"- Taux d'usure, {u['periode']} (Banque de France) : " + " ; ".join(f"{r['l'].lower()} : {pc(r['v'])}" for r in u["immo"][:3]) + ".",
-         "", "## Dernières actualités du crédit", ""]
-    for a in (D.get("articles") or [])[:3]:
-        l += [f"### {a['titre']}", "", a["chapo"], ""] + [p + "\n" for p in a.get("corps") or []]
+         ]
+    return "\n".join(l)
+
+
+def llms(D, archive):
+    B = G.BASE
+    l = ["# Assurelo", "",
+         "> Assurelo est le cabinet de Laurent Boyajean, courtier indépendant en crédit et en assurance depuis le 28 décembre 2016, installé à Mauguio (Hérault), à côté de Montpellier. Il présente le dossier de l'emprunteur à plusieurs banques et négocie le taux, l'assurance emprunteur et les frais. Il propose aussi des assurances pour les professionnels (responsabilité civile professionnelle, décennale bâtiment et piscine, flotte automobile) et pour les particuliers (habitation, auto, moto, bateau).",
+         "", "## L'essentiel", "",
+         "- Nom : ASSURELO (Assurelo assurances et crédits), entreprise individuelle de Laurent Boyajean",
+         f"- Adresse : {G.SITE['adresse']}, France",
+         "- Téléphone : 06 47 17 16 42 (+33 6 47 17 16 42)",
+         "- E-mail : Laurent@assurelo.fr, contact@assurelo.fr",
+         "- Horaires : du lundi au vendredi de 9 h à 19 h 30, le samedi de 9 h à 12 h 30",
+         "- Secteur : Mauguio (dont Carnon), Montpellier, tout l'Hérault et au-delà (suivi possible par téléphone, e-mail ou visio)",
+         "- Avis clients : 5,0 sur 5 sur Google (43 avis)",
+         "- Statut : courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA), immatriculé à l'ORIAS sous le n° 17 000 527 (vérifiable sur orias.fr) ; mandataire (MIOBSP) de FBS CONSULTING pour le regroupement de crédits ; adhérent de l'association professionnelle ENDYA",
+         "- SIREN : 824 134 373 (RCS Montpellier)",
+         f"- Site : {B}", ""]
+    for g in ("credit", "pro", "part"):
+        l += [f"## {GROUPES[g]}", ""]
+        l += [f"- [{p['court']}]({B}{p['slug']}.html) : {p['carte']}" for p in PAGES if p["groupe"] == g]
+        l.append("")
+    l += ["## Comment ça se passe", "",
+          "Un seul interlocuteur du premier échange à la signature : étude du besoin, recherche auprès des banques ou des assureurs avec lesquels le cabinet travaille, négociation, accompagnement jusqu'au contrat. Pour un crédit, les honoraires sont présentés par écrit dès le départ dans une convention, et aucune somme ne peut être demandée avant l'obtention du prêt (article L.519-6 du Code monétaire et financier).",
+          "", "## Pages utiles", "",
+          f"- [Simulateurs de crédit]({B}#simulateurs) : mensualité, capacité d'emprunt et coût du crédit.",
+          f"- [Questions fréquentes]({B}#faq)",
+          f"- [Toutes les actualités]({B}actualites.html)",
+          f"- [Demande de rappel]({B}#contact)",
+          "- [Fiche Google et avis](https://g.page/r/CbnuwaUmYqc7EBM)",
+          f"- [Mentions légales, réclamations et médiation]({B}#mentions)",
+          "", llms_taux(D), "", "## Dernières actualités", ""]
+    l += [f"- [{a['titre']}]({B}actualites/{a['slug']}.html) ({day(a['date'])}) : {a['chapo']}" for a in archive[:6]]
+    l += ["", G.MENTION_CREDIT + " Les taux indiqués sont des moyennes publiées par les sources citées et ne constituent pas une offre de prêt."]
     return "\n".join(l).replace(NNBSP, " ").replace(NBSP, " ").rstrip() + "\n"
+
+
+def plan_du_site(D, archive):
+    B = G.BASE
+    urls = [(B, D["maj"])] + [(f"{B}{p['slug']}.html", MAJ_PAGES) for p in PAGES]
+    urls.append((B + "actualites.html", archive[0]["date"] if archive else D["maj"]))
+    urls += [(f"{B}actualites/{a['slug']}.html", a.get("modifie") or a["date"]) for a in archive]
+    lignes = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{lignes}</urlset>\n'
+
+
+def archiver(D):
+    """Ajoute les articles de taux.json à l'archive (sans jamais en retirer)."""
+    chemin = P("_outils/archive.json")
+    archive = json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else []
+    par_slug = {a["slug"]: a for a in archive}
+    for a in D.get("articles") or []:
+        for k in ("cat", "date", "titre", "chapo", "corps"):
+            if not a.get(k):
+                sys.exit(f"Article incomplet (champ « {k} ») : rien n'a été modifié.")
+        date.fromisoformat(a["date"])
+        x = {k: a[k] for k in ("cat", "date", "lecture", "titre", "chapo", "corps", "sources", "service") if k in a}
+        x["slug"] = G.slug_article(a)
+        ancien = par_slug.get(x["slug"])
+        if ancien and {k: v for k, v in ancien.items() if k != "modifie"} != x:
+            x["modifie"] = D["maj"]
+        elif ancien and ancien.get("modifie"):
+            x["modifie"] = ancien["modifie"]
+        par_slug[x["slug"]] = x
+    return sorted(par_slug.values(), key=lambda a: (a["date"], a["slug"]), reverse=True)
 
 
 def main():
@@ -156,20 +224,29 @@ def main():
     if k != 1 or "</html>" not in neuf or len(neuf) < 0.8 * len(html):
         sys.exit("Résultat inattendu. Rien n'a été modifié.")
 
-    plan = open(P("sitemap.xml"), encoding="utf-8").read()
-    plan = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{D['maj']}</lastmod>", plan)
+    archive = archiver(D)
+    fichiers = {"index.html": neuf, "actualites.html": G.page_actualites(archive),
+                "sitemap.xml": plan_du_site(D, archive), "llms.txt": llms(D, archive),
+                "_outils/archive.json": json.dumps(archive, ensure_ascii=False, indent=1) + "\n"}
+    for p in PAGES:
+        fichiers[p["slug"] + ".html"] = G.page_service(p)
+    for a in archive:
+        fichiers[f"actualites/{a['slug']}.html"] = G.page_article(a)
+    for f, txt in fichiers.items():
+        if f.endswith(".html") and ("</html>" not in txt or len(txt) < 2000):
+            sys.exit(f"Page {f} anormale. Rien n'a été modifié.")
 
-    llms = open(P("llms.txt"), encoding="utf-8").read()
-    a, b = "<!-- debut-taux -->", "<!-- fin-taux -->"
-    if llms.count(a) != 1 or llms.count(b) != 1:
-        sys.exit("Repères de llms.txt introuvables. Rien n'a été modifié.")
-    llms = llms[:llms.index(a) + len(a)] + "\n" + llms_taux(D) + llms[llms.index(b):]
-
-    for f, txt in (("index.html", neuf), ("sitemap.xml", plan), ("llms.txt", llms)):
+    os.makedirs(P("actualites"), exist_ok=True)
+    modifies = []
+    for f, txt in fichiers.items():
+        if os.path.exists(P(f)) and open(P(f), encoding="utf-8").read() == txt:
+            continue
         tmp = P(f + ".tmp")
         open(tmp, "w", encoding="utf-8").write(txt)
         os.replace(tmp, P(f))
+        modifies.append(f)
     print(f"Page mise à jour avec les taux du {day(D['maj'])}.")
+    print("Fichiers modifiés : " + (", ".join(modifies) if modifies else "aucun"))
 
 
 if __name__ == "__main__":

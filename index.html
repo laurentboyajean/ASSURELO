@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assurelo | Courtier en crédit immobilier et assurance à Mauguio</title>
 <meta name="claude:search" content="Site d'Assurelo, courtier en crédit immobilier et en assurance à Mauguio. Le visiteur estime sa mensualité, consulte les taux du mois mis à jour chaque semaine, découvre les financements, lit les avis clients et les articles d'actualité du crédit, puis demande à être rappelé. Bleu marine et or, cartes blanches arrondies. Site vitrine de courtier, simulateur de prêt immobilier.">
-<meta name="description" content="Assurelo, courtier en crédit immobilier et en assurance à Mauguio, près de Montpellier : achat, rachat et regroupement de crédits, assurance emprunteur.">
+<meta name="description" content="Courtier en crédit immobilier et en assurance à Mauguio, près de Montpellier : prêts, regroupement de crédits, assurances pour les pros et les particuliers.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://assurelo.fr/">
 <meta name="theme-color" content="#090101">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Assurelo">
 <meta property="og:title" content="Assurelo | Courtier en crédit immobilier et assurance à Mauguio">
-<meta property="og:description" content="Assurelo, courtier en crédit immobilier et en assurance à Mauguio, près de Montpellier : achat, rachat et regroupement de crédits, assurance emprunteur.">
+<meta property="og:description" content="Courtier en crédit immobilier et en assurance à Mauguio, près de Montpellier : prêts, regroupement de crédits, assurances pour les pros et les particuliers.">
 <meta property="og:url" content="https://assurelo.fr/">
 <meta property="og:image" content="https://assurelo.fr/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,7 +39,7 @@
     "Assurelo assurance et crédit",
     "Assurelo Assurances & Crédits"
    ],
-   "description": "Cabinet de courtage de Laurent Boyajean, courtier indépendant en crédit immobilier et en assurance depuis 2016 à Mauguio, près de Montpellier. Il présente le dossier de l'emprunteur à plusieurs banques et négocie le taux, l'assurance emprunteur et les frais.",
+   "description": "Cabinet de courtage de Laurent Boyajean, courtier indépendant en crédit et en assurance depuis 2016 à Mauguio, près de Montpellier. Il présente le dossier de l'emprunteur à plusieurs banques et négocie le taux, l'assurance emprunteur et les frais. Il propose aussi des assurances pour les professionnels (responsabilité civile professionnelle, décennale bâtiment et piscine, flotte automobile) et pour les particuliers (habitation, auto, moto, bateau).",
    "url": "https://assurelo.fr/",
    "logo": {
     "@type": "ImageObject",
@@ -143,47 +143,147 @@
     "name": "Services de courtage",
     "itemListElement": [
      {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Prêt immobilier pour l'achat de la résidence principale",
-       "description": "Étude de la capacité d'emprunt, recherche du meilleur taux et des prêts aidés (PTZ, Action Logement)."
-      }
+      "@type": "OfferCatalog",
+      "name": "Crédit",
+      "itemListElement": [
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/pret-immobilier.html#service",
+         "name": "Prêt immobilier",
+         "description": "Premier achat ou nouveau projet : capacité d'emprunt, meilleur taux et prêts aidés quand vous y avez droit.",
+         "url": "https://assurelo.fr/pret-immobilier.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/renegociation-pret-immobilier.html#service",
+         "name": "Renégociation et rachat de prêt",
+         "description": "Votre prêt a été signé à un taux élevé ? Nous chiffrons le gain réel, frais compris, avant toute démarche.",
+         "url": "https://assurelo.fr/renegociation-pret-immobilier.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/regroupement-de-credits.html#service",
+         "name": "Regroupement de crédits",
+         "description": "Plusieurs crédits réunis en un seul, avec une mensualité adaptée à votre budget. Allonger la durée augmente le coût total.",
+         "url": "https://assurelo.fr/regroupement-de-credits.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-emprunteur.html#service",
+         "name": "Assurance emprunteur",
+         "description": "Vous pouvez changer d'assurance de prêt à tout moment. Sur la durée d'un crédit, l'économie se chiffre souvent en milliers d'euros.",
+         "url": "https://assurelo.fr/assurance-emprunteur.html"
+        }
+       }
+      ]
      },
      {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Financement de l'investissement locatif",
-       "description": "Montage pensé pour la rentabilité : durée, différé, assurance et prise en compte des loyers."
-      }
+      "@type": "OfferCatalog",
+      "name": "Assurances des professionnels",
+      "itemListElement": [
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-rc-pro.html#service",
+         "name": "Responsabilité civile professionnelle",
+         "description": "Les dommages que votre activité cause à vos clients ou à des tiers. Obligatoire pour de nombreux métiers.",
+         "url": "https://assurelo.fr/assurance-rc-pro.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-decennale.html#service",
+         "name": "Assurance décennale, bâtiment et piscine",
+         "description": "Obligatoire pour les artisans du bâtiment et les piscinistes, dès l'ouverture du chantier.",
+         "url": "https://assurelo.fr/assurance-decennale.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-flotte-automobile.html#service",
+         "name": "Flotte automobile",
+         "description": "Un seul contrat pour les voitures et utilitaires de votre entreprise, plus simple à gérer.",
+         "url": "https://assurelo.fr/assurance-flotte-automobile.html"
+        }
+       }
+      ]
      },
      {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Renégociation et rachat de prêt immobilier",
-       "description": "Calcul du gain réel, frais compris, avant toute démarche."
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Regroupement de crédits",
-       "description": "Plusieurs crédits réunis en un seul, avec une mensualité adaptée au budget."
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Assurance emprunteur",
-       "description": "Changement d'assurance de prêt à tout moment (loi Lemoine) pour réduire le coût du crédit."
-      }
+      "@type": "OfferCatalog",
+      "name": "Assurances des particuliers",
+      "itemListElement": [
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-habitation.html#service",
+         "name": "Assurance habitation",
+         "description": "Locataire, propriétaire ou copropriétaire : des garanties adaptées à votre logement.",
+         "url": "https://assurelo.fr/assurance-habitation.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-auto.html#service",
+         "name": "Assurance auto",
+         "description": "Au tiers ou tous risques, jeune conducteur ou malus : un contrat adapté à votre profil.",
+         "url": "https://assurelo.fr/assurance-auto.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-moto.html#service",
+         "name": "Assurance moto",
+         "description": "Moto, scooter ou 125 : garantie du pilote, vol et équipement bien choisis.",
+         "url": "https://assurelo.fr/assurance-moto.html"
+        }
+       },
+       {
+        "@type": "Offer",
+        "itemOffered": {
+         "@type": "Service",
+         "@id": "https://assurelo.fr/assurance-bateau.html#service",
+         "name": "Assurance bateau",
+         "description": "Voilier, bateau à moteur ou semi-rigide : responsabilité civile ou multirisque plaisance.",
+         "url": "https://assurelo.fr/assurance-bateau.html"
+        }
+       }
+      ]
      }
     ]
-   }
+   },
+   "knowsAbout": [
+    "crédit immobilier",
+    "regroupement de crédits",
+    "assurance emprunteur",
+    "responsabilité civile professionnelle",
+    "assurance décennale",
+    "assurance flotte automobile",
+    "assurance habitation",
+    "assurance auto",
+    "assurance moto",
+    "assurance bateau"
+   ]
   },
   {
    "@type": "Person",
@@ -216,7 +316,7 @@
    "@id": "https://assurelo.fr/#page",
    "url": "https://assurelo.fr/",
    "name": "Assurelo | Courtier en crédit immobilier et assurance à Mauguio",
-   "description": "Assurelo, courtier en crédit immobilier et en assurance à Mauguio, près de Montpellier : achat, rachat et regroupement de crédits, assurance emprunteur.",
+   "description": "Courtier en crédit immobilier et en assurance à Mauguio, près de Montpellier : prêts, regroupement de crédits, assurances pour les pros et les particuliers.",
    "isPartOf": {
     "@id": "https://assurelo.fr/#site"
    },
@@ -341,7 +441,7 @@ header .btn{background:var(--gold);color:#1e2d4f;min-height:0;height:var(--B);pa
       <a class="btn cfg-tel" href="tel:0647171642"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="cfg-telt">06 47 17 16 42</span></a></div>
     <div class="hright"><a class="gbadge hg cfg-google" href="https://www.google.com/maps/search/?api=1&amp;query=Assurelo+137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener"><span class="t"><b class="cfg-note">5,0</b><i class="stars" aria-hidden="true">★★★★★</i></span><span><span class="cfg-nbn">43</span> avis<span class="g"> Google</span></span></a></div>
     <nav aria-label="Menu principal">
-      <a href="#financements">Financements</a><a href="#simulateurs">Simulateurs</a><a href="#methode">Méthode</a><a href="#avis">Avis</a><a href="#actualites">Actualités</a><a href="#contact">Contact</a>
+      <a href="#financements">Financements</a><a href="#assurances">Assurances</a><a href="#simulateurs">Simulateurs</a><a href="#methode">Méthode</a><a href="#avis">Avis</a><a href="#actualites">Actualités</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -422,7 +522,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:34px;margin-top:8px
 .strip span::after{content:"✦";margin-left:44px;font-size:14px;vertical-align:middle;color:var(--navy)}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
-<div class="strip" aria-hidden="true"><div id="strip"><span>Rachat de prêt</span><span>Regroupement de crédits</span><span>Assurance emprunteur</span><span>Prêt à taux zéro</span><span>Premier achat</span><span>Achat dans le neuf</span><span>Crédit immobilier</span><span>Investissement locatif</span><span>Rachat de prêt</span><span>Regroupement de crédits</span><span>Assurance emprunteur</span><span>Prêt à taux zéro</span><span>Premier achat</span><span>Achat dans le neuf</span><span>Crédit immobilier</span><span>Investissement locatif</span></div></div>
+<div class="strip" aria-hidden="true"><div id="strip"><span>Crédit immobilier</span><span>Rachat de prêt</span><span>Regroupement de crédits</span><span>Assurance emprunteur</span><span>Prêt à taux zéro</span><span>Investissement locatif</span><span>RC professionnelle</span><span>Assurance décennale</span><span>Flotte automobile</span><span>Assurance habitation</span><span>Assurance auto et moto</span><span>Assurance bateau</span><span>Crédit immobilier</span><span>Rachat de prêt</span><span>Regroupement de crédits</span><span>Assurance emprunteur</span><span>Prêt à taux zéro</span><span>Investissement locatif</span><span>RC professionnelle</span><span>Assurance décennale</span><span>Flotte automobile</span><span>Assurance habitation</span><span>Assurance auto et moto</span><span>Assurance bateau</span></div></div>
 
 <style>
 .tx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:44px;align-items:start}
@@ -476,9 +576,28 @@ input[type=range]{width:100%;accent-color:var(--navy);height:34px;margin-top:8px
   <div class="w">
     <h2>Un financement adapté à <em>chaque projet</em></h2>
     <p class="lead mute">Acheter, investir ou revoir un crédit en cours : nous recherchons la solution la moins coûteuse sur toute la durée de votre prêt.</p>
-    <div class="fin" id="fin"><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M7 9.5V20h10V9.5M10 20v-5h4v5"></path></svg></span><h3>Achat de résidence principale</h3><p>Premier achat ou nouveau projet : étude de votre capacité, recherche du meilleur taux et des prêts aidés (PTZ, Action Logement) quand vous y avez droit.</p><a class="go" href="#contact" data-proj="Achat de résidence principale">Parler de ce projet <i>→</i></a></article><article class="fc"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h10v17M15 9h4v12M8 8h2M8 12h2M8 16h2M18 13h0M18 17h0"></path></svg></span><h3>Investissement locatif</h3><p>Un montage pensé pour la rentabilité : durée, différé, assurance et prise en compte des loyers futurs par la banque.</p><a class="go" href="#contact" data-proj="Investissement locatif">Parler de ce projet <i>→</i></a></article><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"></path></svg></span><h3>Renégociation et rachat de prêt</h3><p>Votre prêt a été signé à un taux élevé ? Nous chiffrons le gain réel, frais compris, avant toute démarche.</p><a class="go" href="#contact" data-proj="Renégociation ou rachat de prêt">Parler de ce projet <i>→</i></a></article><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v6a7 7 0 0 0 14 0V5M12 18v3M9 21h6"></path></svg></span><h3>Regroupement de crédits</h3><p>Plusieurs crédits réunis en un seul, avec une mensualité adaptée à votre budget. Allonger la durée réduit la mensualité mais augmente le coût total.</p><a class="go" href="#contact" data-proj="Regroupement de crédits">Parler de ce projet <i>→</i></a></article><article class="fc"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6zM9 12l2 2 4-4"></path></svg></span><h3>Assurance emprunteur</h3><p>Vous pouvez changer d'assurance de prêt à tout moment. Sur la durée d'un crédit, l'économie se chiffre souvent en milliers d'euros.</p><a class="go" href="#contact" data-proj="Assurance emprunteur">Parler de ce projet <i>→</i></a></article><article class="fc cta2"><h3>Un doute sur votre capacité d'emprunt ?</h3><p>Trois simulateurs pour y voir clair avant le premier rendez-vous.</p><a class="btn g" href="#simulateurs">Ouvrir les simulateurs</a></article></div>
+    <div class="fin" id="fin"><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M7 9.5V20h10V9.5M10 20v-5h4v5"></path></svg></span><h3><a href="pret-immobilier.html">Achat de résidence principale</a></h3><p>Premier achat ou nouveau projet : étude de votre capacité, recherche du meilleur taux et des prêts aidés (PTZ, Action Logement) quand vous y avez droit.</p><a class="go" href="pret-immobilier.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h10v17M15 9h4v12M8 8h2M8 12h2M8 16h2M18 13h0M18 17h0"></path></svg></span><h3><a href="pret-immobilier.html#investissement-locatif">Investissement locatif</a></h3><p>Un montage pensé pour la rentabilité : durée, différé, assurance et prise en compte des loyers futurs par la banque.</p><a class="go" href="pret-immobilier.html#investissement-locatif">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"></path></svg></span><h3><a href="renegociation-pret-immobilier.html">Renégociation et rachat de prêt</a></h3><p>Votre prêt a été signé à un taux élevé ? Nous chiffrons le gain réel, frais compris, avant toute démarche.</p><a class="go" href="renegociation-pret-immobilier.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v6a7 7 0 0 0 14 0V5M12 18v3M9 21h6"></path></svg></span><h3><a href="regroupement-de-credits.html">Regroupement de crédits</a></h3><p>Plusieurs crédits réunis en un seul, avec une mensualité adaptée à votre budget. Allonger la durée réduit la mensualité mais augmente le coût total.</p><a class="go" href="regroupement-de-credits.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6zM9 12l2 2 4-4"></path></svg></span><h3><a href="assurance-emprunteur.html">Assurance emprunteur</a></h3><p>Vous pouvez changer d'assurance de prêt à tout moment. Sur la durée d'un crédit, l'économie se chiffre souvent en milliers d'euros.</p><a class="go" href="assurance-emprunteur.html">En savoir plus <i>→</i></a></article><article class="fc cta2"><h3>Un doute sur votre capacité d'emprunt ?</h3><p>Trois simulateurs pour y voir clair avant le premier rendez-vous.</p><a class="btn g" href="#simulateurs">Ouvrir les simulateurs</a></article></div>
   </div>
 </section>
+
+<style>
+#assurances{padding-top:24px}.agr{margin-top:44px}.agr>h3{font-size:24px;display:flex;align-items:center;gap:14px}.agr>h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.fin.q{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}.fin.t{margin-top:24px}.fin.q .fc{padding:30px}
+.fc h3 a,.ar h3 a{text-decoration:none}.fc h3 a:hover,.ar h3 a:hover{color:var(--blue)}
+.ar a.go{margin-top:auto;padding-top:12px;font-weight:800;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:10px;align-self:flex-start}
+.allnews{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:10px;color:#fff}.allnews i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1e2d4f;font-style:normal}
+@media(max-width:1000px){.fin.q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.fin.q{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="assurances">
+  <div class="w">
+    <h2>Vos assurances, <em>pros et particuliers</em></h2>
+    <p class="lead mute">Courtier en assurance, nous recherchons auprès des compagnies avec lesquelles nous travaillons le contrat adapté à votre activité, à votre logement ou à vos véhicules.</p>
+    <div class="agr"><h3>Pour les professionnels</h3><div class="fin t"><article class="fc"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span><h3><a href="assurance-rc-pro.html">Responsabilité civile professionnelle</a></h3><p>Les dommages que votre activité cause à vos clients ou à des tiers. Obligatoire pour de nombreux métiers.</p><a class="go" href="assurance-rc-pro.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V11l7-5 7 5v9M9 20v-5h6v5M2 12l10-7 10 7"/></svg></span><h3><a href="assurance-decennale.html">Assurance décennale, bâtiment et piscine</a></h3><p>Obligatoire pour les artisans du bâtiment et les piscinistes, dès l&#x27;ouverture du chantier.</p><a class="go" href="assurance-decennale.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16V9l2-4h9l2 4v7M3 16h13M6 16v2M13 16v2M16 11h3l2 3v2h-5M18 16v2"/></svg></span><h3><a href="assurance-flotte-automobile.html">Flotte automobile</a></h3><p>Un seul contrat pour les voitures et utilitaires de votre entreprise, plus simple à gérer.</p><a class="go" href="assurance-flotte-automobile.html">En savoir plus <i>→</i></a></article></div></div>
+    <div class="agr"><h3>Pour les particuliers</h3><div class="fin q"><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9v11h12V9M10 20v-6h4v6"/></svg></span><h3><a href="assurance-habitation.html">Assurance habitation</a></h3><p>Locataire, propriétaire ou copropriétaire : des garanties adaptées à votre logement.</p><a class="go" href="assurance-habitation.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M7 16v2M17 16v2M6 12h12"/></svg></span><h3><a href="assurance-auto.html">Assurance auto</a></h3><p>Au tiers ou tous risques, jeune conducteur ou malus : un contrat adapté à votre profil.</p><a class="go" href="assurance-auto.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a3 3 0 1 0 0-.01M19 17a3 3 0 1 0 0-.01M5 17l4-6h5l3 6M14 11l2-4h3"/></svg></span><h3><a href="assurance-moto.html">Assurance moto</a></h3><p>Moto, scooter ou 125 : garantie du pilote, vol et équipement bien choisis.</p><a class="go" href="assurance-moto.html">En savoir plus <i>→</i></a></article><article class="fc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18l-2 4H5zM12 3v14M12 4l6 10H12M12 7 7 14h5"/></svg></span><h3><a href="assurance-bateau.html">Assurance bateau</a></h3><p>Voilier, bateau à moteur ou semi-rigide : responsabilité civile ou multirisque plaisance.</p><a class="go" href="assurance-bateau.html">En savoir plus <i>→</i></a></article></div></div>
+  </div>
+</section>
+
 
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:40px;width:fit-content;max-width:100%}
@@ -650,10 +769,11 @@ textarea{min-height:120px;resize:vertical}
 <section class="soft" id="actualites">
   <div class="w">
     <div class="ach">
-      <div><h2>Les actualités <em>du crédit</em></h2>
-      <p class="lead mute">Taux, plafonds, assurance : ce qui change pour votre projet, expliqué simplement. Nouveaux articles chaque semaine.</p></div>
+      <div><h2>Les actualités <em>du crédit et de l'assurance</em></h2>
+      <p class="lead mute">Taux, règles des banques, assurance de prêt, assurances auto, habitation et professionnelles : ce qui change pour vous, expliqué simplement. Nouveaux articles chaque semaine.</p></div>
+      <a class="allnews" href="actualites.html">Toutes les actualités <i>→</i></a>
     </div>
-    <div class="arts" id="arts"><article class="ar"><div class="il"></div><div class="bd"><div class="meta"><span class="chip">Taux</span><span>16 décembre 2026</span><span>3 min de lecture</span></div><h3>Crédit immobilier : la hausse des taux s&#39;accélère en fin d&#39;année</h3><p>Le taux moyen des prêts accordés a pris 0,18 point en un mois. Ce que cela change pour votre projet.</p><button type="button" class="go" data-a="0">Lire l'article <i>→</i></button></div></article><article class="ar"><div class="il"></div><div class="bd"><div class="meta"><span class="chip">Banques</span><span>16 décembre 2026</span><span>3 min de lecture</span></div><h3>Taux d&#39;usure : pourquoi certains dossiers se retrouvent bloqués</h3><p>Le plafond légal du crédit monte moins vite que les taux. Les leviers pour repasser sous la barre.</p><button type="button" class="go" data-a="1">Lire l'article <i>→</i></button></div></article><article class="ar"><div class="il"></div><div class="bd"><div class="meta"><span class="chip">Assurance</span><span>16 décembre 2026</span><span>3 min de lecture</span></div><h3>Assurance emprunteur : changer de contrat pour alléger son prêt</h3><p>Depuis la loi Lemoine, vous pouvez changer d&#39;assurance de prêt à tout moment. Une économie souvent sous-estimée.</p><button type="button" class="go" data-a="2">Lire l'article <i>→</i></button></div></article></div>
+    <div class="arts" id="arts"><article class="ar"><div class="il"></div><div class="bd"><div class="meta"><span class="chip">Taux</span><span>16 décembre 2026</span><span>3 min de lecture</span></div><h3><a href="actualites/2026-12-16-credit-immobilier-la-hausse-des-taux-s-accelere-en-fin-d-annee.html">Crédit immobilier : la hausse des taux s&#39;accélère en fin d&#39;année</a></h3><p>Le taux moyen des prêts accordés a pris 0,18 point en un mois. Ce que cela change pour votre projet.</p><a class="go" href="actualites/2026-12-16-credit-immobilier-la-hausse-des-taux-s-accelere-en-fin-d-annee.html">Lire l'article <i>→</i></a></div></article><article class="ar"><div class="il"></div><div class="bd"><div class="meta"><span class="chip">Banques</span><span>16 décembre 2026</span><span>3 min de lecture</span></div><h3><a href="actualites/2026-12-16-taux-d-usure-pourquoi-certains-dossiers-se-retrouvent-bloques.html">Taux d&#39;usure : pourquoi certains dossiers se retrouvent bloqués</a></h3><p>Le plafond légal du crédit monte moins vite que les taux. Les leviers pour repasser sous la barre.</p><a class="go" href="actualites/2026-12-16-taux-d-usure-pourquoi-certains-dossiers-se-retrouvent-bloques.html">Lire l'article <i>→</i></a></div></article><article class="ar"><div class="il"></div><div class="bd"><div class="meta"><span class="chip">Assurance</span><span>16 décembre 2026</span><span>3 min de lecture</span></div><h3><a href="actualites/2026-12-16-assurance-emprunteur-changer-de-contrat-pour-alleger-son-pret.html">Assurance emprunteur : changer de contrat pour alléger son prêt</a></h3><p>Depuis la loi Lemoine, vous pouvez changer d&#39;assurance de prêt à tout moment. Une économie souvent sous-estimée.</p><a class="go" href="actualites/2026-12-16-assurance-emprunteur-changer-de-contrat-pour-alleger-son-pret.html">Lire l'article <i>→</i></a></div></article></div>
   </div>
 </section>
 
@@ -708,7 +828,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="w">
     <div>
       <h2>Parlons de <em>votre projet</em></h2>
-      <p class="lead mute">Un premier échange suffit pour savoir ce que vous pouvez emprunter et quel taux viser.</p>
+      <p class="lead mute">Un premier échange suffit pour faire le point sur votre financement ou sur vos assurances.</p>
       <a class="cc cfg-tel" href="tel:0647171642"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b class="cfg-telt">06 47 17 16 42</b><span class="cfg-hor">Lundi au vendredi 9h–19h30, samedi 9h–12h30</span></span></a>
       <div class="cc"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span><b class="cfg-adr">137 rue Madeleine Brès, 34130 Mauguio</b><a class="cfg-iti" href="https://www.google.com/maps/dir/?api=1&amp;destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener">Voir l'itinéraire</a></span></div>
       <div class="cc"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></span><span><b>E-mail</b><span class="cfg-mails"><a href="mailto:Laurent@assurelo.fr" style="display:block;overflow-wrap:anywhere">Laurent@assurelo.fr</a><a href="mailto:contact@assurelo.fr" style="display:block;overflow-wrap:anywhere">contact@assurelo.fr</a></span></span></div>
@@ -718,7 +838,7 @@ textarea{min-height:120px;resize:vertical}
       <div class="two"><label class="i">Nom et prénom<input id="c-nom" required autocomplete="name"></label><label class="i">Téléphone<input id="c-tel" type="tel" required autocomplete="tel"></label></div>
       <label class="i">E-mail<input id="c-mail" type="email" autocomplete="email"></label>
       <div class="two">
-        <label class="i">Votre projet<select id="c-proj"><option>Achat de résidence principale</option><option>Investissement locatif</option><option>Renégociation ou rachat de prêt</option><option>Regroupement de crédits</option><option>Assurance emprunteur</option><option>Autre demande</option></select></label>
+        <label class="i">Votre projet<select id="c-proj"><optgroup label="Crédit"><option>Achat de résidence principale</option><option>Investissement locatif</option><option>Renégociation ou rachat de prêt</option><option>Regroupement de crédits</option><option>Assurance emprunteur</option></optgroup><optgroup label="Assurance des professionnels"><option>RC professionnelle</option><option>Assurance décennale</option><option>Flotte automobile</option></optgroup><optgroup label="Assurance des particuliers"><option>Assurance habitation</option><option>Assurance auto</option><option>Assurance moto</option><option>Assurance bateau</option></optgroup><option>Autre demande</option></select></label>
         <label class="i">Quand vous rappeler ?<select id="c-quand"><option>Dès que possible</option><option>En matinée</option><option>Entre midi et deux</option><option>L'après-midi</option><option>En fin de journée</option><option>Le samedi matin</option></select></label>
       </div>
       <label class="i">Un mot sur votre projet<textarea id="c-msg" placeholder="Bien repéré, compromis signé, budget envisagé…"></textarea></label>
@@ -731,7 +851,7 @@ textarea{min-height:120px;resize:vertical}
 
 <style>
 footer{background:var(--navy);color:#e3e9f4;padding:64px 0 40px;border-top:5px solid var(--gold)}
-.fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:44px}
+.fg{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px}
 .fg img{width:260px;height:auto;border-radius:10px;display:block;background:#090101}
 .fg h4{color:#fff;font-size:20px;margin:0 0 16px}.fg a{color:#e3e9f4;text-decoration:none;display:block;margin-bottom:10px}.fg a:hover{color:#fff}
 .fg .gbadge{display:inline-flex;background:#fff;color:#16223d;border:0;margin-top:22px}.fg .gbadge span{color:#566380}
@@ -739,20 +859,21 @@ footer{background:var(--navy);color:#e3e9f4;padding:64px 0 40px;border-top:5px s
 .legal .todo{opacity:.8}
 .call{position:fixed;right:20px;bottom:20px;z-index:40;width:64px;height:64px;border-radius:50%;background:var(--navy);display:grid;place-items:center;box-shadow:0 10px 28px rgba(8,16,36,.4);border:3px solid rgba(255,255,255,.7)}
 .call svg{width:28px;height:28px;fill:#fff}
-@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer>
   <div class="w">
     <div class="fg">
-      <div><img src="logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"><p style="margin-top:20px">Courtier en crédit et en assurance à Mauguio.<br>Des projets accompagnés à Mauguio, à Montpellier et dans tout l'Hérault.</p>
+      <div><img src="logo.png" alt="Assurelo, assurances et crédits" width="518" height="274" loading="lazy"><p style="margin-top:20px">Courtier en crédit et en assurance à Mauguio, à côté de Montpellier.<br>Des projets accompagnés à Mauguio, à Montpellier et dans tout l'Hérault.</p>
         <a class="gbadge cfg-google" href="https://www.google.com/maps/search/?api=1&amp;query=Assurelo+137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener"><b class="cfg-note">5,0</b><i class="stars" aria-hidden="true">★★★★★</i><span class="cfg-nb">43 avis Google</span></a></div>
-      <div><h4>Le cabinet</h4><a href="#financements">Financements</a><a href="#simulateurs">Simulateurs de crédit</a><a href="#methode">Méthode</a><a href="#avis">Avis clients</a><a href="#actualites">Actualités</a><a href="#legal">Mentions légales</a></div>
-      <div><h4>Contact</h4><a class="cfg-tel cfg-telt" href="tel:0647171642">06 47 17 16 42</a><span class="cfg-mails"><a href="mailto:Laurent@assurelo.fr" style="display:block;overflow-wrap:anywhere">Laurent@assurelo.fr</a><a href="mailto:contact@assurelo.fr" style="display:block;overflow-wrap:anywhere">contact@assurelo.fr</a></span><a class="cfg-iti cfg-adr" href="https://www.google.com/maps/dir/?api=1&amp;destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener">137 rue Madeleine Brès, 34130 Mauguio</a><p class="cfg-hor" style="margin-bottom:10px">Lundi au vendredi 9h–19h30, samedi 9h–12h30</p><a class="cfg-google" href="https://www.google.com/maps/search/?api=1&amp;query=Assurelo+137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener">Fiche Google</a><p style="margin-top:6px">ORIAS n°&nbsp;<span class="cfg-orias">17000527</span><br>Existe depuis <span class="cfg-since">décembre 2016</span></p></div>
+      <div><h4>Crédit</h4><a href="pret-immobilier.html">Prêt immobilier</a><a href="renegociation-pret-immobilier.html">Renégociation et rachat de prêt</a><a href="regroupement-de-credits.html">Regroupement de crédits</a><a href="assurance-emprunteur.html">Assurance emprunteur</a><a href="#simulateurs">Simulateurs de crédit</a></div>
+      <div><h4>Assurances</h4><a href="assurance-rc-pro.html">Responsabilité civile professionnelle</a><a href="assurance-decennale.html">Assurance décennale, bâtiment et piscine</a><a href="assurance-flotte-automobile.html">Flotte automobile</a><a href="assurance-habitation.html">Assurance habitation</a><a href="assurance-auto.html">Assurance auto</a><a href="assurance-moto.html">Assurance moto</a><a href="assurance-bateau.html">Assurance bateau</a></div>
+      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="tel:0647171642">06 47 17 16 42</a><span class="cfg-mails"><a href="mailto:Laurent@assurelo.fr" style="display:block;overflow-wrap:anywhere">Laurent@assurelo.fr</a><a href="mailto:contact@assurelo.fr" style="display:block;overflow-wrap:anywhere">contact@assurelo.fr</a></span><a class="cfg-iti cfg-adr" href="https://www.google.com/maps/dir/?api=1&amp;destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener">137 rue Madeleine Brès, 34130 Mauguio</a><p class="cfg-hor" style="margin-bottom:10px">Lundi au vendredi 9h–19h30, samedi 9h–12h30</p><a href="actualites.html">Actualités</a><a href="#avis">Avis clients</a><a href="#mentions">Mentions légales</a></div>
     </div>
     <div class="legal" id="legal">
   <p id="mentions"><strong style="color:#fff">ASSURELO</strong> – Laurent BOYAJEAN, entrepreneur individuel – 137 rue Madeleine Brès, 34130 Mauguio – 06 47 17 16 42 – Laurent@assurelo.fr – RCS Montpellier 824 134 373.</p>
   <p>Courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA), immatriculé à l'ORIAS sous le n° 17 000 527 (vérifiable sur <a href="https://www.orias.fr" target="_blank" rel="noopener">orias.fr</a>), et mandataire d'intermédiaire en opérations de banque et en services de paiement (MIOBSP) de FBS CONSULTING (ORIAS n° 19 003 084) pour le regroupement de crédits. Laurent BOYAJEAN, en sa qualité de courtier, agit dans le cadre des dispositions de l'article L.521-2 II 1° b du Code des assurances. Assuré en responsabilité civile professionnelle et garantie financière conformes aux articles L.512-6 et L.512-7 du Code des assurances. Activité exercée sous le contrôle de l'ACPR, 4 place de Budapest, CS 92459, 75436 Paris Cedex 09.</p>
-  <p>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent (article L.519-6 du Code monétaire et financier). Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Pour un crédit immobilier, l'emprunteur dispose d'un délai de réflexion de dix jours avant d'accepter l'offre de prêt ; si le prêt n'est pas obtenu, le vendeur doit rembourser les sommes versées.</p>
+  <p>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent (article L.519-6 du Code monétaire et financier). Attention ! Un crédit coûte de l'argent et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Pour un crédit immobilier, l'emprunteur dispose d'un délai de réflexion de dix jours avant d'accepter l'offre de prêt ; si le prêt n'est pas obtenu, le vendeur doit rembourser les sommes versées.</p>
   <p>Réclamations : ASSURELO Service Réclamation, 137 rue Madeleine Brès, 34130 Mauguio, ou <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a>. Un accusé de réception vous est adressé sous 10 jours ouvrables maximum et une réponse dans un délai maximum de 2 mois. En cas de désaccord avec la réponse, ou sans réponse dans ce délai, vous pouvez saisir gratuitement le médiateur désigné par ENDYA, association professionnelle agréée par l'ACPR dont ASSURELO est adhérent :</p>
   <p>• Pour le crédit : <strong style="color:#fff">ANM Conso</strong> (Association Nationale des Médiateurs), 2 rue de Colmar, 94300 Vincennes – <a href="https://www.anm-conso.com" target="_blank" rel="noopener">anm-conso.com</a>.<br>• Pour l'assurance : <strong style="color:#fff">La Médiation de l'Assurance</strong>, TSA 50110, 75441 Paris Cedex 09 – <a href="https://www.mediation-assurance.org" target="_blank" rel="noopener">mediation-assurance.org</a>.</p>
   <p>Données personnelles : conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement (UE) 2016/679 (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité des données vous concernant. Vous pouvez l'exercer par e-mail à <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a> ou par courrier à ASSURELO Service Contentieux, 137 rue Madeleine Brès, 34130 Mauguio. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
@@ -782,14 +903,14 @@ const CONFIG = {
   itineraire: "https://www.google.com/maps/dir/?api=1&destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio"
 };
 const SERVICES = [
-  {t: "Achat de résidence principale", p: "Premier achat ou nouveau projet : étude de votre capacité, recherche du meilleur taux et des prêts aidés (PTZ, Action Logement) quand vous y avez droit.", i: "M4 11 12 4l8 7M7 9.5V20h10V9.5M10 20v-5h4v5", proj: "Achat de résidence principale"},
-  {t: "Investissement locatif", p: "Un montage pensé pour la rentabilité : durée, différé, assurance et prise en compte des loyers futurs par la banque.", i: "M5 21V4h10v17M15 9h4v12M8 8h2M8 12h2M8 16h2M18 13h0M18 17h0", g: 1, proj: "Investissement locatif"},
-  {t: "Renégociation et rachat de prêt", p: "Votre prêt a été signé à un taux élevé ? Nous chiffrons le gain réel, frais compris, avant toute démarche.", i: "M4 8h14l-3-3M20 16H6l3 3", proj: "Renégociation ou rachat de prêt"},
-  {t: "Regroupement de crédits", p: "Plusieurs crédits réunis en un seul, avec une mensualité adaptée à votre budget. Allonger la durée réduit la mensualité mais augmente le coût total.", i: "M5 5v6a7 7 0 0 0 14 0V5M12 18v3M9 21h6", proj: "Regroupement de crédits"},
-  {t: "Assurance emprunteur", p: "Vous pouvez changer d'assurance de prêt à tout moment. Sur la durée d'un crédit, l'économie se chiffre souvent en milliers d'euros.", i: "M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6zM9 12l2 2 4-4", g: 1, proj: "Assurance emprunteur"}
+  {t: "Achat de résidence principale", p: "Premier achat ou nouveau projet : étude de votre capacité, recherche du meilleur taux et des prêts aidés (PTZ, Action Logement) quand vous y avez droit.", i: "M4 11 12 4l8 7M7 9.5V20h10V9.5M10 20v-5h4v5", proj: "Achat de résidence principale", u: "pret-immobilier.html"},
+  {t: "Investissement locatif", p: "Un montage pensé pour la rentabilité : durée, différé, assurance et prise en compte des loyers futurs par la banque.", i: "M5 21V4h10v17M15 9h4v12M8 8h2M8 12h2M8 16h2M18 13h0M18 17h0", g: 1, proj: "Investissement locatif", u: "pret-immobilier.html#investissement-locatif"},
+  {t: "Renégociation et rachat de prêt", p: "Votre prêt a été signé à un taux élevé ? Nous chiffrons le gain réel, frais compris, avant toute démarche.", i: "M4 8h14l-3-3M20 16H6l3 3", proj: "Renégociation ou rachat de prêt", u: "renegociation-pret-immobilier.html"},
+  {t: "Regroupement de crédits", p: "Plusieurs crédits réunis en un seul, avec une mensualité adaptée à votre budget. Allonger la durée réduit la mensualité mais augmente le coût total.", i: "M5 5v6a7 7 0 0 0 14 0V5M12 18v3M9 21h6", proj: "Regroupement de crédits", u: "regroupement-de-credits.html"},
+  {t: "Assurance emprunteur", p: "Vous pouvez changer d'assurance de prêt à tout moment. Sur la durée d'un crédit, l'économie se chiffre souvent en milliers d'euros.", i: "M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6zM9 12l2 2 4-4", g: 1, proj: "Assurance emprunteur", u: "assurance-emprunteur.html"}
 ];
 const BANKS = ["La Banque Postale", "CIC", "Société Générale", "Banque Populaire", "Crédit Agricole", "LCL", "Dupuy de Parseval", "Crédit Mutuel", "Caisse d'Épargne", "BNP Paribas", "CFCAL", "My Money Bank", "Crédit Lift", "Créatis", "Sygma", "CGI Finance", "Crédit Municipal de Toulon", "Bank B", "Arkéa Financements"];
-const STRIP = ["Rachat de prêt", "Regroupement de crédits", "Assurance emprunteur", "Prêt à taux zéro", "Premier achat", "Achat dans le neuf", "Crédit immobilier", "Investissement locatif"];
+const STRIP = ["Crédit immobilier", "Rachat de prêt", "Regroupement de crédits", "Assurance emprunteur", "Prêt à taux zéro", "Investissement locatif", "RC professionnelle", "Assurance décennale", "Flotte automobile", "Assurance habitation", "Assurance auto et moto", "Assurance bateau"];
 const AVIS = [
   ["Virginie F.", "Son accompagnement a abouti à l'achat de notre nouvelle maison !"],
   ["Salomé M.", "Les informations et les conseils sont toujours au plus justes."],
@@ -816,6 +937,9 @@ const url = u => /^https:\/\//.test(String(u || "")) ? esc(u) : "#";
 const num = (v, d = 2) => Number(v).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const pc = v => num(v) + "\u00a0%";
 const eur = v => Math.round(v).toLocaleString("fr-FR") + "\u00a0€";
+/* Même calcul que slug_article() dans _outils/gabarits.py */
+const slug = a => a.date + "-" + String(a.titre).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70).replace(/-+$/, "");
+const SERV = {"pret-immobilier": "Prêt immobilier", "renegociation-pret-immobilier": "Renégociation et rachat de prêt", "regroupement-de-credits": "Regroupement de crédits", "assurance-emprunteur": "Assurance emprunteur", "assurance-rc-pro": "Responsabilité civile professionnelle", "assurance-decennale": "Assurance décennale, bâtiment et piscine", "assurance-flotte-automobile": "Flotte automobile", "assurance-habitation": "Assurance habitation", "assurance-auto": "Assurance auto", "assurance-moto": "Assurance moto", "assurance-bateau": "Assurance bateau"};
 const day = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"}); };
 const signed = v => (v >= 0 ? "+" : "−") + num(Math.abs(v)) + " pt";
 const todo = v => v ? esc(v) : `<span class="todo">à compléter</span>`;
@@ -865,9 +989,10 @@ const hdr = $("header"); addEventListener("scroll", () => hdr.classList.toggle("
 for (let i = BANKS.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [BANKS[i], BANKS[j]] = [BANKS[j], BANKS[i]]; }
 $("#banks").innerHTML = [...BANKS, ...BANKS].map((n, i) => `<span${i >= BANKS.length ? ' aria-hidden="true"' : ""}>${esc(n)}</span>`).join("");
 $("#strip").innerHTML = [...STRIP, ...STRIP].map(s => `<span>${esc(s)}</span>`).join("");
-$("#fin").innerHTML = SERVICES.map(s => `<article class="fc"><span class="ico${s.g ? " g" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.i}"/></svg></span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><a class="go" href="#contact" data-proj="${esc(s.proj)}">Parler de ce projet <i>→</i></a></article>`).join("")
+$("#fin").innerHTML = SERVICES.map(s => `<article class="fc"><span class="ico${s.g ? " g" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.i}"/></svg></span><h3><a href="${esc(s.u)}">${esc(s.t)}</a></h3><p>${esc(s.p)}</p><a class="go" href="${esc(s.u)}">En savoir plus <i>→</i></a></article>`).join("")
   + `<article class="fc cta2"><h3>Un doute sur votre capacité d'emprunt ?</h3><p>Trois simulateurs pour y voir clair avant le premier rendez-vous.</p><a class="btn g" href="#simulateurs">Ouvrir les simulateurs</a></article>`;
 $$("[data-proj]").forEach(a => a.addEventListener("click", () => { $("#c-proj").value = a.dataset.proj; }));
+{ const pj = new URLSearchParams(location.search).get("projet"), sel = $("#c-proj"); if (pj && [...sel.options].some(o => o.value === pj)) sel.value = pj; }
 $("#car").innerHTML = AVIS.map(([n, t]) => `<figure class="rv" style="margin:0"><a href="${url(CONFIG.google)}" target="_blank" rel="noopener" style="text-decoration:none" aria-label="Voir les avis sur Google"><i class="stars" style="font-style:normal;font-size:20px">★★★★★</i></a><q>${esc(t)}</q><figcaption class="who"><span class="av">${esc(n[0])}</span><span><b>${esc(n)}</b><small><a href="${url(CONFIG.google)}" target="_blank" rel="noopener" style="color:inherit">Avis Google</a></small></span></figcaption></figure>`).join("");
 const car = $("#car"), stepW = () => car.firstElementChild.getBoundingClientRect().width + 22;
 $("#c-prev").addEventListener("click", () => car.scrollBy({left: -stepW(), behavior: "smooth"}));
@@ -876,7 +1001,7 @@ $("#faqs").innerHTML = FAQ.map(([q, a], i) => `<details${i ? "" : " open"}><summ
 $("#legal").innerHTML = `
   <p id="mentions"><strong style="color:#fff">ASSURELO</strong> – Laurent BOYAJEAN, entrepreneur individuel – ${esc(CONFIG.adresse)} – ${esc(CONFIG.tel)} – ${esc(CONFIG.email)} – RCS Montpellier ${esc(CONFIG.siren)}.</p>
   <p>${esc(CONFIG.statut)}, immatriculé à l'ORIAS sous le n° 17 000 527 (vérifiable sur <a href="https://www.orias.fr" target="_blank" rel="noopener">orias.fr</a>), et mandataire d'intermédiaire en opérations de banque et en services de paiement (MIOBSP) de FBS CONSULTING (ORIAS n° 19 003 084) pour le regroupement de crédits. Laurent BOYAJEAN, en sa qualité de courtier, agit dans le cadre des dispositions de l'article L.521-2 II 1° b du Code des assurances. Assuré en responsabilité civile professionnelle et garantie financière conformes aux articles L.512-6 et L.512-7 du Code des assurances. Activité exercée sous le contrôle de l'ACPR, 4 place de Budapest, CS 92459, 75436 Paris Cedex 09.</p>
-  <p>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent (article L.519-6 du Code monétaire et financier). Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Pour un crédit immobilier, l'emprunteur dispose d'un délai de réflexion de dix jours avant d'accepter l'offre de prêt ; si le prêt n'est pas obtenu, le vendeur doit rembourser les sommes versées.</p>
+  <p>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent (article L.519-6 du Code monétaire et financier). Attention ! Un crédit coûte de l'argent et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Pour un crédit immobilier, l'emprunteur dispose d'un délai de réflexion de dix jours avant d'accepter l'offre de prêt ; si le prêt n'est pas obtenu, le vendeur doit rembourser les sommes versées.</p>
   <p>Réclamations : ASSURELO Service Réclamation, ${esc(CONFIG.adresse)}, ou <a href="mailto:${esc(CONFIG.reclamations)}">${esc(CONFIG.reclamations)}</a>. Un accusé de réception vous est adressé sous 10 jours ouvrables maximum et une réponse dans un délai maximum de 2 mois. En cas de désaccord avec la réponse, ou sans réponse dans ce délai, vous pouvez saisir gratuitement le médiateur désigné par ENDYA, association professionnelle agréée par l'ACPR dont ASSURELO est adhérent :</p>
   <p>• Pour le crédit : <strong style="color:#fff">ANM Conso</strong> (Association Nationale des Médiateurs), 2 rue de Colmar, 94300 Vincennes – <a href="https://www.anm-conso.com" target="_blank" rel="noopener">anm-conso.com</a>.<br>• Pour l'assurance : <strong style="color:#fff">La Médiation de l'Assurance</strong>, TSA 50110, 75441 Paris Cedex 09 – <a href="https://www.mediation-assurance.org" target="_blank" rel="noopener">mediation-assurance.org</a>.</p>
   <p>Données personnelles : conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement (UE) 2016/679 (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité des données vous concernant. Vous pouvez l'exercer par e-mail à <a href="mailto:${esc(CONFIG.reclamations)}">${esc(CONFIG.reclamations)}</a> ou par courrier à ASSURELO Service Contentieux, ${esc(CONFIG.adresse)}. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
@@ -900,9 +1025,9 @@ function illus(a, D, fit) {
     s += t([36, 44, 24, "#fff", 800, "", "Plafond : " + pc(u)]) + `<line x1="36" x2="364" y1="64" y2="64" stroke="#fff" stroke-width="3" stroke-dasharray="10 7"/>`;
     [70, 85, 100, 118, 150].forEach((hh, i) => s += `<rect x="${60 + i * 60}" y="${190 - hh}" width="40" height="${hh}" rx="7" fill="${i === 4 ? "#e8d6a8" : "#fff"}" opacity="${i === 4 ? 1 : .35 + i * .1}"/>`);
     s += `<circle cx="320" cy="64" r="5" fill="#fff"/>` + t([60, 212, 12, "#dfe6f3", 600, "", "Taux + assurance + frais"]) + t([360, 212, 12, "#dfe6f3", 600, "end", "= TAEG"]);
-  } else if (cat.startsWith("assur")) {
+  } else if (cat.startsWith("assur") || cat.startsWith("pro")) {
     s += `<path d="M160 40 110 60v42c0 36 22 62 50 74 28-12 50-38 50-74V60z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="m137 108 17 17 32-34" fill="none" stroke="#e8d6a8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
-    s += t([236, 112, 46, "#fff", 800, "", "−€"]) + t([238, 146, 16, "#fff", 700, "", "Assurance de prêt"]);
+    s += t([236, 112, 46, "#fff", 800, "", "−€"]) + t([238, 146, 16, "#fff", 700, "", (a.service && a.service !== "assurance-emprunteur" && SERV[a.service]) || (cat.startsWith("pro") ? "Assurance pro" : "Assurance de prêt")]);
   } else if (cat.startsWith("aide")) {
     s += `<path d="M90 110 160 50l70 60M110 95v85h100V95" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="146" y="135" width="28" height="45" fill="#e8d6a8"/>` + t([250, 140, 60, "#fff", 800, "", "0 %"]) + t([252, 168, 15, "#fff", 700, "", "Prêt à taux zéro"]);
   } else {
@@ -928,7 +1053,7 @@ function render(D) {
   $("#i-bcel").textContent = `En vigueur depuis le ${D.bce.depuis}. ${D.bce.note || ""}`;
   $("#i-bces").innerHTML = "Source : " + ext(D.bce.url, "Banque centrale européenne") + (D.oat && D.oat.valeur != null ? ` · OAT 10 ans : ${pc(D.oat.valeur)} (${esc(D.oat.date || "")})` : "");
   $("#maj").innerHTML = `<span>Mis à jour le ${esc(day(D.maj))}</span><span>Taux du mois : ${ext(m.url, m.source)}</span>`;
-  $("#arts").innerHTML = (D.articles || []).slice(0, 3).map((a, i) => `<article class="ar"><div class="il">${illus(a, D)}</div><div class="bd"><div class="meta"><span class="chip">${esc(a.cat)}</span><span>${esc(day(a.date))}</span><span>${esc(a.lecture || "3 min")} de lecture</span></div><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><button type="button" class="go" data-a="${i}">Lire l'article <i>→</i></button></div></article>`).join("");
+  $("#arts").innerHTML = (D.articles || []).slice(0, 3).map((a, i) => `<article class="ar"><div class="il">${illus(a, D)}</div><div class="bd"><div class="meta"><span class="chip">${esc(a.cat)}</span><span>${esc(day(a.date))}</span><span>${esc(a.lecture || "3 min")} de lecture</span></div><h3><a href="actualites/${slug(a)}.html">${esc(a.titre)}</a></h3><p>${esc(a.chapo)}</p><a class="go" href="actualites/${slug(a)}.html">Lire l'article <i>→</i></a></div></article>`).join("");
   $$("[data-a]").forEach(b => b.addEventListener("click", () => openArt(+b.dataset.a, b)));
   setRates(); hero(); calc();
 }
@@ -970,7 +1095,7 @@ function setRates() { const d = +$("#s-dur").value; $("#s-tx").value = rateFor(d
 function calc() {
   const yrs = +$("#s-dur").value, n = yrs * 12, k = kf(v("#s-tx"), n), a = v("#s-ass") / 100 / 12;
   const usure = DATA.usure.immo[yrs >= 20 ? 2 : yrs >= 10 ? 1 : 0];
-  let main = "", rows = [], lib = "", warn = "Simulation indicative, sans valeur d'offre de prêt : assurance calculée sur le capital initial, hors frais de garantie et de dossier. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.", alert = "";
+  let main = "", rows = [], lib = "", warn = "Simulation indicative, sans valeur d'offre de prêt : assurance calculée sur le capital initial, hors frais de garantie et de dossier. Attention ! Un crédit coûte de l'argent et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.", alert = "";
   if (mode === "men") {
     const C = v("#s-mnt"), Mc = C * k, Ma = C * a;
     lib = "Votre mensualité, assurance comprise"; main = eur(Mc + Ma);
