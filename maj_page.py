@@ -144,7 +144,7 @@ def llms_taux(D):
 def llms(D, archive):
     B = G.BASE
     l = ["# Assurelo", "",
-         "> Assurelo est le cabinet de Laurent Boyajean, courtier indépendant en crédit et en assurance depuis le 28 décembre 2016, installé à Mauguio (Hérault), à côté de Montpellier. Il présente le dossier de l'emprunteur à plusieurs banques et négocie le taux, l'assurance emprunteur et les frais. Il propose aussi des assurances pour les professionnels (responsabilité civile professionnelle, décennale bâtiment et piscine, flotte automobile) et pour les particuliers (habitation, auto, moto, bateau).",
+         "> Assurelo est le cabinet de Laurent Boyajean, courtier indépendant en crédit et en assurance depuis le 28 décembre 2016, installé à Mauguio (Hérault), à côté de Montpellier. Il présente le dossier de l'emprunteur à plusieurs banques et négocie le taux, l'assurance emprunteur et les frais. Il propose aussi des assurances pour les professionnels (responsabilité civile professionnelle, décennale du bâtiment, flotte automobile) et pour les particuliers (habitation, auto, moto, bateau).",
          "", "## L'essentiel", "",
          "- Nom : ASSURELO (Assurelo assurances et crédits), entreprise individuelle de Laurent Boyajean",
          f"- Adresse : {G.SITE['adresse']}, France",

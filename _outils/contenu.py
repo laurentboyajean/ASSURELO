@@ -207,21 +207,21 @@ PAGES = [
         liens=["assurance-decennale", "assurance-flotte-automobile", "assurance-habitation"],
     ),
     dict(
-        slug="assurance-decennale", groupe="pro", court="Assurance décennale, bâtiment et piscine", icone=I["chantier"],
+        slug="assurance-decennale", groupe="pro", court="Assurance décennale", icone=I["chantier"],
         proj="Assurance décennale", type="Courtage en assurance de responsabilité civile décennale",
-        titre="Assurance décennale bâtiment et piscine | Assurelo",
-        desc="Assurance décennale pour les artisans du bâtiment et les piscinistes : obligatoire avant l'ouverture du chantier. Étude de vos activités par un courtier à Mauguio.",
-        h1="Assurance décennale : *bâtiment et piscine*",
-        intro="Artisan, entreprise du bâtiment ou constructeur de piscines : la responsabilité décennale vous engage pendant dix ans après la réception des travaux. Nous recherchons l'assurance adaptée à vos activités.",
-        carte="Obligatoire pour les artisans du bâtiment et les piscinistes, dès l'ouverture du chantier.",
+        titre="Assurance décennale du bâtiment à Mauguio | Assurelo",
+        desc="Assurance décennale pour les artisans et entreprises du bâtiment : obligatoire avant l'ouverture du chantier. Étude de vos activités par un courtier à Mauguio.",
+        h1="Assurance décennale : *vos chantiers couverts*",
+        intro="Artisan ou entreprise du bâtiment : la responsabilité décennale vous engage pendant dix ans après la réception des travaux. Nous recherchons l'assurance adaptée à vos activités.",
+        carte="Obligatoire pour les artisans et entreprises du bâtiment, dès l'ouverture du chantier.",
         sections=[
             dict(h="Une assurance obligatoire", blocs=[
                 ("p", "Tout constructeur d'un ouvrage doit être assuré en responsabilité civile décennale et pouvoir le justifier dès l'ouverture du chantier. Pendant dix ans après la réception, il répond des dommages qui compromettent la solidité de l'ouvrage ou le rendent impropre à sa destination (article 1792 du Code civil)."),
                 ("p", "Travailler sans décennale expose à des sanctions pénales : jusqu'à six mois d'emprisonnement et 75 000 € d'amende."),
             ]),
-            dict(h="Piscines : une activité à part entière", blocs=[
-                ("p", "Une piscine enterrée ou semi-enterrée est un ouvrage : le pisciniste qui la construit ou la rénove est soumis à la garantie décennale. Une fissure de structure ou un défaut d'étanchéité qui rend le bassin inutilisable peut relever de cette garantie, avec des réparations coûteuses."),
-                ("p", "D'où l'importance de déclarer précisément chacune de vos activités : terrassement, maçonnerie, étanchéité, local technique, plage et margelles."),
+            dict(h="Bien déclarer vos activités", blocs=[
+                ("p", "Un contrat décennale ne couvre que les activités qui y sont déclarées : maçonnerie, charpente, couverture, plomberie, électricité, étanchéité… Un sinistre lié à une activité non déclarée peut ne pas être pris en charge."),
+                ("p", "D'où l'importance de décrire précisément votre métier, y compris les travaux que vous réalisez de temps en temps."),
             ]),
             dict(h="Sur vos devis et factures", blocs=[
                 ("p", "Depuis la loi Pinel de 2014, votre assurance décennale doit figurer sur vos devis et factures : nom et coordonnées de l'assureur, couverture géographique du contrat. Vos clients et les donneurs d'ordre vous demanderont aussi votre attestation."),
