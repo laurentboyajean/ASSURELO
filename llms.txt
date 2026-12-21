@@ -41,12 +41,25 @@ Un seul interlocuteur du premier échange à la signature : étude du besoin, re
 
 ## Pages utiles
 
-- [Simulateurs de crédit](https://assurelo.fr/#simulateurs) : mensualité, capacité d'emprunt et coût du crédit.
+- [Qui suis-je ?](https://assurelo.fr/qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.
+- [Guides et simulateurs](https://assurelo.fr/guides.html)
 - [Questions fréquentes](https://assurelo.fr/#faq)
 - [Toutes les actualités](https://assurelo.fr/actualites.html)
 - [Demande de rappel](https://assurelo.fr/#contact)
 - [Fiche Google et avis](https://g.page/r/CbnuwaUmYqc7EBM)
 - [Mentions légales, réclamations et médiation](https://assurelo.fr/#mentions)
+
+## Simulateurs (avec les taux du mois)
+
+- [Capacité d'emprunt](https://assurelo.fr/simulateur-capacite-emprunt.html) : Combien pouvez-vous emprunter avec vos revenus, assurance comprise ?
+- [Mensualité et coût du crédit](https://assurelo.fr/simulateur-mensualite-credit-immobilier.html) : Votre mensualité, assurance comprise, et le coût total selon la durée.
+- [Économie sur l'assurance de prêt](https://assurelo.fr/simulateur-assurance-emprunteur.html) : Comparez l'assurance de la banque et une assurance déléguée.
+
+## Guides pratiques
+
+- [Premier achat immobilier : les étapes](https://assurelo.fr/guide-premier-achat-immobilier.html) : Du budget à la remise des clés, les sept étapes d'un premier achat.
+- [Combien emprunter avec 3 000 € de revenus ?](https://assurelo.fr/guide-combien-emprunter-3000-euros.html) : Le calcul pas à pas, avec les taux du mois mis à jour chaque semaine.
+- [Changer d'assurance auto : mode d'emploi](https://assurelo.fr/guide-changer-assurance-auto.html) : Quand et comment changer d'assureur, sans rester un jour sans assurance.
 
 ## Taux du moment (mis à jour le 16 décembre 2026)
 

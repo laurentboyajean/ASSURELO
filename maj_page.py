@@ -8,7 +8,11 @@ sinon que des cases vides. Ce script :
     réécrit ces zones à l'identique au chargement : rien ne change pour le visiteur) ;
   - archive chaque article dans _outils/archive.json et lui crée sa propre page
     dans actualites/, ainsi que la liste actualites.html ;
-  - régénère les pages services (contenu dans _outils/contenu.py) ;
+  - régénère les pages services (contenu dans _outils/contenu.py), les
+    simulateurs, les guides, guides.html et qui-suis-je.html (contenu dans
+    _outils/contenu_plus.py, qui contient aussi les réglages : formulaire,
+    rendez-vous, WhatsApp, statistiques) : simulateurs et guide « 3 000 € »
+    reprennent les taux de la semaine ;
   - régénère sitemap.xml et llms.txt.
 
 Usage (après chaque mise à jour de taux.json) :  python3 -B maj_page.py
@@ -22,7 +26,9 @@ from decimal import Decimal, ROUND_HALF_UP
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, "_outils"))
 import gabarits as G  # noqa: E402
+import gabarits_plus as GP  # noqa: E402
 from contenu import MAJ_PAGES, PAGES, GROUPES  # noqa: E402
+from contenu_plus import APROPOS, GUIDES, MAJ_PLUS, SIMULATEURS  # noqa: E402
 P = lambda f: os.path.join(ICI, f)
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
@@ -163,13 +169,18 @@ def llms(D, archive):
     l += ["## Comment ça se passe", "",
           "Un seul interlocuteur du premier échange à la signature : étude du besoin, recherche auprès des banques ou des assureurs avec lesquels le cabinet travaille, négociation, accompagnement jusqu'au contrat. Pour un crédit, les honoraires sont présentés par écrit dès le départ dans une convention, et aucune somme ne peut être demandée avant l'obtention du prêt (article L.519-6 du Code monétaire et financier).",
           "", "## Pages utiles", "",
-          f"- [Simulateurs de crédit]({B}#simulateurs) : mensualité, capacité d'emprunt et coût du crédit.",
+          f"- [Qui suis-je ?]({B}qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.",
+          f"- [Guides et simulateurs]({B}guides.html)",
           f"- [Questions fréquentes]({B}#faq)",
           f"- [Toutes les actualités]({B}actualites.html)",
           f"- [Demande de rappel]({B}#contact)",
           "- [Fiche Google et avis](https://g.page/r/CbnuwaUmYqc7EBM)",
           f"- [Mentions légales, réclamations et médiation]({B}#mentions)",
-          "", llms_taux(D), "", "## Dernières actualités", ""]
+          "", "## Simulateurs (avec les taux du mois)", ""]
+    l += [f"- [{s['court']}]({B}{s['slug']}.html) : {s['carte']}" for s in SIMULATEURS]
+    l += ["", "## Guides pratiques", ""]
+    l += [f"- [{g['court']}]({B}{g['slug']}.html) : {g['carte']}" for g in GUIDES]
+    l += ["", llms_taux(D), "", "## Dernières actualités", ""]
     l += [f"- [{a['titre']}]({B}actualites/{a['slug']}.html) ({day(a['date'])}) : {a['chapo']}" for a in archive[:6]]
     l += ["", G.MENTION_CREDIT + " Les taux indiqués sont des moyennes publiées par les sources citées et ne constituent pas une offre de prêt."]
     return "\n".join(l).replace(NNBSP, " ").replace(NBSP, " ").rstrip() + "\n"
@@ -178,10 +189,30 @@ def llms(D, archive):
 def plan_du_site(D, archive):
     B = G.BASE
     urls = [(B, D["maj"])] + [(f"{B}{p['slug']}.html", MAJ_PAGES) for p in PAGES]
+    urls += [(f"{B}{s['slug']}.html", D["maj"]) for s in SIMULATEURS]
+    urls += [(f"{B}{g['slug']}.html", D["maj"] if g["dynamique"] else MAJ_PLUS) for g in GUIDES]
+    urls += [(B + "guides.html", MAJ_PLUS), (f"{B}{APROPOS['slug']}.html", MAJ_PLUS)]
     urls.append((B + "actualites.html", archive[0]["date"] if archive else D["maj"]))
     urls += [(f"{B}actualites/{a['slug']}.html", a.get("modifie") or a["date"]) for a in archive]
     lignes = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{lignes}</urlset>\n'
+
+
+def maj_reglages(html):
+    """Recopie dans index.html ce qui dépend des réglages (contenu_plus.REGLAGES)
+    et les colonnes du pied de page communes à toutes les pages."""
+    R = GP.reglages()
+    html = set_inner(html, "cta-plus", GP.cartes_contact_plus())
+    html = set_inner(html, "cf-rgpd", GP.mention_formulaire())
+    plus = GP.rgpd_plus()
+    html = set_inner(html, "rgpd-plus", (" " + esc(plus)) if plus else "")
+    cols = re.match(r'<div class="fg">(.*)</div>$', G.colonnes_pied("", ""), re.S).group(1)
+    html = set_inner(html, "pied-cols", cols)
+    html, k1 = re.subn(r"<!--STATS-->.*?<!--/STATS-->", lambda _: "<!--STATS-->" + GP.stats_html() + "<!--/STATS-->", html, count=1, flags=re.S)
+    html, k2 = re.subn(r'/\*W3F\*/".*?"/\*FIN\*/', lambda _: '/*W3F*/' + json.dumps(R["web3forms"]) + '/*FIN*/', html, count=1)
+    if k1 != 1 or k2 != 1:
+        sys.exit("Repère STATS ou W3F introuvable dans index.html. Rien n'a été modifié.")
+    return html
 
 
 def archiver(D):
@@ -220,6 +251,7 @@ def main():
     neuf, k = re.subn(r"const FALLBACK = /\*FALLBACK\*/.*?;\n", lambda _: f"const FALLBACK = /*FALLBACK*/{secours};\n", neuf, count=1)
     if k != 1:
         sys.exit("Repère FALLBACK introuvable. Rien n'a été modifié.")
+    neuf = maj_reglages(neuf)
     neuf, k = re.subn(r'"dateModified": "\d{4}-\d{2}-\d{2}"', f'"dateModified": "{D["maj"]}"', neuf, count=1)
     if k != 1 or "</html>" not in neuf or len(neuf) < 0.8 * len(html):
         sys.exit("Résultat inattendu. Rien n'a été modifié.")
@@ -232,6 +264,12 @@ def main():
         fichiers[p["slug"] + ".html"] = G.page_service(p)
     for a in archive:
         fichiers[f"actualites/{a['slug']}.html"] = G.page_article(a)
+    for x in SIMULATEURS:
+        fichiers[x["slug"] + ".html"] = GP.page_simulateur(x, D)
+    for x in GUIDES:
+        fichiers[x["slug"] + ".html"] = GP.page_guide(x, D)
+    fichiers["guides.html"] = GP.page_sommaire(archive)
+    fichiers[APROPOS["slug"] + ".html"] = GP.page_apropos()
     for f, txt in fichiers.items():
         if f.endswith(".html") and ("</html>" not in txt or len(txt) < 2000):
             sys.exit(f"Page {f} anormale. Rien n'a été modifié.")

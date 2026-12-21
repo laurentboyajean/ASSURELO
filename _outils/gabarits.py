@@ -35,6 +35,12 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 NBSP = "\u00a0"
 
 
+def _plus():
+    """Module des réglages et pages complémentaires (import différé : il importe ce module)."""
+    import gabarits_plus
+    return gabarits_plus
+
+
 def quote(s):
     return _quote(s, safe="")
 
@@ -141,7 +147,7 @@ def tete(titre, desc, url, r, ld_obj, og_type="website"):
 <script type="application/ld+json">
 {ld(ld_obj)}
 </script>
-</head>
+{_plus().stats_html()}</head>
 <body>
 """
 
@@ -151,7 +157,7 @@ def entete(r):
     return f"""<header class="top">
   <div class="w hd">
     <a class="lg" href="{h}"><img src="{r}logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"></a>
-    <nav aria-label="Menu principal"><a href="{h}#financements">Crédit</a><a href="{h}#assurances">Assurances</a><a href="{r}actualites.html">Actualités</a><a href="{h}#contact">Contact</a></nav>
+    <nav aria-label="Menu principal"><a href="{h}#financements">Crédit</a><a href="{h}#assurances">Assurances</a><a href="{r}guides.html">Simulateurs et guides</a><a href="{r}actualites.html">Actualités</a><a href="{r}qui-suis-je.html">Qui suis-je ?</a><a href="{h}#contact">Contact</a></nav>
     <a class="btn g tel" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a>
   </div>
 </header>
@@ -166,9 +172,9 @@ def colonnes_pied(r, ancre_accueil):
     return f"""<div class="fg">
       <div><img src="{r}logo.png" alt="Assurelo, assurances et crédits" width="518" height="274" loading="lazy"><p style="margin-top:20px">Courtier en crédit et en assurance à Mauguio, à côté de Montpellier.<br>Des projets accompagnés à Mauguio, à Montpellier et dans tout l'Hérault.</p>
         <a class="gbadge cfg-google" href="{e(SITE['google'])}" target="_blank" rel="noopener"><b class="cfg-note">{SITE['note']}</b><i class="stars" aria-hidden="true">★★★★★</i><span class="cfg-nb">{SITE['nb']} avis Google</span></a></div>
-      <div><h4>Crédit</h4>{credit}<a href="{h}#simulateurs">Simulateurs de crédit</a></div>
+      <div><h4>Crédit</h4>{credit}<a href="{r}guides.html#simulateurs">Simulateurs de crédit</a></div>
       <div><h4>Assurances</h4>{assur}</div>
-      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="{SITE['tel_href']}">{SITE['tel']}</a><span class="cfg-mails"><a href="mailto:{SITE['email']}" style="display:block;overflow-wrap:anywhere">{SITE['email']}</a><a href="mailto:{SITE['email2']}" style="display:block;overflow-wrap:anywhere">{SITE['email2']}</a></span><a class="cfg-iti cfg-adr" href="{e(SITE['iti'])}" target="_blank" rel="noopener">{e(SITE['adresse'])}</a><p class="cfg-hor" style="margin-bottom:10px">{e(SITE['horaires'])}</p><a href="{r}actualites.html">Actualités</a><a href="{h}#avis">Avis clients</a><a href="{h}#mentions">Mentions légales</a></div>
+      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="{SITE['tel_href']}">{SITE['tel']}</a><span class="cfg-mails"><a href="mailto:{SITE['email']}" style="display:block;overflow-wrap:anywhere">{SITE['email']}</a><a href="mailto:{SITE['email2']}" style="display:block;overflow-wrap:anywhere">{SITE['email2']}</a></span><a class="cfg-iti cfg-adr" href="{e(SITE['iti'])}" target="_blank" rel="noopener">{e(SITE['adresse'])}</a><p class="cfg-hor" style="margin-bottom:10px">{e(SITE['horaires'])}</p><a href="{r}qui-suis-je.html">Qui suis-je ?</a><a href="{r}guides.html">Guides pratiques</a><a href="{r}actualites.html">Actualités</a><a href="{h}#avis">Avis clients</a><a href="{h}#mentions">Mentions légales</a></div>
     </div>"""
 
 
@@ -196,7 +202,7 @@ def bande_contact(r, proj):
   <div class="w">
     <div><h2>Parlons de <em>votre projet</em></h2>
     <p>Un premier échange par téléphone suffit pour faire le point. Du lundi au vendredi de 9 h à 19 h 30, le samedi de 9 h à 12 h 30.</p></div>
-    <div class="cta"><a class="btn g" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a><a class="btn l" href="{h}{q}#contact">Demander à être rappelé</a></div>
+    <div class="cta"><a class="btn g" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a><a class="btn l" href="{h}{q}#contact">Demander à être rappelé</a>{_plus().boutons_plus()}</div>
   </div>
 </section>
 """
@@ -209,6 +215,10 @@ def blocs_html(blocs, r):
             out.append(f"<p>{en_ligne(b[1], r)}</p>")
         elif b[0] == "ul":
             out.append('<ul class="checks">' + "".join(f"<li>{en_ligne(x, r)}</li>" for x in b[1]) + "</ul>")
+        elif b[0] == "tab":
+            tete_ = "".join(f"<th>{typo(e(x))}</th>" for x in b[1])
+            lignes = "".join("<tr>" + "".join(f"<td>{typo(e(x))}</td>" for x in l) + "</tr>" for l in b[2])
+            out.append(f'<div class="tbw"><table class="tb"><thead><tr>{tete_}</tr></thead><tbody>{lignes}</tbody></table></div>')
         elif b[0] == "box":
             out.append(f'<aside class="box"><b>Bon à savoir</b><p>{en_ligne(b[1], r)}</p></aside>')
     return "\n".join(out)
@@ -258,7 +268,7 @@ def page_service(p):
     <nav class="fil" aria-label="Fil d'Ariane"><a href="./">Accueil</a><span aria-hidden="true">›</span><a href="./{ancre}">{e(groupe)}</a><span aria-hidden="true">›</span><span aria-current="page">{e(p['court'])}</span></nav>
     <h1>{en_ligne(p['h1'], r)}</h1>
     <p class="lead">{en_ligne(p['intro'], r)}</p>
-    <div class="cta"><a class="btn g" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a><a class="btn l" href="./?projet={e(quote(p['proj']))}#contact">Demander à être rappelé</a></div>
+    <div class="cta"><a class="btn g" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a><a class="btn l" href="./?projet={e(quote(p['proj']))}#contact">Demander à être rappelé</a>{_plus().boutons_plus()}</div>
     <a class="gnote" href="{e(SITE['google'])}" target="_blank" rel="noopener"><i class="stars" aria-hidden="true">★★★★★</i> {SITE['note']} sur 5, {SITE['nb']} avis Google</a>
   </div>
 </section>
