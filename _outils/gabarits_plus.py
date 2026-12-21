@@ -468,6 +468,7 @@ def page_documents():
     fichiers = "".join(f'<label class="i fich">Document {i}<input type="file" name="Document_{i}" accept="{ACCEPT}"{" required" if i == 1 else ""}></label>'
                        for i in range(1, 7))
     action = "https://formsubmit.co/" + e(R["documents"])
+    wa = f' ou sur <a href="https://wa.me/{R["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a>' if R["whatsapp"] else ""
     corps = f"""<section class="hero2">
   <div class="w">
     {fil(("Accueil", "./"), ("Envoyer vos documents", ""))}
@@ -491,6 +492,7 @@ def page_documents():
       <label class="i">Un mot pour accompagner l'envoi (facultatif)<textarea name="Message" rows="3"></textarea></label>
       <button class="btn" type="submit" id="d-btn">Envoyer mes documents</button>
       <p class="small mute">PDF, photos (JPG, PNG, HEIC) ou fichiers Office, 10 Mo au total par envoi. Une vérification anti-robot peut vous être demandée avant l'envoi. Vos documents servent uniquement à l'étude de votre dossier (<a href="./#mentions">données personnelles</a>).</p>
+      <p class="small mute">Un souci pendant l'envoi ? Envoyez-les par e-mail à <a href="mailto:{SITE['email']}">{SITE['email']}</a>{wa}.</p>
     </form>
   </div>
 </section>
