@@ -13,7 +13,7 @@ REGLAGES = dict(
     # Clé d'accès Web3Forms (reçue par e-mail sur web3forms.com) : le formulaire
     # de rappel arrive alors directement dans la boîte mail. Sans clé, le
     # formulaire prépare un e-mail dans la messagerie du visiteur.
-    web3forms="",
+    web3forms="941c625a-d592-4ca0-bb63-cbc542d03e5c",
     # Lien de la page de réservation Google Agenda (https://calendar.app.google/…)
     rdv="",
     # Numéro WhatsApp au format international, sans + ni espaces (ex. 33647171642)

@@ -850,7 +850,7 @@ textarea{min-height:120px;resize:vertical}
       <label class="i">Un mot sur votre projet<textarea id="c-msg" placeholder="Bien repéré, compromis signé, budget envisagé…"></textarea></label>
       <input type="checkbox" name="botcheck" id="c-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit" id="cf-btn">Demander à être rappelé</button>
-      <p class="small mute" id="cf-rgpd">Vos coordonnées servent uniquement à vous recontacter au sujet de votre projet.</p>
+      <p class="small mute" id="cf-rgpd">Vos coordonnées servent uniquement à vous recontacter au sujet de votre projet. Votre demande nous est transmise par e-mail via le service Web3Forms (<a href="#mentions">en savoir plus</a>).</p>
       <div id="cf-out" aria-live="polite"></div>
     </form>
   </div>
@@ -883,7 +883,7 @@ footer{background:var(--navy);color:#e3e9f4;padding:64px 0 40px;border-top:5px s
   <p>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent (article L.519-6 du Code monétaire et financier). Attention ! Un crédit coûte de l'argent et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Pour un crédit immobilier, l'emprunteur dispose d'un délai de réflexion de dix jours avant d'accepter l'offre de prêt ; si le prêt n'est pas obtenu, le vendeur doit rembourser les sommes versées.</p>
   <p>Réclamations : ASSURELO Service Réclamation, 137 rue Madeleine Brès, 34130 Mauguio, ou <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a>. Un accusé de réception vous est adressé sous 10 jours ouvrables maximum et une réponse dans un délai maximum de 2 mois. En cas de désaccord avec la réponse, ou sans réponse dans ce délai, vous pouvez saisir gratuitement le médiateur désigné par ENDYA, association professionnelle agréée par l'ACPR dont ASSURELO est adhérent :</p>
   <p>• Pour le crédit : <strong style="color:#fff">ANM Conso</strong> (Association Nationale des Médiateurs), 2 rue de Colmar, 94300 Vincennes – <a href="https://www.anm-conso.com" target="_blank" rel="noopener">anm-conso.com</a>.<br>• Pour l'assurance : <strong style="color:#fff">La Médiation de l'Assurance</strong>, TSA 50110, 75441 Paris Cedex 09 – <a href="https://www.mediation-assurance.org" target="_blank" rel="noopener">mediation-assurance.org</a>.</p>
-  <p>Données personnelles : conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement (UE) 2016/679 (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité des données vous concernant. Vous pouvez l'exercer par e-mail à <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a> ou par courrier à ASSURELO Service Contentieux, 137 rue Madeleine Brès, 34130 Mauguio. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).<span id="rgpd-plus"></span></p>
+  <p>Données personnelles : conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement (UE) 2016/679 (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité des données vous concernant. Vous pouvez l'exercer par e-mail à <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a> ou par courrier à ASSURELO Service Contentieux, 137 rue Madeleine Brès, 34130 Mauguio. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).<span id="rgpd-plus"> Formulaire de demande de rappel : les informations que vous saisissez servent uniquement à répondre à votre demande, à votre initiative. Elles sont acheminées jusqu&#39;à la boîte e-mail du cabinet par le prestataire Web3Forms (Web3Creative, Inde), qui en garde une copie 30 jours au plus. Le cabinet les conserve au plus 3 ans après notre dernier échange si aucun contrat n&#39;est conclu.</span></p>
   <p>Éditeur et directeur de la publication : Laurent BOYAJEAN. Hébergeur : GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – +1 877 448 4820. Les taux affichés sont des moyennes publiées par les sources citées et ne constituent pas une offre de prêt.</p></div>
   </div>
 </footer>
@@ -899,7 +899,7 @@ const CONFIG = {
   horaires: "Lundi au vendredi 9h–19h30, samedi 9h–12h30",
   email: "Laurent@assurelo.fr",
   email2: "contact@assurelo.fr",
-  web3forms: /*W3F*/""/*FIN*/, /* clé Web3Forms : réglée dans _outils/contenu_plus.py */
+  web3forms: /*W3F*/"941c625a-d592-4ca0-bb63-cbc542d03e5c"/*FIN*/, /* clé Web3Forms : réglée dans _outils/contenu_plus.py */
   note: "5,0", avis: 43,
   orias: "17000527", siren: "824 134 373", mediateur: "ANM Conso (crédit) et La Médiation de l'Assurance (assurance), via ENDYA", hebergeur: "GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – +1 877 448 4820",
   reclamations: "reclamations@assurelo.fr",
