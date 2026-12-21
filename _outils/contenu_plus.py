@@ -250,7 +250,7 @@ APROPOS = dict(
     titre="Laurent Boyajean, courtier en crédit et en assurance à Mauguio | Assurelo",
     desc="Laurent Boyajean finance entreprises et particuliers depuis 2003 et est courtier indépendant en crédit et en assurance depuis 2016 à Mauguio, près de Montpellier.",
     h1="Laurent Boyajean, *votre courtier à Mauguio*",
-    intro="Je finance des entreprises et des particuliers depuis plus de 20 ans (depuis octobre 2003, pour être précis), et c'est fort de cette expérience que je me suis lancé comme courtier indépendant en décembre 2016. J'accompagne mes clients du premier échange à la signature, au cabinet de Mauguio, par téléphone ou en visio.",
+    intro="Je finance des entreprises et des particuliers depuis plus de 20 ans (depuis octobre 2003, pour être précis), et c'est fort de cette expérience que je me suis lancé comme courtier indépendant depuis 2016. J'accompagne mes clients du premier échange à la signature, au cabinet de Mauguio, par téléphone ou en visio.",
     # Paragraphes facultatifs d'une section « Mon parcours » (vide : la section n'apparaît pas).
     parcours=[],
     sections=[
