@@ -9,7 +9,7 @@ sinon que des cases vides. Ce script :
   - archive chaque article dans _outils/archive.json et lui crée sa propre page
     dans actualites/, ainsi que la liste actualites.html ;
   - régénère les pages services (contenu dans _outils/contenu.py), les
-    simulateurs, les guides, guides.html et qui-suis-je.html (contenu dans
+    simulateurs, les fiches conseils, conseils.html et qui-suis-je.html (contenu dans
     _outils/contenu_plus.py, qui contient aussi les réglages : formulaire,
     rendez-vous, WhatsApp, statistiques) : simulateurs et guide « 3 000 € »
     reprennent les taux de la semaine ;
@@ -170,7 +170,7 @@ def llms(D, archive):
           "Un seul interlocuteur du premier échange à la signature : étude du besoin, recherche auprès des banques ou des assureurs avec lesquels le cabinet travaille, négociation, accompagnement jusqu'au contrat. Pour un crédit, les honoraires sont présentés par écrit dès le départ dans une convention, et aucune somme ne peut être demandée avant l'obtention du prêt (article L.519-6 du Code monétaire et financier).",
           "", "## Pages utiles", "",
           f"- [Qui suis-je ?]({B}qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.",
-          f"- [Guides pratiques]({B}guides.html)",
+          f"- [Conseils pratiques]({B}conseils.html)",
           f"- [Envoyer vos documents]({B}envoyer-documents.html) : formulaire pour transmettre les pièces d'un dossier au cabinet (10 Mo par envoi).",
           f"- [Questions fréquentes]({B}#faq)",
           f"- [Toutes les actualités]({B}actualites.html)",
@@ -179,7 +179,7 @@ def llms(D, archive):
           f"- [Mentions légales, réclamations et médiation]({B}#mentions)",
           "", "## Simulateurs (avec les taux du mois)", ""]
     l += [f"- [{s['court']}]({B}{s['slug']}.html) : {s['carte']}" for s in SIMULATEURS]
-    l += ["", "## Guides pratiques", ""]
+    l += ["", "## Conseils pratiques", ""]
     l += [f"- [{g['court']}]({B}{g['slug']}.html) : {g['carte']}" for g in GUIDES]
     l += ["", llms_taux(D), "", "## Dernières actualités", ""]
     l += [f"- [{a['titre']}]({B}actualites/{a['slug']}.html) ({day(a['date'])}) : {a['chapo']}" for a in archive[:6]]
@@ -192,7 +192,7 @@ def plan_du_site(D, archive):
     urls = [(B, D["maj"])] + [(f"{B}{p['slug']}.html", MAJ_PAGES) for p in PAGES]
     urls += [(f"{B}{s['slug']}.html", D["maj"]) for s in SIMULATEURS]
     urls += [(f"{B}{g['slug']}.html", D["maj"] if g["dynamique"] else MAJ_PLUS) for g in GUIDES]
-    urls += [(B + "guides.html", MAJ_PLUS), (f"{B}{APROPOS['slug']}.html", MAJ_PLUS)]
+    urls += [(B + "conseils.html", MAJ_PLUS), (f"{B}{APROPOS['slug']}.html", MAJ_PLUS)]
     if GP.reglages()["documents"]:
         urls.append((B + "envoyer-documents.html", MAJ_PLUS))
     urls.append((B + "actualites.html", archive[0]["date"] if archive else D["maj"]))
@@ -213,7 +213,8 @@ def maj_reglages(html):
     html = set_inner(html, "pied-cols", cols)
     html, k1 = re.subn(r"<!--STATS-->.*?<!--/STATS-->", lambda _: "<!--STATS-->" + GP.stats_html() + "<!--/STATS-->", html, count=1, flags=re.S)
     html, k2 = re.subn(r'/\*W3F\*/".*?"/\*FIN\*/', lambda _: '/*W3F*/' + json.dumps(R["web3forms"]) + '/*FIN*/', html, count=1)
-    if k1 != 1 or k2 != 1:
+    html, k3 = re.subn(r'/\*DOC\*/".*?"/\*FIN\*/', lambda _: '/*DOC*/' + json.dumps(R["documents"]) + '/*FIN*/', html, count=1)
+    if k1 != 1 or k2 != 1 or k3 != 1:
         sys.exit("Repère STATS ou W3F introuvable dans index.html. Rien n'a été modifié.")
     return html
 
@@ -271,13 +272,14 @@ def main():
         fichiers[x["slug"] + ".html"] = GP.page_simulateur(x, D)
     for x in GUIDES:
         fichiers[x["slug"] + ".html"] = GP.page_guide(x, D)
-    fichiers["guides.html"] = GP.page_sommaire(archive)
+    fichiers["conseils.html"] = GP.page_sommaire(archive)
+    fichiers["guides.html"] = GP.page_ancienne_adresse()
     fichiers[APROPOS["slug"] + ".html"] = GP.page_apropos()
     if GP.page_documents():
         fichiers["envoyer-documents.html"] = GP.page_documents()
         fichiers["documents-recus.html"] = GP.page_documents_recus()
     for f, txt in fichiers.items():
-        if f.endswith(".html") and ("</html>" not in txt or len(txt) < 2000):
+        if f.endswith(".html") and ("</html>" not in txt or (len(txt) < 2000 and f != "guides.html")):
             sys.exit(f"Page {f} anormale. Rien n'a été modifié.")
 
     os.makedirs(P("actualites"), exist_ok=True)

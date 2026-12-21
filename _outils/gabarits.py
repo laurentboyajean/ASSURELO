@@ -157,7 +157,7 @@ def entete(r):
     return f"""<header class="top">
   <div class="w hd">
     <a class="lg" href="{h}"><img src="{r}logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"></a>
-    <nav aria-label="Menu principal"><a href="{h}#financements">Crédit</a><a href="{h}#assurances">Assurances</a><a href="{h}#simulateurs">Simulateurs</a><a href="{r}guides.html">Guides</a><a href="{r}actualites.html">Actualités</a><a href="{r}qui-suis-je.html">Qui suis-je ?</a><a href="{h}#contact">Contact</a></nav>
+    <nav aria-label="Menu principal"><a href="{h}#financements">Crédit</a><a href="{h}#assurances">Assurances</a><a href="{h}#simulateurs">Simulateurs</a><a href="{r}conseils.html">Conseils</a><a href="{r}actualites.html">Actualités</a><a href="{r}qui-suis-je.html">Qui suis-je ?</a><a href="{h}#contact">Contact</a></nav>
     <a class="btn g tel" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a>
   </div>
 </header>
@@ -174,7 +174,7 @@ def colonnes_pied(r, ancre_accueil):
         <a class="gbadge cfg-google" href="{e(SITE['google'])}" target="_blank" rel="noopener"><b class="cfg-note">{SITE['note']}</b><i class="stars" aria-hidden="true">★★★★★</i><span class="cfg-nb">{SITE['nb']} avis Google</span></a></div>
       <div><h4>Crédit</h4>{credit}<a href="{h}#simulateurs">Simulateurs de crédit</a></div>
       <div><h4>Assurances</h4>{assur}</div>
-      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="{SITE['tel_href']}">{SITE['tel']}</a><span class="cfg-mails"><a href="mailto:{SITE['email']}" style="display:block;overflow-wrap:anywhere">{SITE['email']}</a><a href="mailto:{SITE['email2']}" style="display:block;overflow-wrap:anywhere">{SITE['email2']}</a></span><a class="cfg-iti cfg-adr" href="{e(SITE['iti'])}" target="_blank" rel="noopener">{e(SITE['adresse'])}</a><p class="cfg-hor" style="margin-bottom:10px">{e(SITE['horaires'])}</p><a href="{r}qui-suis-je.html">Qui suis-je ?</a>{_plus().lien_documents(r)}<a href="{r}guides.html">Guides pratiques</a><a href="{r}actualites.html">Actualités</a><a href="{h}#avis">Avis clients</a><a href="{h}#mentions">Mentions légales</a></div>
+      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="{SITE['tel_href']}">{SITE['tel']}</a><span class="cfg-mails"><a href="mailto:{SITE['email']}" style="display:block;overflow-wrap:anywhere">{SITE['email']}</a><a href="mailto:{SITE['email2']}" style="display:block;overflow-wrap:anywhere">{SITE['email2']}</a></span><a class="cfg-iti cfg-adr" href="{e(SITE['iti'])}" target="_blank" rel="noopener">{e(SITE['adresse'])}</a><p class="cfg-hor" style="margin-bottom:10px">{e(SITE['horaires'])}</p><a href="{r}qui-suis-je.html">Qui suis-je ?</a>{_plus().lien_documents(r)}<a href="{r}conseils.html">Conseils pratiques</a><a href="{r}actualites.html">Actualités</a><a href="{h}#avis">Avis clients</a><a href="{h}#mentions">Mentions légales</a></div>
     </div>"""
 
 

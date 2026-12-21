@@ -42,7 +42,7 @@ Un seul interlocuteur du premier échange à la signature : étude du besoin, re
 ## Pages utiles
 
 - [Qui suis-je ?](https://assurelo.fr/qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.
-- [Guides pratiques](https://assurelo.fr/guides.html)
+- [Conseils pratiques](https://assurelo.fr/conseils.html)
 - [Envoyer vos documents](https://assurelo.fr/envoyer-documents.html) : formulaire pour transmettre les pièces d'un dossier au cabinet (10 Mo par envoi).
 - [Questions fréquentes](https://assurelo.fr/#faq)
 - [Toutes les actualités](https://assurelo.fr/actualites.html)
@@ -56,7 +56,7 @@ Un seul interlocuteur du premier échange à la signature : étude du besoin, re
 - [Mensualité et coût du crédit](https://assurelo.fr/simulateur-mensualite-credit-immobilier.html) : Votre mensualité, assurance comprise, et le coût total selon la durée.
 - [Économie sur l'assurance de prêt](https://assurelo.fr/simulateur-assurance-emprunteur.html) : Comparez l'assurance de la banque et une assurance déléguée.
 
-## Guides pratiques
+## Conseils pratiques
 
 - [Premier achat immobilier : les étapes](https://assurelo.fr/guide-premier-achat-immobilier.html) : Du budget à la remise des clés, les sept étapes d'un premier achat.
 - [Combien emprunter avec 3 000 € de revenus ?](https://assurelo.fr/guide-combien-emprunter-3000-euros.html) : Le calcul pas à pas, avec les taux du mois mis à jour chaque semaine.

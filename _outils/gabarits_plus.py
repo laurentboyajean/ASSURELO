@@ -1,5 +1,5 @@
 """Gabarits des pages « Qui suis-je », simulateurs, guides et du sommaire
-guides.html, et petits blocs liés aux réglages (WhatsApp, statistiques,
+conseils.html, et petits blocs liés aux réglages (WhatsApp, statistiques,
 formulaire). Les calculs reprennent exactement ceux du
 JavaScript (sim.js et page d'accueil) pour que la page sans JavaScript affiche
 les mêmes chiffres.
@@ -81,7 +81,10 @@ def lien_documents(r=""):
 
 def mention_formulaire():
     base = "Vos coordonnées servent uniquement à vous recontacter au sujet de votre projet."
-    if reglages()["web3forms"]:
+    R = reglages()
+    if R["web3forms"] and R["documents"]:
+        base += ' Votre demande nous est transmise par e-mail via le service Web3Forms, ou FormSubmit si vous joignez des documents (<a href="#mentions">en savoir plus</a>).'
+    elif R["web3forms"]:
         base += ' Votre demande nous est transmise par e-mail via le service Web3Forms (<a href="#mentions">en savoir plus</a>).'
     return base
 
@@ -94,7 +97,7 @@ def rgpd_plus():
                  "Elles sont acheminées jusqu'à la boîte e-mail du cabinet par le prestataire Web3Forms (Web3Creative, Inde), qui en garde une copie 30 jours au plus. "
                  "Le cabinet les conserve au plus 3 ans après notre dernier échange si aucun contrat n'est conclu.")
     if R["documents"]:
-        t.append("Envoi de documents : les fichiers et informations transmis par la page « Envoyer vos documents » servent uniquement à l'étude de votre dossier. "
+        t.append("Envoi de documents : les fichiers et informations transmis par la page « Envoyer vos documents » ou joints au formulaire de rappel servent uniquement à l'étude de votre dossier. "
                  "Ils sont acheminés jusqu'à la boîte e-mail du cabinet par le service FormSubmit, qui ne conserve pas les fichiers et garde les informations écrites 30 jours au plus. "
                  "Le cabinet les conserve le temps nécessaire à votre dossier et au respect de ses obligations légales.")
     if R["stats"]:
@@ -349,12 +352,12 @@ def page_guide(g0, D):
          "publisher": {"@id": ORG}},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": g["titre"], "description": g["desc"], "inLanguage": "fr-FR",
          "isPartOf": {"@id": BASE + "#site"}, "dateModified": maj, "breadcrumb": {"@id": url + "#fil"}},
-        fil_ld(url, ("Accueil", BASE), ("Guides pratiques", BASE + "guides.html"), (g["court"], url)),
+        fil_ld(url, ("Accueil", BASE), ("Conseils", BASE + "conseils.html"), (g["court"], url)),
         faq_ld(url, g["faq"]),
     ]}
     corps = f"""<section class="hero2">
   <div class="w">
-    {fil(("Accueil", "./"), ("Guides pratiques", "guides.html"), (g["court"], ""))}
+    {fil(("Accueil", "./"), ("Conseils", "conseils.html"), (g["court"], ""))}
     <h1>{en_ligne(g["h1"])}</h1>
     <p class="lead">{en_ligne(g["intro"])}</p>
     <p class="auteur"><img src="photo.png" alt="" width="246" height="318"><span>Par <a href="qui-suis-je.html">Laurent Boyajean</a>, courtier à Mauguio · Mis à jour le {G.jour(maj)}</span></p>
@@ -370,31 +373,46 @@ def page_guide(g0, D):
 
 
 def page_sommaire(archive):
-    url = BASE + "guides.html"
-    titre = "Guides pratiques du crédit et de l'assurance | Assurelo"
-    desc = "Guides pratiques d'Assurelo, courtier à Mauguio : premier achat immobilier, combien emprunter selon vos revenus, changer d'assurance auto. Pas à pas et à jour."
+    url = BASE + "conseils.html"
+    titre = "Conseils pratiques pour votre crédit et vos assurances | Assurelo"
+    desc = "Les conseils d'Assurelo, courtier à Mauguio : premier achat immobilier, combien emprunter selon vos revenus, changer d'assurance auto. Pas à pas et à jour."
     items = [g["slug"] for g in GUIDES]
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": titre, "description": desc, "inLanguage": "fr-FR",
          "isPartOf": {"@id": BASE + "#site"}, "dateModified": MAJ_PLUS, "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": f"{BASE}{sl}.html", "name": PAR_SLUG[sl]["court"]} for i, sl in enumerate(items)]}},
-        fil_ld(url, ("Accueil", BASE), ("Guides pratiques", url)),
+        fil_ld(url, ("Accueil", BASE), ("Conseils", url)),
     ]}
-    actus = "".join(G.carte_article(a, "") for a in archive[:3])
     corps = f"""<section class="hero2">
   <div class="w">
-    {fil(("Accueil", "./"), ("Guides pratiques", ""))}
-    <h1>Guides pratiques : <em>préparez votre projet</em></h1>
-    <p class="lead">Les étapes, les délais et les règles à connaître, expliqués simplement. Pour un chiffrage précis, nous étudions votre dossier.</p>
+    {fil(("Accueil", "./"), ("Conseils", ""))}
+    <h1>Nos conseils : <em>préparez votre projet</em></h1>
+    <p class="lead">Des fiches pratiques pour avancer pas à pas : les étapes, les délais et les règles à connaître, expliqués simplement. Elles restent valables dans le temps et sont mises à jour quand les règles changent. Pour l'actualité de la semaine, voyez la page <a href="actualites.html" style="color:#fff;font-weight:700">Actualités</a>.</p>
   </div>
 </section>
 <div class="w">
-<section class="bloc" id="guides"><h2>Les guides pratiques</h2><div class="rel">{"".join(carte(g["slug"]) for g in GUIDES)}</div></section>
-<section class="bloc"><h2>Les dernières actualités</h2><div class="acs" style="padding-top:8px">{actus}</div>
-<p style="margin-top:8px"><a class="go" href="actualites.html">Toutes les actualités <i>→</i></a></p></section>
+<section class="bloc" id="conseils"><h2>Les fiches pratiques</h2><div class="rel">{"".join(carte(g["slug"]) for g in GUIDES)}</div></section>
 </div>
 {G.bande_contact("", "")}"""
     return page(titre, desc, url, graph, corps)
+
+
+def page_ancienne_adresse():
+    """guides.html a été renommée conseils.html : petite page qui redirige."""
+    return """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Conseils pratiques | Assurelo</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://assurelo.fr/conseils.html">
+<meta http-equiv="refresh" content="0; url=conseils.html">
+</head>
+<body>
+<p>Cette page s'appelle désormais <a href="conseils.html">Conseils pratiques</a>.</p>
+</body>
+</html>
+"""
 
 
 # ------------------------------------------------------------ qui suis-je
@@ -525,13 +543,13 @@ def page_documents_recus():
     if not reglages()["documents"]:
         return None
     url = BASE + "documents-recus.html"
-    titre = "Documents bien envoyés | Assurelo"
+    titre = "Envoi bien reçu | Assurelo"
     desc = "Vos documents ont bien été transmis au cabinet Assurelo."
     graph = {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page", "url": url, "name": titre, "isPartOf": {"@id": BASE + "#site"}}
     corps = f"""<section class="hero2">
   <div class="w">
-    <h1>Merci, vos documents <em>sont bien envoyés</em></h1>
-    <p class="lead">Ils arrivent directement dans ma boîte e-mail. Je reviens vers vous dès que je les ai étudiés. S'il manque une pièce, vous pouvez faire un nouvel envoi à tout moment.</p>
+    <h1>Merci, votre envoi <em>est bien reçu</em></h1>
+    <p class="lead">Votre message et vos documents arrivent directement dans ma boîte e-mail. Je vous recontacte au plus vite. S'il manque une pièce, vous pouvez faire un nouvel envoi à tout moment.</p>
     <div class="cta"><a class="btn g" href="{DOCUMENTS["slug"]}.html">Envoyer d'autres documents</a><a class="btn l" href="./">Retour à l'accueil</a></div>
   </div>
 </section>
