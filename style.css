@@ -18,14 +18,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* En-tête */
 header.top{position:sticky;top:0;z-index:30;background:var(--black);color:#fff;box-shadow:0 8px 24px rgba(20,34,61,.12)}
-.hd{display:flex;align-items:center;gap:26px;padding-block:10px}
+.hd{display:flex;align-items:center;gap:22px;padding-block:10px}
 .hd .lg img{display:block;height:64px;width:auto}
-.hd nav{display:flex;gap:26px;margin-left:auto}
+.hd .moi{flex:none;margin-right:-12px}.hd .moi img{display:block;height:60px;width:auto}
+.hd nav{display:flex;gap:22px;margin-left:auto}
 .hd nav a{flex:none;text-decoration:none;font-weight:600;padding:8px 0;border-bottom:3px solid transparent;white-space:nowrap}
 .hd nav a:hover,.hd nav a.on{color:var(--goldl);border-bottom-color:var(--gold)}
 .hd .tel{min-height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
 @media(max-width:1240px){
-  .hd{flex-wrap:wrap;gap:8px 14px;padding-block:8px 0}.hd .lg img{height:48px}
+  .hd{flex-wrap:wrap;gap:8px 14px;padding-block:8px 0}.hd .lg img{height:48px}.hd .moi{margin-right:-6px}.hd .moi img{height:46px}
   .hd .tel{margin-left:auto;min-height:40px;padding:0 14px;font-size:15px}
   .hd nav{order:3;width:100%;margin:0;justify-content:space-between;gap:14px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.15)}
   .hd nav a{font-size:15px;padding:9px 0}

@@ -516,14 +516,15 @@ header .btn{background:var(--gold);color:#1e2d4f;min-height:0;height:var(--B);pa
 @media(max-width:380px){header .btn{font-size:13px;padding:0 9px}}
 /* En défilant : le grand bandeau devient le petit bandeau des autres pages (logo, menu, téléphone) */
 header.fx{position:fixed;left:0;right:0}
-header.sc .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding-block:10px}
-header.sc .me,header.sc .tag,header.sc .hright,header.sc nav a.xl{display:none}
+header.sc .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding-block:10px}
+header.sc .tag,header.sc .hright,header.sc nav a.xl{display:none}
+header.sc .me{order:0;height:60px!important;max-height:none;margin-right:-12px}
 header.sc .bcol{display:contents}header.sc .logo{order:1}header.sc .bcol .lg{height:64px;transition:none}
-header.sc nav{order:2;grid-column:auto;margin:0 0 0 auto;border-top:0;justify-content:flex-end;gap:26px;overflow:visible}
+header.sc nav{order:2;grid-column:auto;margin:0 0 0 auto;border-top:0;justify-content:flex-end;gap:22px;overflow:visible}
 header.sc nav a{font-size:17px;padding:8px 0}
 header.sc .btn{order:3;height:44px;padding:0 20px;font-size:16px;transition:none}
 @media(max-width:1240px){
-  header.sc .hdr{gap:8px 14px;padding-block:8px 0}header.sc .bcol .lg{height:48px}
+  header.sc .hdr{gap:8px 14px;padding-block:8px 0}header.sc .bcol .lg{height:48px}header.sc .me{height:46px!important;margin-right:-6px}
   header.sc .btn{order:2;margin-left:auto!important;height:40px;padding:0 14px;font-size:15px}
   header.sc nav{order:3;width:100%;margin:0;justify-content:space-between;gap:14px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.15)}
   header.sc nav a{flex:none;font-size:15px;padding:9px 0}
@@ -537,7 +538,7 @@ header.sc .btn{order:3;height:44px;padding:0 20px;font-size:16px;transition:none
       <a class="btn cfg-tel" href="tel:0647171642"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="cfg-telt">06 47 17 16 42</span></a></div>
     <div class="hright"><a class="gbadge hg cfg-google" href="https://www.google.com/maps/search/?api=1&amp;query=Assurelo+137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener"><span class="t"><b class="cfg-note">5,0</b><i class="stars" aria-hidden="true">★★★★★</i></span><span><span class="cfg-nbn">43</span> avis<span class="g"> Google</span></span></a></div>
     <nav aria-label="Menu principal">
-      <a href="#financements">Crédits</a><a href="#assurances">Assurances</a><a href="#simulateurs">Simulateurs</a><a class="xl" href="#methode">Méthode</a><a class="xl" href="#avis">Avis</a><a href="conseils.html">Fiches pratiques</a><a href="#actualites">Actualités</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="#contact">Contact</a>
+      <a href="#financements">Crédits</a><a href="#assurances">Assurances</a><a href="#simulateurs">Simulateurs</a><a class="xl" href="#avis">Avis</a><a href="conseils.html">Fiches pratiques</a><a href="#actualites">Actualités</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -920,7 +921,7 @@ textarea{min-height:120px;resize:vertical}
 .cf .btn{width:100%}
 .dark .cf .mute{color:var(--mute)}#cf-out{display:none;gap:12px;border-top:1px solid var(--line);padding-top:18px}#cf-out.on{display:grid}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.cfz{display:grid;gap:16px;min-width:0}@media(max-width:520px){#cf-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#cf-tabs button{padding:6px 10px;font-size:14px;line-height:1.25;white-space:normal}}.cf .fichs{grid-template-columns:minmax(0,1fr)!important}#docf .btn.l2{width:auto;background:transparent;color:var(--navy);border:2px solid var(--navy);min-height:44px;justify-self:start;font-size:15px;padding:0 18px}.cftabs:empty{display:none}#docs-zone:empty{display:none}
+.cfz{display:grid;gap:16px;min-width:0}.quand{border:0;padding:0;margin:0;display:grid;gap:12px;min-width:0}.quand legend{font-weight:700;font-size:15px;padding:0;margin-bottom:8px}.jrs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.jr{flex:none;width:66px;min-height:74px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:1px;font:600 13px/1.15 Manrope,sans-serif;color:var(--mute);cursor:pointer;padding:6px 4px}.jr b{font-size:21px;color:var(--ink)}.jr.asap{width:auto;padding:0 16px;font-size:14px;color:var(--ink)}.jr[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#e3e9f4}.jr[aria-pressed=true] b{color:#fff}.jr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}@media(max-width:520px){#cf-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#cf-tabs button{padding:6px 10px;font-size:14px;line-height:1.25;white-space:normal}}.cf .fichs{grid-template-columns:minmax(0,1fr)!important}#docf .btn.l2{width:auto;background:transparent;color:var(--navy);border:2px solid var(--navy);min-height:44px;justify-self:start;font-size:15px;padding:0 18px}.cftabs:empty{display:none}#docs-zone:empty{display:none}
 .cftabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;width:fit-content;max-width:100%}
 .cftabs button{min-height:48px;padding:0 20px;border:0;border-radius:13px;background:transparent;color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer}
 .cftabs button[aria-selected=true]{background:var(--gold);color:#1e2d4f}
@@ -953,10 +954,12 @@ textarea{min-height:120px;resize:vertical}
       <h3>Demander à être rappelé</h3>
       <div class="two"><label class="i">Nom et prénom<input id="c-nom" required autocomplete="name"></label><label class="i">Téléphone<input id="c-tel" type="tel" required autocomplete="tel"></label></div>
       <label class="i">E-mail<input id="c-mail" type="email" autocomplete="email"></label>
-      <div class="two">
-        <label class="i">Votre projet<select id="c-proj"><optgroup label="Crédit"><option>Achat de résidence principale</option><option>Investissement locatif</option><option>Renégociation ou rachat de prêt</option><option>Regroupement de crédits</option><option>Assurance emprunteur</option></optgroup><optgroup label="Assurance des professionnels"><option>RC professionnelle</option><option>Assurance décennale</option><option>Flotte automobile</option></optgroup><optgroup label="Assurance des particuliers"><option>Assurance habitation</option><option>Assurance auto</option><option>Assurance moto</option><option>Assurance bateau</option></optgroup><option>Autre demande</option></select></label>
-        <label class="i">Quand vous rappeler ?<select id="c-quand"><option>Dès que possible</option><option>En matinée</option><option>Entre midi et deux</option><option>L'après-midi</option><option>En fin de journée</option><option>Le samedi matin</option></select></label>
-      </div>
+      <label class="i">Votre projet<select id="c-proj"><optgroup label="Crédit"><option>Achat de résidence principale</option><option>Investissement locatif</option><option>Renégociation ou rachat de prêt</option><option>Regroupement de crédits</option><option>Assurance emprunteur</option></optgroup><optgroup label="Assurance des professionnels"><option>RC professionnelle</option><option>Assurance décennale</option><option>Flotte automobile</option></optgroup><optgroup label="Assurance des particuliers"><option>Assurance habitation</option><option>Assurance auto</option><option>Assurance moto</option><option>Assurance bateau</option></optgroup><option>Autre demande</option></select></label>
+      <fieldset class="quand"><legend>Quand vous rappeler ?</legend>
+        <div class="jrs" id="c-jours" role="group" aria-label="Jour du rappel"><button type="button" class="jr asap" data-j="" aria-pressed="true">Dès que possible</button></div>
+        <label class="i">Créneau horaire préféré<select id="c-cren"><option>Peu importe</option><option>En matinée (9 h – 12 h)</option><option>Entre midi et deux (12 h – 14 h)</option><option>L'après-midi (14 h – 17 h)</option><option>En fin de journée (17 h – 19 h 30)</option></select></label>
+        <input type="hidden" id="c-quand" value="Dès que possible">
+      </fieldset>
       <label class="i">Un mot sur votre projet<textarea id="c-msg" placeholder="Bien repéré, compromis signé, budget envisagé…"></textarea></label>
       <input type="checkbox" name="botcheck" id="c-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit" id="cf-btn">Demander à être rappelé</button>
@@ -1297,6 +1300,38 @@ $$(".tabs button").forEach(b => b.addEventListener("click", () => {
 $("#s-dur").addEventListener("change", () => { setRates(); calc(); });
 $("#simf").addEventListener("input", calc);
 
+/* ——— Calendrier du rappel : jours ouvrés à venir (lundi au samedi, hors jours fériés) et créneau ——— */
+(() => {
+  const zone = $("#c-jours"), cren = $("#c-cren"), quand = $("#c-quand");
+  const CRENEAUX = [...cren.options].map(o => o.text), SAMEDI = ["Peu importe", "Le matin (9 h – 12 h 30)"];
+  const paques = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); };
+  const cle = d => `${d.getMonth() + 1}-${d.getDate()}`;
+  const feries = y => { const p = paques(y), plus = n => { const d = new Date(p); d.setDate(d.getDate() + n); return cle(d); };
+    return new Set(["1-1", "5-1", "5-8", "7-14", "8-15", "11-1", "11-11", "12-25", plus(1), plus(39), plus(50)]); };
+  const now = new Date(), jours = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const ferme = x => x.getDay() === 0 || feries(x.getFullYear()).has(cle(x));
+  const tardif = now.getDay() === 6 ? now.getHours() * 60 + now.getMinutes() > 11 * 60 + 30 : now.getHours() * 60 + now.getMinutes() > 18 * 60 + 30;
+  if (ferme(d) || tardif) d.setDate(d.getDate() + 1);
+  while (jours.length < 10) { if (!ferme(d)) jours.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  const auj = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), dem = auj + 864e5;
+  const long = x => x.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"});
+  zone.insertAdjacentHTML("beforeend", jours.map(x => {
+    const t = x.getTime(), haut = t === auj ? "Auj." : t === dem ? "Demain" : x.toLocaleDateString("fr-FR", {weekday: "short"});
+    return `<button type="button" class="jr" data-j="${long(x)}" data-sam="${x.getDay() === 6 ? 1 : ""}" aria-pressed="false" aria-label="${long(x)}"><span>${haut}</span><b>${x.getDate()}</b><span>${x.toLocaleDateString("fr-FR", {month: "short"})}</span></button>`;
+  }).join(""));
+  const options = liste => { const v = cren.value; cren.innerHTML = liste.map(o => `<option>${esc(o)}</option>`).join(""); if (liste.includes(v)) cren.value = v; };
+  const maj = () => { const b = zone.querySelector('[aria-pressed="true"]'), j = b.dataset.j, c = cren.value;
+    const c2 = c === "Peu importe" ? "" : c.charAt(0).toLowerCase() + c.slice(1);
+    quand.value = (j || "Dès que possible") + (c2 ? ", " + c2 : ""); };
+  const choisir = b => { zone.querySelectorAll(".jr").forEach(x => x.setAttribute("aria-pressed", x === b)); options(b.dataset.sam ? SAMEDI : CRENEAUX); maj(); };
+  zone.addEventListener("click", e => { const b = e.target.closest(".jr"); if (b) choisir(b); });
+  cren.addEventListener("change", maj);
+  $("#cf").addEventListener("reset", () => setTimeout(() => choisir(zone.querySelector(".asap")), 0));
+  maj();
+})();
+
 /* ——— Formulaire : envoi direct par Web3Forms si une clé est réglée, sinon message préparé ——— */
 $("#cf").addEventListener("submit", async e => {
   e.preventDefault();
@@ -1314,7 +1349,7 @@ $("#cf").addEventListener("submit", async e => {
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.success) {
-        out.innerHTML = `<p class="ok">Merci, votre demande est bien envoyée. Je vous rappelle au plus vite${$("#c-quand").value === "Dès que possible" ? "" : " sur le créneau choisi"}.</p><p class="small mute">En cas d'urgence : ${esc(CONFIG.tel)}.</p>`;
+        out.innerHTML = `<p class="ok">Merci, votre demande est bien envoyée. Je vous rappelle ${$("#c-quand").value.startsWith("Dès que possible") ? "au plus vite" : "sur le créneau choisi : " + esc($("#c-quand").value)}.</p><p class="small mute">En cas d'urgence : ${esc(CONFIG.tel)}.</p>`;
         out.classList.add("on"); $("#cf").reset(); btn.textContent = "Demande envoyée";
         if (window.goatcounter && goatcounter.count) goatcounter.count({path: "formulaire-envoye", title: "Formulaire envoyé", event: true});
         return;

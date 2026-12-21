@@ -163,6 +163,7 @@ def entete(r, actif=None):
     liens = "".join(f'<a href="{href}"{ON if actif and cle == actif else ""}>{e(lib)}</a>' for lib, href, cle in menu)
     return f"""<header class="top">
   <div class="w hd">
+    <a class="moi" href="{r}qui-suis-je.html"><img src="{r}photo.png" alt="Laurent Boyajean, votre courtier" width="246" height="318"></a>
     <a class="lg" href="{h}"><img src="{r}logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"></a>
     <nav aria-label="Menu principal">{liens}</nav>
     <a class="btn g tel" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a>
