@@ -272,6 +272,7 @@ APROPOS = dict(
                     "Mandataire (MIOBSP) pour le regroupement de crédits.",
                     "Adhérent d'ENDYA, association professionnelle agréée par l'ACPR, qui désigne les médiateurs en cas de litige.",
                     "Responsabilité civile professionnelle et garantie financière conformes au Code des assurances.",
+                    "Diplômé de l'École supérieure de commerce Sup de Co Montpellier.",
                     "Formation continue chaque année en crédit immobilier et en distribution d'assurance, comme la loi l'impose."]),
         ]),
     ],
