@@ -395,6 +395,7 @@ def page_apropos():
         {"@type": "Person", "@id": PERSONNE, "name": "Laurent Boyajean", "url": url, "image": BASE + "photo.png",
          "jobTitle": "Courtier en crédit immobilier et en assurance", "worksFor": {"@id": ORG},
          "description": "Finance des entreprises et des particuliers depuis octobre 2003 ; courtier indépendant en crédit et en assurance depuis décembre 2016.",
+         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Sup de Co Montpellier"},
          "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "137 rue Madeleine Brès",
                                                          "postalCode": "34130", "addressLocality": "Mauguio", "addressCountry": "FR"}},
          "knowsAbout": ["crédit immobilier", "assurance emprunteur", "regroupement de crédits", "renégociation de prêt", "assurance professionnelle", "assurance des particuliers"],

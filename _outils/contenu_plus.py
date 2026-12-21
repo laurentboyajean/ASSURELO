@@ -250,12 +250,12 @@ APROPOS = dict(
     titre="Laurent Boyajean, courtier en crédit et en assurance à Mauguio | Assurelo",
     desc="Laurent Boyajean finance entreprises et particuliers depuis 2003 et est courtier indépendant en crédit et en assurance depuis 2016 à Mauguio, près de Montpellier.",
     h1="Laurent Boyajean, *votre courtier à Mauguio*",
-    intro="Je finance des entreprises et des particuliers depuis plus de 20 ans (depuis octobre 2003, pour être précis), et c'est fort de cette expérience que je me suis lancé comme courtier indépendant depuis 2016. J'accompagne mes clients du premier échange à la signature, au cabinet de Mauguio, par téléphone ou en visio.",
+    intro="Plus de 20 ans de financement, un seul objectif : que votre projet aboutisse dans les meilleures conditions. Depuis mon diplôme de Sup de Co Montpellier en 2003, je finance les projets des particuliers et des entreprises. En décembre 2016, je suis devenu courtier indépendant : je ne dépends d'aucune banque, je travaille pour vous. Du premier échange à la signature, vous avez un seul interlocuteur, au cabinet de Mauguio, par téléphone ou en visio.",
     # Paragraphes facultatifs d'une section « Mon parcours » (vide : la section n'apparaît pas).
     parcours=[],
     sections=[
         dict(h="Mon métier", blocs=[
-            ("p", "Je ne travaille pas pour une banque ni pour un assureur : je travaille pour vous. Je présente votre dossier à plusieurs établissements, je négocie le taux, l'assurance et les frais, puis je vous explique chaque proposition. C'est vous qui décidez."),
+            ("p", "Concrètement, je présente votre dossier à plusieurs établissements, je négocie le taux, l'assurance et les frais, puis je vous explique chaque proposition. C'est vous qui décidez."),
             ("p", "Pour les assurances, je compare les contrats de plusieurs assureurs à garanties équivalentes, pour les particuliers comme pour les professionnels."),
         ]),
         dict(h="Mes engagements", blocs=[
