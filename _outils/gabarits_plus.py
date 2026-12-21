@@ -285,13 +285,13 @@ def page_simulateur(s, D):
          "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@id": ORG}},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": s["titre"], "description": s["desc"], "inLanguage": "fr-FR",
          "isPartOf": {"@id": BASE + "#site"}, "mainEntity": {"@id": url + "#outil"}, "dateModified": D["maj"], "breadcrumb": {"@id": url + "#fil"}},
-        fil_ld(url, ("Accueil", BASE), ("Guides et simulateurs", BASE + "guides.html"), (s["court"], url)),
+        fil_ld(url, ("Accueil", BASE), ("Simulateurs", BASE + "#simulateurs"), (s["court"], url)),
         faq_ld(url, s["faq"]),
     ]}
     rows_html = "".join(f"<dt>{typo(e(t))}</dt><dd>{v}</dd>" for t, v in rows)
     corps = f"""<section class="hero2">
   <div class="w">
-    {fil(("Accueil", "./"), ("Guides et simulateurs", "guides.html"), (s["court"], ""))}
+    {fil(("Accueil", "./"), ("Simulateurs", "./#simulateurs"), (s["court"], ""))}
     <h1>{en_ligne(s["h1"])}</h1>
     <p class="lead">{en_ligne(s["intro"])}</p>
   </div>
@@ -336,12 +336,12 @@ def page_guide(g0, D):
          "publisher": {"@id": ORG}},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": g["titre"], "description": g["desc"], "inLanguage": "fr-FR",
          "isPartOf": {"@id": BASE + "#site"}, "dateModified": maj, "breadcrumb": {"@id": url + "#fil"}},
-        fil_ld(url, ("Accueil", BASE), ("Guides et simulateurs", BASE + "guides.html"), (g["court"], url)),
+        fil_ld(url, ("Accueil", BASE), ("Guides pratiques", BASE + "guides.html"), (g["court"], url)),
         faq_ld(url, g["faq"]),
     ]}
     corps = f"""<section class="hero2">
   <div class="w">
-    {fil(("Accueil", "./"), ("Guides et simulateurs", "guides.html"), (g["court"], ""))}
+    {fil(("Accueil", "./"), ("Guides pratiques", "guides.html"), (g["court"], ""))}
     <h1>{en_ligne(g["h1"])}</h1>
     <p class="lead">{en_ligne(g["intro"])}</p>
     <p class="auteur"><img src="photo.png" alt="" width="246" height="318"><span>Par <a href="qui-suis-je.html">Laurent Boyajean</a>, courtier à Mauguio · Mis à jour le {G.jour(maj)}</span></p>
@@ -358,25 +358,24 @@ def page_guide(g0, D):
 
 def page_sommaire(archive):
     url = BASE + "guides.html"
-    titre = "Guides et simulateurs de crédit et d'assurance | Assurelo"
-    desc = "Simulateurs de capacité d'emprunt, de mensualité et d'assurance emprunteur, et guides pratiques : premier achat, budget, changement d'assurance auto."
-    items = [s["slug"] for s in SIMULATEURS] + [g["slug"] for g in GUIDES]
+    titre = "Guides pratiques du crédit et de l'assurance | Assurelo"
+    desc = "Guides pratiques d'Assurelo, courtier à Mauguio : premier achat immobilier, combien emprunter selon vos revenus, changer d'assurance auto. Pas à pas et à jour."
+    items = [g["slug"] for g in GUIDES]
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": titre, "description": desc, "inLanguage": "fr-FR",
          "isPartOf": {"@id": BASE + "#site"}, "dateModified": MAJ_PLUS, "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": f"{BASE}{sl}.html", "name": PAR_SLUG[sl]["court"]} for i, sl in enumerate(items)]}},
-        fil_ld(url, ("Accueil", BASE), ("Guides et simulateurs", url)),
+        fil_ld(url, ("Accueil", BASE), ("Guides pratiques", url)),
     ]}
     actus = "".join(G.carte_article(a, "") for a in archive[:3])
     corps = f"""<section class="hero2">
   <div class="w">
-    {fil(("Accueil", "./"), ("Guides et simulateurs", ""))}
-    <h1>Guides et simulateurs : <em>préparez votre projet</em></h1>
-    <p class="lead">Calculez votre budget avec les taux du mois, puis suivez nos guides pas à pas. Pour un chiffrage précis, nous étudions votre dossier gratuitement.</p>
+    {fil(("Accueil", "./"), ("Guides pratiques", ""))}
+    <h1>Guides pratiques : <em>préparez votre projet</em></h1>
+    <p class="lead">Les étapes, les délais et les règles à connaître, expliqués simplement. Pour un chiffrage précis, nous étudions votre dossier.</p>
   </div>
 </section>
 <div class="w">
-<section class="bloc" id="simulateurs"><h2>Les simulateurs</h2><div class="rel">{"".join(carte(s["slug"]) for s in SIMULATEURS)}</div></section>
 <section class="bloc" id="guides"><h2>Les guides pratiques</h2><div class="rel">{"".join(carte(g["slug"]) for g in GUIDES)}</div></section>
 <section class="bloc"><h2>Les dernières actualités</h2><div class="acs" style="padding-top:8px">{actus}</div>
 <p style="margin-top:8px"><a class="go" href="actualites.html">Toutes les actualités <i>→</i></a></p></section>

@@ -42,7 +42,7 @@ Un seul interlocuteur du premier échange à la signature : étude du besoin, re
 ## Pages utiles
 
 - [Qui suis-je ?](https://assurelo.fr/qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.
-- [Guides et simulateurs](https://assurelo.fr/guides.html)
+- [Guides pratiques](https://assurelo.fr/guides.html)
 - [Questions fréquentes](https://assurelo.fr/#faq)
 - [Toutes les actualités](https://assurelo.fr/actualites.html)
 - [Demande de rappel](https://assurelo.fr/#contact)

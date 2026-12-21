@@ -170,7 +170,7 @@ def llms(D, archive):
           "Un seul interlocuteur du premier échange à la signature : étude du besoin, recherche auprès des banques ou des assureurs avec lesquels le cabinet travaille, négociation, accompagnement jusqu'au contrat. Pour un crédit, les honoraires sont présentés par écrit dès le départ dans une convention, et aucune somme ne peut être demandée avant l'obtention du prêt (article L.519-6 du Code monétaire et financier).",
           "", "## Pages utiles", "",
           f"- [Qui suis-je ?]({B}qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.",
-          f"- [Guides et simulateurs]({B}guides.html)",
+          f"- [Guides pratiques]({B}guides.html)",
           f"- [Questions fréquentes]({B}#faq)",
           f"- [Toutes les actualités]({B}actualites.html)",
           f"- [Demande de rappel]({B}#contact)",
