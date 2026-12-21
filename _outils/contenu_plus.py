@@ -1,5 +1,5 @@
 """Contenu des pages « Qui suis-je », simulateurs et guides du site Assurelo,
-et réglages des services extérieurs (formulaire, prise de rendez-vous, statistiques).
+et réglages des services extérieurs (formulaire, WhatsApp, statistiques).
 
 Mêmes conventions que contenu.py. Dans les guides, {{nom}} est remplacé par un
 chiffre calculé à partir de taux.json (voir valeurs_guides() dans gabarits_plus.py).
@@ -14,10 +14,8 @@ REGLAGES = dict(
     # de rappel arrive alors directement dans la boîte mail. Sans clé, le
     # formulaire prépare un e-mail dans la messagerie du visiteur.
     web3forms="941c625a-d592-4ca0-bb63-cbc542d03e5c",
-    # Lien de la page de réservation Google Agenda (https://calendar.app.google/…)
-    rdv="",
     # Numéro WhatsApp au format international, sans + ni espaces (ex. 33647171642)
-    whatsapp="",
+    whatsapp="33647171642",
     # Code GoatCounter (ex. « assurelo » pour https://assurelo.goatcounter.com)
     stats="",
 )
@@ -250,10 +248,10 @@ GUIDES = [
 APROPOS = dict(
     slug="qui-suis-je",
     titre="Laurent Boyajean, courtier en crédit et en assurance à Mauguio | Assurelo",
-    desc="Laurent Boyajean, courtier indépendant en crédit immobilier et en assurance depuis 2016 à Mauguio, près de Montpellier : son métier, ses engagements et ses agréments.",
+    desc="Laurent Boyajean finance entreprises et particuliers depuis 2003 et est courtier indépendant en crédit et en assurance depuis 2016 à Mauguio, près de Montpellier.",
     h1="Laurent Boyajean, *votre courtier à Mauguio*",
-    intro="Je suis courtier indépendant en crédit immobilier et en assurance depuis décembre 2016. J'accompagne mes clients du premier échange à la signature, au cabinet de Mauguio, par téléphone ou en visio.",
-    # Quelques lignes sur le parcours de Laurent (à compléter avec lui). Vide : la section n'apparaît pas.
+    intro="Je finance des entreprises et des particuliers depuis plus de 20 ans (depuis octobre 2003, pour être précis), et c'est fort de cette expérience que je me suis lancé comme courtier indépendant en décembre 2016. J'accompagne mes clients du premier échange à la signature, au cabinet de Mauguio, par téléphone ou en visio.",
+    # Paragraphes facultatifs d'une section « Mon parcours » (vide : la section n'apparaît pas).
     parcours=[],
     sections=[
         dict(h="Mon métier", blocs=[

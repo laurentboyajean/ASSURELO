@@ -1,6 +1,6 @@
 """Gabarits des pages « Qui suis-je », simulateurs, guides et du sommaire
-guides.html, et petits blocs liés aux réglages (rendez-vous, WhatsApp,
-statistiques, formulaire). Les calculs reprennent exactement ceux du
+guides.html, et petits blocs liés aux réglages (WhatsApp, statistiques,
+formulaire). Les calculs reprennent exactement ceux du
 JavaScript (sim.js et page d'accueil) pour que la page sans JavaScript affiche
 les mêmes chiffres.
 """
@@ -17,7 +17,6 @@ NNBSP, NBSP = "\u202f", "\u00a0"
 PAR_SLUG = {**G.PAR_SLUG, **{s["slug"]: s for s in SIMULATEURS}, **{g["slug"]: g for g in GUIDES}}
 PERSONNE = BASE + "#laurent-boyajean"
 
-CAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM7 11h5v5H7z"/></svg>'
 BULLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z"/></svg>'
 
 
@@ -27,7 +26,6 @@ def reglages():
     R, ok = dict(REGLAGES), {}
     regles = {
         "web3forms": r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-        "rdv": r"^https://(calendar\.app\.google/[A-Za-z0-9]+|calendar\.google\.com/calendar/appointments/schedules/[A-Za-z0-9_-]+)(\?[A-Za-z0-9=&_-]*)?$",
         "whatsapp": r"^[1-9][0-9]{7,14}$",
         "stats": r"^[a-z0-9][a-z0-9-]{1,48}$",
     }
@@ -42,7 +40,7 @@ def reglages():
 
 def stats_html():
     """Mesure d'audience GoatCounter : sans cookie, seulement sur assurelo.fr.
-    Compte aussi les clics sur les boutons d'appel, d'e-mail, de WhatsApp et de rendez-vous."""
+    Compte aussi les clics sur les boutons d'appel, d'e-mail et de WhatsApp."""
     code = reglages()["stats"]
     if not code:
         return ""
@@ -51,15 +49,13 @@ def stats_html():
             'var gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.js";gc.dataset.goatcounter="' + ep + '";'
             'document.head.appendChild(gc);document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");'
             'if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.getAttribute("href")||"",k=h.indexOf("tel:")===0?"appel":'
-            'h.indexOf("mailto:")===0?"email":h.indexOf("https://wa.me/")===0?"whatsapp":a.hasAttribute("data-rdv")?"rendez-vous":"";'
+            'h.indexOf("mailto:")===0?"email":h.indexOf("https://wa.me/")===0?"whatsapp":"";'
             'if(k)goatcounter.count({path:"clic-"+k,title:"Clic "+k,event:true});});}</script>')
 
 
 def boutons_plus(cls="btn l"):
-    """Boutons « Réserver un appel » et WhatsApp, s'ils sont configurés."""
+    """Bouton WhatsApp, s'il est configuré."""
     R, out = reglages(), []
-    if R["rdv"]:
-        out.append(f'<a class="{cls}" href="{e(R["rdv"])}" target="_blank" rel="noopener" data-rdv>{CAL_SVG}<span>Réserver un appel</span></a>')
     if R["whatsapp"]:
         out.append(f'<a class="{cls}" href="https://wa.me/{R["whatsapp"]}" target="_blank" rel="noopener">{BULLE_SVG}<span>WhatsApp</span></a>')
     return "".join(out)
@@ -68,9 +64,6 @@ def boutons_plus(cls="btn l"):
 def cartes_contact_plus():
     """Cartes de la section Contact de l'accueil (même présentation que le téléphone)."""
     R, out = reglages(), []
-    if R["rdv"]:
-        out.append(f'<a class="cc" href="{e(R["rdv"])}" target="_blank" rel="noopener" data-rdv><span class="gi">{CAL_SVG}</span>'
-                   '<span><b>Réserver un appel</b><span>Choisissez votre créneau dans mon agenda en ligne</span></span></a>')
     if R["whatsapp"]:
         out.append(f'<a class="cc" href="https://wa.me/{R["whatsapp"]}" target="_blank" rel="noopener"><span class="gi">{BULLE_SVG}</span>'
                    '<span><b>WhatsApp</b><span>Écrivez-moi directement sur WhatsApp</span></span></a>')
@@ -401,6 +394,7 @@ def page_apropos():
          "isPartOf": {"@id": BASE + "#site"}, "dateModified": MAJ_PLUS, "mainEntity": {"@id": PERSONNE}, "breadcrumb": {"@id": url + "#fil"}},
         {"@type": "Person", "@id": PERSONNE, "name": "Laurent Boyajean", "url": url, "image": BASE + "photo.png",
          "jobTitle": "Courtier en crédit immobilier et en assurance", "worksFor": {"@id": ORG},
+         "description": "Finance des entreprises et des particuliers depuis octobre 2003 ; courtier indépendant en crédit et en assurance depuis décembre 2016.",
          "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "137 rue Madeleine Brès",
                                                          "postalCode": "34130", "addressLocality": "Mauguio", "addressCountry": "FR"}},
          "knowsAbout": ["crédit immobilier", "assurance emprunteur", "regroupement de crédits", "renégociation de prêt", "assurance professionnelle", "assurance des particuliers"],
