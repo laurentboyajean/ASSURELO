@@ -302,3 +302,45 @@ DOCUMENTS = dict(
         ]),
     ],
 )
+
+# ------------------------------------------------- PAGE « COURTIER À MAUGUIO »
+COMMUNES = ["Montpellier", "Lattes", "Pérols", "Palavas-les-Flots", "La Grande-Motte", "Saint-Aunès", "Baillargues",
+            "Vendargues", "Le Crès", "Castelnau-le-Lez", "Jacou", "Teyran", "Mudaison", "Candillargues", "Lansargues",
+            "Valergues", "Saint-Brès", "Lunel", "Lunel-Viel", "Saint-Jean-de-Védas"]
+LOCAL = dict(
+    slug="courtier-mauguio",
+    titre="Courtier à Mauguio : crédit immobilier et assurances | Assurelo",
+    desc="Assurelo, courtier indépendant à Mauguio depuis 2016 : prêt immobilier, rachat et regroupement de crédits, assurance emprunteur, assurances pros et particuliers. Mauguio, Carnon, Montpellier.",
+    h1="Votre courtier à Mauguio, *en crédit et en assurance*",
+    intro="Courtier indépendant installé à Mauguio depuis décembre 2016, je défends vos projets auprès des banques et des assureurs : crédit immobilier, rachat de prêt, regroupement de crédits, assurance emprunteur et assurances du quotidien.",
+    sections=[
+        dict(h="Un courtier indépendant, près de chez vous", blocs=[
+            ("p", "Assurelo est le cabinet de Laurent Boyajean, au {{adresse}}. Je finance des particuliers et des entreprises depuis 2003, et je suis courtier indépendant depuis décembre 2016 : je ne dépends d'aucune banque ni d'aucun assureur."),
+            ("p", "Un courtier à côté de chez vous, c'est un seul interlocuteur du premier échange à la signature, que vous pouvez rencontrer au cabinet pour poser vos questions de vive voix. Je peux aussi suivre votre dossier par téléphone, par e-mail ou en visio."),
+        ]),
+        dict(h="Ce que je fais pour vous", blocs=[
+            ("ul", ["[Prêt immobilier](pret-immobilier.html) : résidence principale, investissement locatif, prêts aidés.",
+                    "[Renégociation et rachat de prêt](renegociation-pret-immobilier.html) : le gain réel chiffré, frais compris.",
+                    "[Regroupement de crédits](regroupement-de-credits.html) : plusieurs crédits réunis en un seul.",
+                    "[Assurance emprunteur](assurance-emprunteur.html) : changer de contrat pour payer moins cher.",
+                    "Assurances des professionnels : [responsabilité civile professionnelle](assurance-rc-pro.html), [décennale du bâtiment](assurance-decennale.html), [flotte automobile](assurance-flotte-automobile.html).",
+                    "Assurances des particuliers : [habitation](assurance-habitation.html), [auto](assurance-auto.html), [moto](assurance-moto.html), [bateau](assurance-bateau.html)."]),
+        ]),
+        dict(h="Mauguio, Carnon et les communes voisines", blocs=[
+            ("p", "J'accompagne les habitants et les entreprises de Mauguio et de Carnon, et j'interviens aussi dans les communes voisines : {{communes}}."),
+            ("p", "Au-delà, dans tout l'Hérault et partout en France, la plupart des démarches se font à distance, de la simulation à l'offre de prêt."),
+        ]),
+        dict(h="Pourquoi passer par un courtier ?", blocs=[
+            ("ul", ["Votre dossier est présenté à plusieurs banques ou assureurs : vous comparez de vraies offres.",
+                    "Le taux, l'assurance et les frais sont négociés pour vous.",
+                    "Vous gagnez du temps : un seul rendez-vous au lieu d'un par banque.",
+                    "Chaque proposition vous est expliquée simplement, et c'est vous qui décidez."]),
+        ]),
+    ],
+    faq=[
+        ("Combien coûte un courtier en crédit à Mauguio ?", "Mes honoraires vous sont présentés par écrit dès le départ, dans une convention. Aucune somme ne peut vous être demandée avant l'obtention de votre prêt."),
+        ("Faut-il habiter Mauguio pour faire appel à vous ?", "Non. Le cabinet est à Mauguio, mais je suis des dossiers à Montpellier, dans tout l'Hérault et au-delà, par téléphone, par e-mail ou en visio."),
+        ("Où se trouve le cabinet ?", "Au {{adresse}}. Je vous reçois sur rendez-vous : {{horaires}}."),
+        ("Êtes-vous un courtier agréé ?", "Oui. Assurelo est immatriculé à l'ORIAS sous le n° 17 000 527 comme courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA), vérifiable sur orias.fr."),
+    ],
+)

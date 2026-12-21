@@ -155,8 +155,8 @@ def tete(titre, desc, url, r, ld_obj, og_type="website"):
 def entete(r, actif=None):
     """Petit bandeau du haut des pages intérieures (même menu que le bandeau réduit de l'accueil)."""
     h = accueil(r)
-    menu = [("Crédit", f"{h}#financements", "credit"), ("Assurances", f"{h}#assurances", "assurances"),
-            ("Simulateurs", f"{h}#simulateurs", "simulateurs"), ("Conseils", f"{r}conseils.html", "conseils"),
+    menu = [("Crédits", f"{h}#financements", "credit"), ("Assurances", f"{h}#assurances", "assurances"),
+            ("Simulateurs", f"{h}#simulateurs", "simulateurs"), ("Fiches pratiques", f"{r}conseils.html", "conseils"),
             ("Actualités", f"{r}actualites.html", "actualites"), ("Qui suis-je ?", f"{r}qui-suis-je.html", "moi"),
             ("Contact", f"{h}#contact", None)]
     ON = ' class="on" aria-current="page"'
@@ -181,7 +181,7 @@ def colonnes_pied(r, ancre_accueil):
         <a class="gbadge cfg-google" href="{e(SITE['google'])}" target="_blank" rel="noopener"><b class="cfg-note">{SITE['note']}</b><i class="stars" aria-hidden="true">★★★★★</i><span class="cfg-nb">{SITE['nb']} avis Google</span></a></div>
       <div><h4>Crédit</h4>{credit}<a href="{h}#simulateurs">Simulateurs de crédit</a></div>
       <div><h4>Assurances</h4>{assur}</div>
-      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="{SITE['tel_href']}">{SITE['tel']}</a><span class="cfg-mails"><a href="mailto:{SITE['email']}" style="display:block;overflow-wrap:anywhere">{SITE['email']}</a><a href="mailto:{SITE['email2']}" style="display:block;overflow-wrap:anywhere">{SITE['email2']}</a></span><a class="cfg-iti cfg-adr" href="{e(SITE['iti'])}" target="_blank" rel="noopener">{e(SITE['adresse'])}</a><p class="cfg-hor" style="margin-bottom:10px">{e(SITE['horaires'])}</p><a href="{r}qui-suis-je.html">Qui suis-je ?</a>{_plus().lien_documents(r)}<a href="{r}conseils.html">Conseils pratiques</a><a href="{r}actualites.html">Actualités</a><a href="{h}#avis">Avis clients</a><a href="{h}#mentions">Mentions légales</a></div>
+      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="{SITE['tel_href']}">{SITE['tel']}</a><span class="cfg-mails"><a href="mailto:{SITE['email']}" style="display:block;overflow-wrap:anywhere">{SITE['email']}</a><a href="mailto:{SITE['email2']}" style="display:block;overflow-wrap:anywhere">{SITE['email2']}</a></span><a class="cfg-iti cfg-adr" href="{e(SITE['iti'])}" target="_blank" rel="noopener">{e(SITE['adresse'])}</a><p class="cfg-hor" style="margin-bottom:10px">{e(SITE['horaires'])}</p><a href="{r}qui-suis-je.html">Qui suis-je ?</a><a href="{r}courtier-mauguio.html">Votre courtier à Mauguio</a>{_plus().lien_documents(r)}<a href="{r}conseils.html">Fiches pratiques</a><a href="{r}actualites.html">Actualités</a><a href="{h}#avis">Avis clients</a><a href="{h}#mentions">Mentions légales</a></div>
     </div>"""
 
 

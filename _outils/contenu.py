@@ -8,7 +8,7 @@ Après une modification, lancer « python3 -B maj_page.py » à la racine du dé
 """
 
 # Date de dernière révision du contenu des pages services (sitemap, JSON-LD)
-MAJ_PAGES = "2026-12-19"
+MAJ_PAGES = "2026-12-21"
 
 GROUPES = {
     "credit": "Crédit",
@@ -36,7 +36,7 @@ PAGES = [
     dict(
         slug="pret-immobilier", groupe="credit", court="Prêt immobilier", icone=I["maison"],
         proj="Achat de résidence principale", type="Courtage en crédit immobilier",
-        titre="Prêt immobilier à Mauguio et Montpellier | Assurelo",
+        titre="Courtier en prêt immobilier à Mauguio et Montpellier | Assurelo",
         desc="Courtier en prêt immobilier à Mauguio, près de Montpellier : achat de résidence principale, investissement locatif, prêts aidés. Votre dossier présenté aux banques.",
         h1="Votre prêt immobilier, *négocié pour vous*",
         intro="Premier achat, nouvelle résidence principale ou investissement locatif : nous préparons votre dossier, le présentons aux banques et négocions le taux, l'assurance et les frais, de la première simulation jusqu'à la signature chez le notaire.",
@@ -75,7 +75,7 @@ PAGES = [
     dict(
         slug="renegociation-pret-immobilier", groupe="credit", court="Renégociation et rachat de prêt", icone=I["fleches"],
         proj="Renégociation ou rachat de prêt", type="Renégociation et rachat de prêt immobilier",
-        titre="Renégociation et rachat de prêt immobilier | Assurelo",
+        titre="Renégociation et rachat de prêt immobilier à Mauguio | Assurelo",
         desc="Faire baisser le coût de votre prêt immobilier : renégociation avec votre banque ou rachat par une autre. Gain réel calculé frais compris, par un courtier à Mauguio.",
         h1="Renégocier ou faire racheter *votre prêt immobilier*",
         intro="Votre prêt a été signé à un taux élevé ? Avant toute démarche, nous calculons le gain réel, une fois déduits les indemnités de remboursement anticipé, les frais de dossier et le coût d'une nouvelle garantie.",
@@ -110,7 +110,7 @@ PAGES = [
     dict(
         slug="regroupement-de-credits", groupe="credit", court="Regroupement de crédits", icone=I["aimant"],
         proj="Regroupement de crédits", type="Regroupement de crédits",
-        titre="Regroupement de crédits à Mauguio | Assurelo",
+        titre="Courtier en regroupement de crédits à Mauguio | Assurelo",
         desc="Regroupement de crédits : réunir vos prêts en un seul, avec une mensualité adaptée à votre budget. Étude personnalisée par un courtier à Mauguio, près de Montpellier.",
         h1="Regroupement de crédits : *une seule mensualité*",
         intro="Crédit auto, crédits à la consommation, crédit renouvelable, prêt immobilier : le regroupement réunit plusieurs crédits en un seul, avec une seule mensualité, adaptée à votre budget.",
@@ -143,7 +143,7 @@ PAGES = [
     dict(
         slug="assurance-emprunteur", groupe="credit", court="Assurance emprunteur", icone=I["bouclier"],
         proj="Assurance emprunteur", type="Assurance emprunteur",
-        titre="Assurance emprunteur : changer et économiser | Assurelo",
+        titre="Assurance emprunteur à Mauguio : changer et économiser | Assurelo",
         desc="Changez d'assurance de prêt immobilier à tout moment grâce à la loi Lemoine, avec des garanties équivalentes. Économie calculée sur la durée restante. Courtier à Mauguio.",
         h1="Assurance emprunteur : *payez le juste prix*",
         intro="L'assurance pèse lourd dans le coût d'un prêt immobilier, et elle n'a pas à être celle de votre banque. Depuis la loi Lemoine, vous pouvez en changer à tout moment, avec des garanties équivalentes.",
@@ -177,7 +177,7 @@ PAGES = [
     dict(
         slug="assurance-rc-pro", groupe="pro", court="Responsabilité civile professionnelle", icone=I["mallette"],
         proj="RC professionnelle", type="Courtage en assurance responsabilité civile professionnelle",
-        titre="Assurance RC pro à Mauguio et Montpellier | Assurelo",
+        titre="Courtier en assurance RC pro à Mauguio et Montpellier | Assurelo",
         desc="Responsabilité civile professionnelle : protégez votre activité contre les dommages causés à vos clients. Obligatoire pour de nombreux métiers. Courtier à Mauguio.",
         h1="Responsabilité civile professionnelle : *protégez votre activité*",
         intro="Une erreur, un oubli, un accident chez un client : la RC pro prend en charge les dommages que votre activité cause à d'autres. Nous recherchons un contrat adapté à votre métier.",
@@ -243,7 +243,7 @@ PAGES = [
     dict(
         slug="assurance-flotte-automobile", groupe="pro", court="Flotte automobile", icone=I["flotte"],
         proj="Flotte automobile", type="Courtage en assurance flotte automobile",
-        titre="Assurance flotte automobile entreprise | Assurelo",
+        titre="Assurance flotte automobile d'entreprise à Mauguio | Assurelo",
         desc="Assurance flotte automobile : un seul contrat pour les véhicules de votre entreprise, voitures et utilitaires. Étude de votre parc par un courtier à Mauguio.",
         h1="Flotte automobile : *un seul contrat* pour vos véhicules",
         intro="Voitures de service, utilitaires, véhicules de chantier : regroupez les véhicules de votre entreprise dans un contrat unique, plus simple à gérer.",

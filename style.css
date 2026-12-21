@@ -24,7 +24,7 @@ header.top{position:sticky;top:0;z-index:30;background:var(--black);color:#fff;b
 .hd nav a{flex:none;text-decoration:none;font-weight:600;padding:8px 0;border-bottom:3px solid transparent;white-space:nowrap}
 .hd nav a:hover,.hd nav a.on{color:var(--goldl);border-bottom-color:var(--gold)}
 .hd .tel{min-height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
-@media(max-width:1120px){
+@media(max-width:1240px){
   .hd{flex-wrap:wrap;gap:8px 14px;padding-block:8px 0}.hd .lg img{height:48px}
   .hd .tel{margin-left:auto;min-height:40px;padding:0 14px;font-size:15px}
   .hd nav{order:3;width:100%;margin:0;justify-content:space-between;gap:14px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.15)}

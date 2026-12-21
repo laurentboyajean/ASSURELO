@@ -10,7 +10,7 @@ import re
 from decimal import Decimal, ROUND_HALF_UP
 
 import gabarits as G
-from contenu_plus import APROPOS, DOCUMENTS, GUIDES, MAJ_PLUS, REGLAGES, SIMULATEURS
+from contenu_plus import APROPOS, COMMUNES, DOCUMENTS, GUIDES, LOCAL, MAJ_PLUS, REGLAGES, SIMULATEURS
 from gabarits import BASE, ORG, SITE, TEL_SVG, e, en_ligne, typo
 
 NNBSP, NBSP = "\u202f", "\u00a0"
@@ -346,12 +346,12 @@ def page_guide(g0, D):
          "publisher": {"@id": ORG}},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": g["titre"], "description": g["desc"], "inLanguage": "fr-FR",
          "isPartOf": {"@id": BASE + "#site"}, "dateModified": maj, "breadcrumb": {"@id": url + "#fil"}},
-        fil_ld(url, ("Accueil", BASE), ("Conseils", BASE + "conseils.html"), (g["court"], url)),
+        fil_ld(url, ("Accueil", BASE), ("Fiches pratiques", BASE + "conseils.html"), (g["court"], url)),
         faq_ld(url, g["faq"]),
     ]}
     corps = f"""<section class="hero2">
   <div class="w">
-    {fil(("Accueil", "./"), ("Conseils", "conseils.html"), (g["court"], ""))}
+    {fil(("Accueil", "./"), ("Fiches pratiques", "conseils.html"), (g["court"], ""))}
     <h1>{en_ligne(g["h1"])}</h1>
     <p class="lead">{en_ligne(g["intro"])}</p>
     <p class="auteur"><img src="photo.png" alt="" width="246" height="318"><span>Par <a href="qui-suis-je.html">Laurent Boyajean</a>, courtier à Mauguio · Mis à jour le {G.jour(maj)}</span></p>
@@ -368,24 +368,24 @@ def page_guide(g0, D):
 
 def page_sommaire(archive):
     url = BASE + "conseils.html"
-    titre = "Conseils pratiques pour votre crédit et vos assurances | Assurelo"
-    desc = "Les conseils d'Assurelo, courtier à Mauguio : premier achat immobilier, combien emprunter selon vos revenus, changer d'assurance auto. Pas à pas et à jour."
+    titre = "Fiches pratiques pour votre crédit et vos assurances | Assurelo"
+    desc = "Les fiches pratiques d'Assurelo, courtier à Mauguio : premier achat immobilier, combien emprunter selon vos revenus, changer d'assurance auto. Pas à pas et à jour."
     items = [g["slug"] for g in GUIDES]
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": titre, "description": desc, "inLanguage": "fr-FR",
          "isPartOf": {"@id": BASE + "#site"}, "dateModified": MAJ_PLUS, "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": f"{BASE}{sl}.html", "name": PAR_SLUG[sl]["court"]} for i, sl in enumerate(items)]}},
-        fil_ld(url, ("Accueil", BASE), ("Conseils", url)),
+        fil_ld(url, ("Accueil", BASE), ("Fiches pratiques", url)),
     ]}
     corps = f"""<section class="hero2">
   <div class="w">
-    {fil(("Accueil", "./"), ("Conseils", ""))}
-    <h1>Nos conseils : <em>préparez votre projet</em></h1>
+    {fil(("Accueil", "./"), ("Fiches pratiques", ""))}
+    <h1>Fiches pratiques : <em>préparez votre projet</em></h1>
     <p class="lead">Des fiches pratiques pour avancer pas à pas : les étapes, les délais et les règles à connaître, expliqués simplement. Elles restent valables dans le temps et sont mises à jour quand les règles changent. Pour l'actualité de la semaine, voyez la page <a href="actualites.html" style="color:#fff;font-weight:700">Actualités</a>.</p>
   </div>
 </section>
 <div class="w">
-<section class="bloc" id="conseils"><h2>Les fiches pratiques</h2><div class="rel">{"".join(carte(g["slug"]) for g in GUIDES)}</div></section>
+<section class="bloc" id="conseils"><h2>Toutes les fiches</h2><div class="rel">{"".join(carte(g["slug"]) for g in GUIDES)}</div></section>
 </div>
 {G.bande_contact("", "")}"""
     return page(titre, desc, url, graph, corps, actif="conseils")
@@ -533,3 +533,38 @@ def page_redirection(cible, titre):
 </body>
 </html>
 """
+
+
+# ------------------------------------------------ page « courtier à Mauguio »
+def page_local():
+    horaires = "du lundi au vendredi de 9 h à 19 h 30, le samedi de 9 h à 12 h 30"
+    A = remplir(LOCAL, {"adresse": SITE["adresse"], "horaires": horaires, "communes": ", ".join(COMMUNES[:-1]) + " et " + COMMUNES[-1]})
+    url = f"{BASE}{A['slug']}.html"
+    graph = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": A["titre"], "description": A["desc"], "inLanguage": "fr-FR",
+         "isPartOf": {"@id": BASE + "#site"}, "about": {"@id": ORG}, "dateModified": MAJ_PLUS, "breadcrumb": {"@id": url + "#fil"},
+         "mentions": [{"@type": "City", "name": c} for c in ["Mauguio", "Carnon"] + COMMUNES]},
+        fil_ld(url, ("Accueil", BASE), ("Courtier à Mauguio", url)),
+        faq_ld(url, A["faq"]),
+    ]}
+    avis = "".join(f'<figure class="avis"><i class="stars" aria-hidden="true">★★★★★</i><blockquote>{typo(e(t))}</blockquote><figcaption>{e(n)}, avis Google</figcaption></figure>'
+                   for n, t in [("Virginie F.", "Son accompagnement a abouti à l'achat de notre nouvelle maison !"),
+                                ("Laurence B.", "Très réactif, prix très intéressants et suivi assuré"),
+                                ("Salomé M.", "Les informations et les conseils sont toujours au plus justes.")])
+    corps = f"""<section class="hero2">
+  <div class="w">
+    {fil(("Accueil", "./"), ("Courtier à Mauguio", ""))}
+    <h1>{en_ligne(A["h1"])}</h1>
+    <p class="lead">{en_ligne(A["intro"])}</p>
+    {cta_hero("Autre demande")}
+    <a class="gnote" href="{e(SITE['google'])}" target="_blank" rel="noopener"><i class="stars" aria-hidden="true">★★★★★</i> {SITE['note']} sur 5, {SITE['nb']} avis Google</a>
+  </div>
+</section>
+<div class="w txt">
+{"".join(section(x_) for x_ in A["sections"])}
+<section class="bloc"><h2>Ce qu'en disent mes clients</h2><div class="aviss">{avis}</div>
+<p style="margin-top:20px"><a href="{e(SITE['google'])}" target="_blank" rel="noopener">Lire les {SITE['nb']} avis sur Google</a> · <a href="{e(SITE['iti'])}" target="_blank" rel="noopener">Itinéraire vers le cabinet</a></p></section>
+<section class="bloc"><h2>Questions fréquentes</h2>{G.faq_html(A["faq"], "")}</section>
+</div>
+{G.bande_contact("", "")}"""
+    return page(A["titre"], A["desc"], url, graph, corps)

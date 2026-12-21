@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.join(ICI, "_outils"))
 import gabarits as G  # noqa: E402
 import gabarits_plus as GP  # noqa: E402
 from contenu import MAJ_PAGES, PAGES, GROUPES  # noqa: E402
-from contenu_plus import APROPOS, GUIDES, MAJ_PLUS, SIMULATEURS  # noqa: E402
+from contenu_plus import APROPOS, COMMUNES, GUIDES, MAJ_PLUS, SIMULATEURS  # noqa: E402
 P = lambda f: os.path.join(ICI, f)
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
@@ -157,7 +157,7 @@ def llms(D, archive):
          "- Téléphone : 06 47 17 16 42 (+33 6 47 17 16 42)",
          "- E-mail : Laurent@assurelo.fr, contact@assurelo.fr",
          "- Horaires : du lundi au vendredi de 9 h à 19 h 30, le samedi de 9 h à 12 h 30",
-         "- Secteur : Mauguio (dont Carnon), Montpellier, tout l'Hérault et au-delà (suivi possible par téléphone, e-mail ou visio)",
+         "- Secteur : Mauguio (dont Carnon), Montpellier, " + ", ".join(COMMUNES[1:]) + ", tout l'Hérault et au-delà (suivi possible par téléphone, e-mail ou visio)",
          "- Avis clients : 5,0 sur 5 sur Google (43 avis)",
          "- Statut : courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA), immatriculé à l'ORIAS sous le n° 17 000 527 (vérifiable sur orias.fr) ; mandataire (MIOBSP) de FBS CONSULTING pour le regroupement de crédits ; adhérent de l'association professionnelle ENDYA",
          "- SIREN : 824 134 373 (RCS Montpellier)",
@@ -170,7 +170,8 @@ def llms(D, archive):
           "Un seul interlocuteur du premier échange à la signature : étude du besoin, recherche auprès des banques ou des assureurs avec lesquels le cabinet travaille, négociation, accompagnement jusqu'au contrat. Pour un crédit, les honoraires sont présentés par écrit dès le départ dans une convention, et aucune somme ne peut être demandée avant l'obtention du prêt (article L.519-6 du Code monétaire et financier).",
           "", "## Pages utiles", "",
           f"- [Qui suis-je ?]({B}qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.",
-          f"- [Conseils pratiques]({B}conseils.html)",
+          f"- [Courtier à Mauguio]({B}courtier-mauguio.html) : le cabinet, ses services et les communes desservies (Mauguio, Carnon, Montpellier et alentours).",
+          f"- [Fiches pratiques]({B}conseils.html)",
           f"- [Envoyer des documents]({B}?form=documents#contact) : formulaire de la page d'accueil, à côté de la demande de rappel, pour transmettre les pièces d'un dossier (10 Mo par envoi).",
           f"- [Questions fréquentes]({B}#faq)",
           f"- [Toutes les actualités]({B}actualites.html)",
@@ -179,7 +180,7 @@ def llms(D, archive):
           f"- [Mentions légales, réclamations et médiation]({B}#mentions)",
           "", "## Simulateurs (avec les taux du mois)", ""]
     l += [f"- [{s['court']}]({B}{s['slug']}.html) : {s['carte']}" for s in SIMULATEURS]
-    l += ["", "## Conseils pratiques", ""]
+    l += ["", "## Fiches pratiques", ""]
     l += [f"- [{g['court']}]({B}{g['slug']}.html) : {g['carte']}" for g in GUIDES]
     l += ["", llms_taux(D), "", "## Dernières actualités", ""]
     l += [f"- [{a['titre']}]({B}actualites/{a['slug']}.html) ({day(a['date'])}) : {a['chapo']}" for a in archive[:6]]
@@ -192,7 +193,7 @@ def plan_du_site(D, archive):
     urls = [(B, D["maj"])] + [(f"{B}{p['slug']}.html", MAJ_PAGES) for p in PAGES]
     urls += [(f"{B}{s['slug']}.html", D["maj"]) for s in SIMULATEURS]
     urls += [(f"{B}{g['slug']}.html", D["maj"] if g["dynamique"] else MAJ_PLUS) for g in GUIDES]
-    urls += [(B + "conseils.html", MAJ_PLUS), (f"{B}{APROPOS['slug']}.html", MAJ_PLUS)]
+    urls += [(B + "conseils.html", MAJ_PLUS), (f"{B}{APROPOS['slug']}.html", MAJ_PLUS), (B + "courtier-mauguio.html", MAJ_PLUS)]
     urls.append((B + "actualites.html", archive[0]["date"] if archive else D["maj"]))
     urls += [(f"{B}actualites/{a['slug']}.html", a.get("modifie") or a["date"]) for a in archive]
     lignes = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
@@ -272,8 +273,9 @@ def main():
     for x in GUIDES:
         fichiers[x["slug"] + ".html"] = GP.page_guide(x, D)
     fichiers["conseils.html"] = GP.page_sommaire(archive)
-    fichiers["guides.html"] = GP.page_redirection("conseils.html", "Conseils pratiques")
+    fichiers["guides.html"] = GP.page_redirection("conseils.html", "Fiches pratiques")
     fichiers[APROPOS["slug"] + ".html"] = GP.page_apropos()
+    fichiers["courtier-mauguio.html"] = GP.page_local()
     fichiers["envoyer-documents.html"] = GP.page_redirection("./?form=documents#contact", "Envoyer des documents")
     fichiers["documents-recus.html"] = GP.page_redirection("./?documents=ok#contact", "Documents envoyés")
     for f, txt in fichiers.items():
