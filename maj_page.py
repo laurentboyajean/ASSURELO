@@ -171,6 +171,7 @@ def llms(D, archive):
           "", "## Pages utiles", "",
           f"- [Qui suis-je ?]({B}qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.",
           f"- [Guides pratiques]({B}guides.html)",
+          f"- [Envoyer vos documents]({B}envoyer-documents.html) : formulaire pour transmettre les pièces d'un dossier au cabinet (10 Mo par envoi).",
           f"- [Questions fréquentes]({B}#faq)",
           f"- [Toutes les actualités]({B}actualites.html)",
           f"- [Demande de rappel]({B}#contact)",
@@ -192,6 +193,8 @@ def plan_du_site(D, archive):
     urls += [(f"{B}{s['slug']}.html", D["maj"]) for s in SIMULATEURS]
     urls += [(f"{B}{g['slug']}.html", D["maj"] if g["dynamique"] else MAJ_PLUS) for g in GUIDES]
     urls += [(B + "guides.html", MAJ_PLUS), (f"{B}{APROPOS['slug']}.html", MAJ_PLUS)]
+    if GP.reglages()["documents"]:
+        urls.append((B + "envoyer-documents.html", MAJ_PLUS))
     urls.append((B + "actualites.html", archive[0]["date"] if archive else D["maj"]))
     urls += [(f"{B}actualites/{a['slug']}.html", a.get("modifie") or a["date"]) for a in archive]
     lignes = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
@@ -270,6 +273,9 @@ def main():
         fichiers[x["slug"] + ".html"] = GP.page_guide(x, D)
     fichiers["guides.html"] = GP.page_sommaire(archive)
     fichiers[APROPOS["slug"] + ".html"] = GP.page_apropos()
+    if GP.page_documents():
+        fichiers["envoyer-documents.html"] = GP.page_documents()
+        fichiers["documents-recus.html"] = GP.page_documents_recus()
     for f, txt in fichiers.items():
         if f.endswith(".html") and ("</html>" not in txt or len(txt) < 2000):
             sys.exit(f"Page {f} anormale. Rien n'a été modifié.")

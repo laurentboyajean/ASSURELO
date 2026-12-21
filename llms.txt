@@ -43,6 +43,7 @@ Un seul interlocuteur du premier échange à la signature : étude du besoin, re
 
 - [Qui suis-je ?](https://assurelo.fr/qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.
 - [Guides pratiques](https://assurelo.fr/guides.html)
+- [Envoyer vos documents](https://assurelo.fr/envoyer-documents.html) : formulaire pour transmettre les pièces d'un dossier au cabinet (10 Mo par envoi).
 - [Questions fréquentes](https://assurelo.fr/#faq)
 - [Toutes les actualités](https://assurelo.fr/actualites.html)
 - [Demande de rappel](https://assurelo.fr/#contact)

@@ -10,13 +10,14 @@ import re
 from decimal import Decimal, ROUND_HALF_UP
 
 import gabarits as G
-from contenu_plus import APROPOS, GUIDES, MAJ_PLUS, REGLAGES, SIMULATEURS
+from contenu_plus import APROPOS, DOCUMENTS, GUIDES, MAJ_PLUS, REGLAGES, SIMULATEURS
 from gabarits import BASE, ORG, SITE, TEL_SVG, e, en_ligne, typo
 
 NNBSP, NBSP = "\u202f", "\u00a0"
 PAR_SLUG = {**G.PAR_SLUG, **{s["slug"]: s for s in SIMULATEURS}, **{g["slug"]: g for g in GUIDES}}
 PERSONNE = BASE + "#laurent-boyajean"
 
+DOC_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg>'
 BULLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z"/></svg>'
 
 
@@ -27,6 +28,7 @@ def reglages():
     regles = {
         "web3forms": r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
         "whatsapp": r"^[1-9][0-9]{7,14}$",
+        "documents": r"^([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|[0-9a-f]{32})$",
         "stats": r"^[a-z0-9][a-z0-9-]{1,48}$",
     }
     for k, motif in regles.items():
@@ -64,10 +66,17 @@ def boutons_plus(cls="btn l"):
 def cartes_contact_plus():
     """Cartes de la section Contact de l'accueil (même présentation que le téléphone)."""
     R, out = reglages(), []
+    if R["documents"]:
+        out.append(f'<a class="cc" href="{DOCUMENTS["slug"]}.html"><span class="gi">{DOC_SVG}</span>'
+                   '<span><b>Envoyer vos documents</b><span>Les pièces de votre dossier arrivent directement au cabinet</span></span></a>')
     if R["whatsapp"]:
         out.append(f'<a class="cc" href="https://wa.me/{R["whatsapp"]}" target="_blank" rel="noopener"><span class="gi">{BULLE_SVG}</span>'
                    '<span><b>WhatsApp</b><span>Écrivez-moi directement sur WhatsApp</span></span></a>')
     return "".join(out)
+
+
+def lien_documents(r=""):
+    return f'<a href="{r}{DOCUMENTS["slug"]}.html">Envoyer vos documents</a>' if reglages()["documents"] else ""
 
 
 def mention_formulaire():
@@ -84,6 +93,10 @@ def rgpd_plus():
         t.append("Formulaire de demande de rappel : les informations que vous saisissez servent uniquement à répondre à votre demande, à votre initiative. "
                  "Elles sont acheminées jusqu'à la boîte e-mail du cabinet par le prestataire Web3Forms (Web3Creative, Inde), qui en garde une copie 30 jours au plus. "
                  "Le cabinet les conserve au plus 3 ans après notre dernier échange si aucun contrat n'est conclu.")
+    if R["documents"]:
+        t.append("Envoi de documents : les fichiers et informations transmis par la page « Envoyer vos documents » servent uniquement à l'étude de votre dossier. "
+                 "Ils sont acheminés jusqu'à la boîte e-mail du cabinet par le service FormSubmit, qui ne conserve pas les fichiers et garde les informations écrites 30 jours au plus. "
+                 "Le cabinet les conserve le temps nécessaire à votre dossier et au respect de ses obligations légales.")
     if R["stats"]:
         t.append("Mesure d'audience : le site compte ses visites avec GoatCounter, sans cookie et sans enregistrer de donnée permettant de vous identifier. "
                  "Ces statistiques anonymes servent uniquement à améliorer le site.")
@@ -431,3 +444,95 @@ def page_apropos():
 </div>
 {G.bande_contact("", "")}"""
     return page(A["titre"], A["desc"], url, graph, corps, "profile")
+
+
+# ------------------------------------------------------ envoi de documents
+PROJETS = [("Crédit", ["Achat de résidence principale", "Investissement locatif", "Renégociation ou rachat de prêt", "Regroupement de crédits", "Assurance emprunteur"]),
+           ("Assurance des professionnels", ["RC professionnelle", "Assurance décennale", "Flotte automobile"]),
+           ("Assurance des particuliers", ["Assurance habitation", "Assurance auto", "Assurance moto", "Assurance bateau"])]
+ACCEPT = ".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt"
+
+
+def page_documents():
+    R = reglages()
+    if not R["documents"]:
+        return None
+    A = DOCUMENTS
+    url = f"{BASE}{A['slug']}.html"
+    graph = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": A["titre"], "description": A["desc"], "inLanguage": "fr-FR",
+         "isPartOf": {"@id": BASE + "#site"}, "dateModified": MAJ_PLUS, "breadcrumb": {"@id": url + "#fil"}},
+        fil_ld(url, ("Accueil", BASE), ("Envoyer vos documents", url)),
+    ]}
+    options = "".join(f'<optgroup label="{e(g)}">' + "".join(f"<option>{e(o)}</option>" for o in opts) + "</optgroup>" for g, opts in PROJETS)
+    fichiers = "".join(f'<label class="i fich">Document {i}<input type="file" name="Document_{i}" accept="{ACCEPT}"{" required" if i == 1 else ""}></label>'
+                       for i in range(1, 7))
+    action = "https://formsubmit.co/" + e(R["documents"])
+    corps = f"""<section class="hero2">
+  <div class="w">
+    {fil(("Accueil", "./"), ("Envoyer vos documents", ""))}
+    <h1>{en_ligne(A["h1"])}</h1>
+    <p class="lead">{en_ligne(A["intro"])}</p>
+  </div>
+</section>
+<section class="simz">
+  <div class="w">
+    <form class="docf" id="docf" action="{action}" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Documents reçus depuis assurelo.fr">
+      <input type="hidden" name="_next" value="{BASE}documents-recus.html">
+      <input type="hidden" name="_template" value="table">
+      <div class="two"><label class="i">Nom et prénom<input name="Nom" id="d-nom" required autocomplete="name"></label>
+      <label class="i">Téléphone<input name="Telephone" type="tel" autocomplete="tel"></label></div>
+      <div class="two"><label class="i">E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label class="i">Votre projet<select name="Projet" id="d-proj">{options}<option>Autre demande</option></select></label></div>
+      <div class="fichs">{fichiers}</div>
+      <button type="button" class="btn l2" id="d-plus" hidden>+ Ajouter un document</button>
+      <p class="small" id="d-total" aria-live="polite"></p>
+      <label class="i">Un mot pour accompagner l'envoi (facultatif)<textarea name="Message" rows="3"></textarea></label>
+      <button class="btn" type="submit" id="d-btn">Envoyer mes documents</button>
+      <p class="small mute">PDF, photos (JPG, PNG, HEIC) ou fichiers Office, 10 Mo au total par envoi. Une vérification anti-robot peut vous être demandée avant l'envoi. Vos documents servent uniquement à l'étude de votre dossier (<a href="./#mentions">données personnelles</a>).</p>
+    </form>
+  </div>
+</section>
+<script>
+(() => {{
+  const f = document.getElementById("docf"), MAX = 9.5 * 1048576, info = document.getElementById("d-total"), plus = document.getElementById("d-plus");
+  const zones = [...f.querySelectorAll(".fich")];
+  zones.slice(1).forEach(z => z.hidden = true); plus.hidden = false;
+  plus.addEventListener("click", () => {{ const z = zones.find(x => x.hidden); if (z) {{ z.hidden = false; z.querySelector("input").focus(); }} plus.hidden = !zones.some(x => x.hidden); }});
+  const total = () => [...f.querySelectorAll("input[type=file]")].reduce((s, i) => s + [...i.files].reduce((a, b) => a + b.size, 0), 0);
+  const mo = v => v < 104858 ? "moins de 0,1\u00a0Mo" : (v / 1048576).toLocaleString("fr-FR", {{maximumFractionDigits: 1}}) + "\u00a0Mo";
+  const maj = () => {{ const t = total(); info.classList.toggle("trop", t > MAX);
+    info.textContent = !t ? "" : t > MAX ? `Total : ${{mo(t)}}, au-delà du maximum de 9,5\u00a0Mo. Retirez un fichier et envoyez-le dans un second envoi.` : `Total : ${{mo(t)}} sur 9,5\u00a0Mo maximum.`; }};
+  f.addEventListener("change", maj);
+  f.addEventListener("submit", ev => {{
+    if (total() > MAX) {{ ev.preventDefault(); maj(); info.scrollIntoView({{block: "center"}}); return; }}
+    f.querySelector("[name=_subject]").value = `Documents de ${{document.getElementById("d-nom").value}} – ${{document.getElementById("d-proj").value}}`;
+    const b = document.getElementById("d-btn"); b.textContent = "Envoi en cours…"; setTimeout(() => b.disabled = true, 0);
+  }});
+}})();
+</script>
+<div class="w txt">
+{"".join(section(x_) for x_ in A["sections"])}
+</div>
+{G.bande_contact("", "")}"""
+    return page(A["titre"], A["desc"], url, graph, corps)
+
+
+def page_documents_recus():
+    if not reglages()["documents"]:
+        return None
+    url = BASE + "documents-recus.html"
+    titre = "Documents bien envoyés | Assurelo"
+    desc = "Vos documents ont bien été transmis au cabinet Assurelo."
+    graph = {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page", "url": url, "name": titre, "isPartOf": {"@id": BASE + "#site"}}
+    corps = f"""<section class="hero2">
+  <div class="w">
+    <h1>Merci, vos documents <em>sont bien envoyés</em></h1>
+    <p class="lead">Ils arrivent directement dans ma boîte e-mail. Je reviens vers vous dès que je les ai étudiés. S'il manque une pièce, vous pouvez faire un nouvel envoi à tout moment.</p>
+    <div class="cta"><a class="btn g" href="{DOCUMENTS["slug"]}.html">Envoyer d'autres documents</a><a class="btn l" href="./">Retour à l'accueil</a></div>
+  </div>
+</section>
+{G.bande_contact("", "")}"""
+    html_ = page(titre, desc, url, graph, corps)
+    return html_.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">', 1)

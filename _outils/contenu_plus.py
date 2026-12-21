@@ -14,6 +14,9 @@ REGLAGES = dict(
     # de rappel arrive alors directement dans la boîte mail. Sans clé, le
     # formulaire prépare un e-mail dans la messagerie du visiteur.
     web3forms="941c625a-d592-4ca0-bb63-cbc542d03e5c",
+    # Page « Envoyer vos documents » (service FormSubmit) : adresse qui reçoit les
+    # fichiers, ou le code aléatoire que FormSubmit fournit après activation.
+    documents="Laurent@assurelo.fr",
     # Numéro WhatsApp au format international, sans + ni espaces (ex. 33647171642)
     whatsapp="33647171642",
     # Code GoatCounter (ex. « assurelo » pour https://assurelo.goatcounter.com)
@@ -139,7 +142,7 @@ GUIDES = [
             ]),
             dict(h="3. Préparer votre dossier de prêt", blocs=[
                 ("p", "Les banques demandent en général : pièce d'identité, trois derniers bulletins de salaire, deux derniers avis d'imposition, trois derniers relevés de compte et justificatif d'apport. Pour un indépendant, ajoutez les deux ou trois derniers bilans."),
-                ("p", "Des comptes bien tenus pendant les mois qui précèdent la demande, sans découvert, rassurent la banque."),
+                ("p", "Des comptes bien tenus pendant les mois qui précèdent la demande, sans découvert, rassurent la banque. Vous pouvez me transmettre vos pièces depuis la page [Envoyer vos documents](envoyer-documents.html)."),
             ]),
             dict(h="4. Signer le compromis de vente", blocs=[
                 ("ul", ["Faites inscrire une condition suspensive d'obtention de prêt, avec le montant, la durée et le taux maximal. Sa durée est d'au moins un mois.",
@@ -270,6 +273,32 @@ APROPOS = dict(
                     "Adhérent d'ENDYA, association professionnelle agréée par l'ACPR, qui désigne les médiateurs en cas de litige.",
                     "Responsabilité civile professionnelle et garantie financière conformes au Code des assurances.",
                     "Formation continue chaque année en crédit immobilier et en distribution d'assurance, comme la loi l'impose."]),
+        ]),
+    ],
+)
+
+# ------------------------------------------------------ ENVOI DE DOCUMENTS
+DOCUMENTS = dict(
+    slug="envoyer-documents",
+    titre="Envoyer vos documents à votre courtier | Assurelo",
+    desc="Transmettez les pièces de votre dossier de crédit ou d'assurance à Assurelo, courtier à Mauguio : elles arrivent directement au cabinet. Liste des documents utiles.",
+    h1="Envoyez vos documents *en quelques clics*",
+    intro="Déposez ici les pièces de votre dossier : elles arrivent directement dans ma boîte e-mail. Jusqu'à 10 Mo au total par envoi ; si vos fichiers sont plus lourds, faites plusieurs envois.",
+    sections=[
+        dict(h="Les pièces les plus demandées", blocs=[
+            ("p", "Pour un crédit immobilier ou un rachat de prêt :"),
+            ("ul", ["Pièce d'identité en cours de validité et justificatif de domicile.",
+                    "Trois derniers bulletins de salaire et deux derniers avis d'imposition.",
+                    "Trois derniers relevés de tous vos comptes bancaires.",
+                    "Justificatif de l'apport (relevé d'épargne) et, s'il est signé, le compromis de vente.",
+                    "Pour un indépendant : les deux ou trois derniers bilans."]),
+            ("p", "Pour une assurance : votre contrat actuel ou ses conditions particulières, et selon le cas la carte grise et le relevé d'information (auto, moto), ou l'extrait Kbis et le relevé de sinistres (professionnels)."),
+        ]),
+        dict(h="Quelques conseils", blocs=[
+            ("ul", ["Préférez le PDF ; à défaut, photographiez chaque page à plat, en pleine lumière, sans couper les bords.",
+                    "Un fichier par document, nommé simplement (par exemple « bulletin-octobre.pdf »).",
+                    "Au-delà de 10 Mo, faites plusieurs envois : chacun arrive séparément."]),
+            ("box", "Vos documents servent uniquement à l'étude de votre dossier. Je ne vous demanderai jamais vos codes d'accès bancaires ni vos mots de passe."),
         ]),
     ],
 )
