@@ -405,7 +405,7 @@ p{margin:0}a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 22px}sect
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid transparent;font:700 17px Manrope,sans-serif;text-decoration:none;cursor:pointer;background:var(--navy);color:#fff}
 .btn.g{background:var(--gold);color:#1e2d4f}.btn.o{background:transparent;border-color:var(--navy);color:var(--blue)}.btn.l{background:var(--card);color:var(--ink);border-color:var(--line)}
 .btn svg{width:20px;height:20px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-html{scroll-padding-top:350px;scroll-behavior:smooth}.scroll{overflow-x:auto}.stars{color:#f4b63f;letter-spacing:2px}.todo{display:inline-block;padding:0 10px;border:1px dashed currentColor;border-radius:999px;font-size:14px;opacity:.75}
+html{scroll-padding-top:120px;scroll-behavior:smooth}.scroll{overflow-x:auto}.stars{color:#f4b63f;letter-spacing:2px}.todo{display:inline-block;padding:0 10px;border:1px dashed currentColor;border-radius:999px;font-size:14px;opacity:.75}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <!--STATS--><!--/STATS-->
@@ -434,8 +434,22 @@ nav{grid-column:1/-1;display:flex;justify-content:center;gap:26px;overflow-x:aut
 header .btn{background:var(--gold);color:#1e2d4f;min-height:0;height:var(--B);padding:0 22px;justify-content:center;white-space:nowrap;margin:0!important;font-size:16px;transition:height .25s}header.sc .btn{font-size:15px}
 @media(max-width:640px){header{--L:76px;--B:38px}header.sc{--L:50px;--B:34px}.hdr{gap:4px 8px;padding-top:8px}header .btn{padding:0 12px;font-size:14px;gap:6px}.hg{padding:6px 10px!important;font-size:13px!important}.hg .t b{font-size:16px!important}.tag{font-size:10.5px;max-width:150px;line-height:1.25}header.sc .tag{font-size:10px}.hdr .me{max-height:112px}.hg .stars,.hg .g{display:none}.hg .t b::after{content:' ★';color:#f4b63f}nav{justify-content:flex-start;gap:22px}nav a{font-size:15px}}
 @media(max-width:380px){header .btn{font-size:13px;padding:0 9px}}
+/* En défilant : le grand bandeau devient le petit bandeau des autres pages (logo, menu, téléphone) */
+header.fx{position:fixed;left:0;right:0}
+header.sc .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding-block:10px}
+header.sc .me,header.sc .tag,header.sc .hright,header.sc nav a.xl{display:none}
+header.sc .bcol{display:contents}header.sc .logo{order:1}header.sc .bcol .lg{height:64px;transition:none}
+header.sc nav{order:2;grid-column:auto;margin:0 0 0 auto;border-top:0;justify-content:flex-end;gap:26px;overflow:visible}
+header.sc nav a{font-size:17px;padding:8px 0}
+header.sc .btn{order:3;height:44px;padding:0 20px;font-size:16px;transition:none}
+@media(max-width:1120px){
+  header.sc .hdr{gap:8px 14px;padding-block:8px 0}header.sc .bcol .lg{height:48px}
+  header.sc .btn{order:2;margin-left:auto!important;height:40px;padding:0 14px;font-size:15px}
+  header.sc nav{order:3;width:100%;margin:0;justify-content:space-between;gap:14px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.15)}
+  header.sc nav a{flex:none;font-size:15px;padding:9px 0}
+}
 </style>
-<header>
+<header id="entete">
   <div class="w hdr">
     <img class="me" src="photo.png" alt="Laurent Boyajean" width="246" height="318">
     <div class="bcol"><a class="logo" href="#top"><img class="lg" src="logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"></a>
@@ -443,10 +457,11 @@ header .btn{background:var(--gold);color:#1e2d4f;min-height:0;height:var(--B);pa
       <a class="btn cfg-tel" href="tel:0647171642"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="cfg-telt">06 47 17 16 42</span></a></div>
     <div class="hright"><a class="gbadge hg cfg-google" href="https://www.google.com/maps/search/?api=1&amp;query=Assurelo+137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener"><span class="t"><b class="cfg-note">5,0</b><i class="stars" aria-hidden="true">★★★★★</i></span><span><span class="cfg-nbn">43</span> avis<span class="g"> Google</span></span></a></div>
     <nav aria-label="Menu principal">
-      <a href="#financements">Financements</a><a href="#assurances">Assurances</a><a href="#simulateurs">Simulateurs</a><a href="#methode">Méthode</a><a href="#avis">Avis</a><a href="#actualites">Actualités</a><a href="conseils.html">Conseils</a><a href="#contact">Contact</a>
+      <a href="#financements">Crédit</a><a href="#assurances">Assurances</a><a href="#simulateurs">Simulateurs</a><a class="xl" href="#methode">Méthode</a><a class="xl" href="#avis">Avis</a><a href="conseils.html">Conseils</a><a href="#actualites">Actualités</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
+<div id="hdr-ph" aria-hidden="true"></div>
 
 <style>
 .hero{padding:72px 0 96px}
@@ -824,8 +839,20 @@ textarea{min-height:120px;resize:vertical}
 .cf h3{font-size:30px}.cf .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .cf .btn{width:100%}
 .dark .cf .mute{color:var(--mute)}#cf-out{display:none;gap:12px;border-top:1px solid var(--line);padding-top:18px}#cf-out.on{display:grid}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#cf-out .ok{font-weight:700;color:var(--navy)}
-#c-pjz{display:grid;gap:8px}#c-pjz[hidden]{display:none}#c-pj{padding:12px;cursor:pointer}#c-pj::file-selector-button{font:700 14px Manrope,sans-serif;border:0;border-radius:999px;background:var(--soft);color:var(--navy);padding:8px 14px;margin-right:12px;cursor:pointer}#c-pjt{color:var(--mute)}#c-pjt.trop{color:#b42318;font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cfz{display:grid;gap:16px;min-width:0}@media(max-width:520px){#cf-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#cf-tabs button{padding:6px 10px;font-size:14px;line-height:1.25;white-space:normal}}.cf .fichs{grid-template-columns:minmax(0,1fr)!important}#docf .btn.l2{width:auto;background:transparent;color:var(--navy);border:2px solid var(--navy);min-height:44px;justify-self:start;font-size:15px;padding:0 18px}.cftabs:empty{display:none}#docs-zone:empty{display:none}
+.cftabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;width:fit-content;max-width:100%}
+.cftabs button{min-height:48px;padding:0 20px;border:0;border-radius:13px;background:transparent;color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer}
+.cftabs button[aria-selected=true]{background:var(--gold);color:#1e2d4f}
+.cfz.onglets .cf h3{display:none}
+.cf input[type=file]{padding:12px;cursor:pointer}.cf input[type=file]::file-selector-button{font:700 14px Manrope,sans-serif;border:0;border-radius:999px;background:var(--soft);color:var(--navy);padding:8px 14px;margin-right:12px;cursor:pointer}
+.cf .fichs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.btn.l2{background:transparent;color:var(--navy);border:2px solid var(--navy);min-height:44px;justify-self:start;font-size:15px;padding:0 18px}
+#d-total{font-weight:700;color:var(--navy)}#d-total:empty{display:none}#d-total.trop{color:#b42318}#d-ok{font-weight:700;color:var(--navy)}
+.pieces{border:1px solid var(--line);border-radius:16px;padding:0 18px;background:var(--soft)}.pieces summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+.pieces ul{margin:0 0 10px;padding-left:20px;font-size:15px}.pieces p{font-size:15px;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:520px){.cf .fichs{grid-template-columns:minmax(0,1fr)}.cftabs button{padding:0 14px;font-size:15px}}#cf-out .ok{font-weight:700;color:var(--navy)}
 #cf-out pre{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:16px;font:500 15px/1.5 Manrope,sans-serif;margin:0}
 @media(max-width:940px){#contact .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.cf{padding:26px 20px}.cf .two{grid-template-columns:minmax(0,1fr)}.cc{padding:20px}}
@@ -838,8 +865,10 @@ textarea{min-height:120px;resize:vertical}
       <a class="cc cfg-tel" href="tel:0647171642"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b class="cfg-telt">06 47 17 16 42</b><span class="cfg-hor">Lundi au vendredi 9h–19h30, samedi 9h–12h30</span></span></a>
       <div class="cc"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span><b class="cfg-adr">137 rue Madeleine Brès, 34130 Mauguio</b><a class="cfg-iti" href="https://www.google.com/maps/dir/?api=1&amp;destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener">Voir l'itinéraire</a></span></div>
       <div class="cc"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></span><span><b>E-mail</b><span class="cfg-mails"><a href="mailto:Laurent@assurelo.fr" style="display:block;overflow-wrap:anywhere">Laurent@assurelo.fr</a><a href="mailto:contact@assurelo.fr" style="display:block;overflow-wrap:anywhere">contact@assurelo.fr</a></span></span></div>
-      <div id="cta-plus"><a class="cc" href="envoyer-documents.html"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg></span><span><b>Envoyer vos documents</b><span>Les pièces de votre dossier arrivent directement au cabinet</span></span></a><a class="cc" href="https://wa.me/33647171642" target="_blank" rel="noopener"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z"/></svg></span><span><b>WhatsApp</b><span>Écrivez-moi directement sur WhatsApp</span></span></a></div>
+      <div id="cta-plus"><a class="cc" href="https://wa.me/33647171642" target="_blank" rel="noopener"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z"/></svg></span><span><b>WhatsApp</b><span>Écrivez-moi directement sur WhatsApp</span></span></a></div>
     </div>
+    <div class="cfz" id="cfz">
+    <div class="cftabs" id="cf-tabs" role="tablist"><button type="button" role="tab" id="t-cf" aria-controls="cf" aria-selected="true">Demander à être rappelé</button><button type="button" role="tab" id="t-docf" aria-controls="docf" aria-selected="false">Envoyer des documents</button></div>
     <form class="cf" id="cf">
       <h3>Demander à être rappelé</h3>
       <div class="two"><label class="i">Nom et prénom<input id="c-nom" required autocomplete="name"></label><label class="i">Téléphone<input id="c-tel" type="tel" required autocomplete="tel"></label></div>
@@ -849,13 +878,59 @@ textarea{min-height:120px;resize:vertical}
         <label class="i">Quand vous rappeler ?<select id="c-quand"><option>Dès que possible</option><option>En matinée</option><option>Entre midi et deux</option><option>L'après-midi</option><option>En fin de journée</option><option>Le samedi matin</option></select></label>
       </div>
       <label class="i">Un mot sur votre projet<textarea id="c-msg" placeholder="Bien repéré, compromis signé, budget envisagé…"></textarea></label>
-      <div id="c-pjz" hidden><label class="i">Pièces jointes (facultatif)<input type="file" id="c-pj" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt"></label>
-      <p class="small" id="c-pjt" aria-live="polite">PDF, photos ou fichiers Office, jusqu'à 6 fichiers et 9,5 Mo au total.</p></div>
       <input type="checkbox" name="botcheck" id="c-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit" id="cf-btn">Demander à être rappelé</button>
-      <p class="small mute" id="cf-rgpd">Vos coordonnées servent uniquement à vous recontacter au sujet de votre projet. Votre demande nous est transmise par e-mail via le service Web3Forms, ou FormSubmit si vous joignez des documents (<a href="#mentions">en savoir plus</a>).</p>
+      <p class="small mute" id="cf-rgpd">Vos coordonnées servent uniquement à vous recontacter au sujet de votre projet. Votre demande nous est transmise par e-mail via le service Web3Forms (<a href="#mentions">en savoir plus</a>).</p>
       <div id="cf-out" aria-live="polite"></div>
     </form>
+    <div id="docs-zone"><form class="cf" id="docf" action="https://formsubmit.co/Laurent@assurelo.fr" method="POST" enctype="multipart/form-data">
+      <h3>Envoyer des documents</h3>
+      <p id="d-ok" hidden>Merci, vos documents sont bien envoyés. Ils arrivent directement dans ma boîte e-mail ; vous pouvez en ajouter d'autres ci-dessous.</p>
+      <input type="hidden" name="_subject" value="Documents reçus depuis assurelo.fr">
+      <input type="hidden" name="_next" value="https://assurelo.fr/?documents=ok#contact">
+      <input type="hidden" name="_template" value="table">
+      <div class="two"><label class="i">Nom et prénom<input name="Nom" id="d-nom" required autocomplete="name"></label>
+      <label class="i">Téléphone<input name="Telephone" type="tel" autocomplete="tel"></label></div>
+      <div class="two"><label class="i">E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label class="i">Votre projet<select name="Projet" id="d-proj"><optgroup label="Crédit"><option>Achat de résidence principale</option><option>Investissement locatif</option><option>Renégociation ou rachat de prêt</option><option>Regroupement de crédits</option><option>Assurance emprunteur</option></optgroup><optgroup label="Assurance des professionnels"><option>RC professionnelle</option><option>Assurance décennale</option><option>Flotte automobile</option></optgroup><optgroup label="Assurance des particuliers"><option>Assurance habitation</option><option>Assurance auto</option><option>Assurance moto</option><option>Assurance bateau</option></optgroup><option>Autre demande</option></select></label></div>
+      <details class="pieces"><summary>Quelles pièces envoyer ?</summary><p><b>Crédit immobilier ou rachat de prêt :</b></p><ul><li>Pièce d&#x27;identité en cours de validité et justificatif de domicile.</li><li>Trois derniers bulletins de salaire et deux derniers avis d&#x27;imposition.</li><li>Trois derniers relevés de tous vos comptes bancaires.</li><li>Justificatif de l&#x27;apport (relevé d&#x27;épargne) et, s&#x27;il est signé, le compromis de vente.</li><li>Pour un indépendant : les deux ou trois derniers bilans.</li></ul><p>Pour une assurance : votre contrat actuel ou ses conditions particulières, et selon le cas la carte grise et le relevé d&#x27;information (auto, moto), ou l&#x27;extrait Kbis et le relevé de sinistres (professionnels).</p></details>
+      <div class="fichs"><label class="i fich">Document 1<input type="file" name="Document_1" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt" required></label><label class="i fich">Document 2<input type="file" name="Document_2" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt"></label><label class="i fich">Document 3<input type="file" name="Document_3" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt"></label><label class="i fich">Document 4<input type="file" name="Document_4" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt"></label><label class="i fich">Document 5<input type="file" name="Document_5" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt"></label><label class="i fich">Document 6<input type="file" name="Document_6" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.odt"></label></div>
+      <button type="button" class="btn l2" id="d-plus" hidden>+ Ajouter un document</button>
+      <p class="small" id="d-total" aria-live="polite"></p>
+      <label class="i">Un mot pour accompagner l'envoi (facultatif)<textarea name="Message" rows="3"></textarea></label>
+      <button class="btn" type="submit" id="d-btn">Envoyer mes documents</button>
+      <p class="small mute">PDF, photos (JPG, PNG, HEIC) ou fichiers Office, 10 Mo au total par envoi : au-delà, faites plusieurs envois. Une vérification anti-robot peut vous être demandée. Vos documents servent uniquement à l'étude de votre dossier (<a href="#mentions">données personnelles</a>).</p>
+      <p class="small mute">Un souci pendant l'envoi ? Envoyez-les par e-mail à <a href="mailto:Laurent@assurelo.fr">Laurent@assurelo.fr</a> ou sur <a href="https://wa.me/33647171642" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </form>
+    <script>
+    (() => {
+      const z = document.getElementById("cfz"), f = document.getElementById("docf"), cf = document.getElementById("cf");
+      const tabs = [document.getElementById("t-cf"), document.getElementById("t-docf")];
+      const montre = docs => { cf.hidden = docs; f.hidden = !docs; tabs[0].setAttribute("aria-selected", !docs); tabs[1].setAttribute("aria-selected", docs); };
+      z.classList.add("onglets");
+      tabs[0].addEventListener("click", () => montre(false)); tabs[1].addEventListener("click", () => montre(true));
+      const q = new URLSearchParams(location.search);
+      montre(q.has("documents") || q.get("form") === "documents" || location.hash === "#documents");
+      if (q.get("documents") === "ok") document.getElementById("d-ok").hidden = false;
+      document.addEventListener("click", ev => { const a = ev.target.closest && ev.target.closest('a[href$="form=documents#contact"]');
+        if (a && (location.pathname.endsWith("/") || location.pathname.endsWith("index.html"))) { ev.preventDefault(); montre(true); document.getElementById("contact").scrollIntoView(); } });
+      const MAX = 9.5 * 1048576, info = document.getElementById("d-total"), plus = document.getElementById("d-plus");
+      const zones = [...f.querySelectorAll(".fich")];
+      zones.slice(1).forEach(x => x.hidden = true); plus.hidden = false;
+      plus.addEventListener("click", () => { const x = zones.find(y => y.hidden); if (x) { x.hidden = false; x.querySelector("input").focus(); } plus.hidden = !zones.some(y => y.hidden); });
+      const total = () => [...f.querySelectorAll("input[type=file]")].reduce((s, i) => s + [...i.files].reduce((a, b) => a + b.size, 0), 0);
+      const mo = v => v < 104858 ? "moins de 0,1 Mo" : (v / 1048576).toLocaleString("fr-FR", {maximumFractionDigits: 1}) + " Mo";
+      const maj = () => { const t = total(); info.classList.toggle("trop", t > MAX);
+        info.textContent = !t ? "" : t > MAX ? `Total : ${mo(t)}, au-delà du maximum de 9,5 Mo. Retirez un fichier et envoyez-le dans un second envoi.` : `Total : ${mo(t)} sur 9,5 Mo maximum.`; };
+      f.addEventListener("change", maj);
+      f.addEventListener("submit", ev => {
+        if (total() > MAX) { ev.preventDefault(); maj(); info.scrollIntoView({block: "center"}); return; }
+        f.querySelector("[name=_subject]").value = `Documents de ${document.getElementById("d-nom").value} – ${document.getElementById("d-proj").value}`;
+        const b = document.getElementById("d-btn"); b.textContent = "Envoi en cours…"; setTimeout(() => b.disabled = true, 0);
+      });
+    })();
+    </script></div>
+    </div>
   </div>
 </section>
 
@@ -878,7 +953,7 @@ footer{background:var(--navy);color:#e3e9f4;padding:64px 0 40px;border-top:5px s
         <a class="gbadge cfg-google" href="https://www.google.com/maps/search/?api=1&amp;query=Assurelo+137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener"><b class="cfg-note">5,0</b><i class="stars" aria-hidden="true">★★★★★</i><span class="cfg-nb">43 avis Google</span></a></div>
       <div><h4>Crédit</h4><a href="pret-immobilier.html">Prêt immobilier</a><a href="renegociation-pret-immobilier.html">Renégociation et rachat de prêt</a><a href="regroupement-de-credits.html">Regroupement de crédits</a><a href="assurance-emprunteur.html">Assurance emprunteur</a><a href="#simulateurs">Simulateurs de crédit</a></div>
       <div><h4>Assurances</h4><a href="assurance-rc-pro.html">Responsabilité civile professionnelle</a><a href="assurance-decennale.html">Assurance décennale</a><a href="assurance-flotte-automobile.html">Flotte automobile</a><a href="assurance-habitation.html">Assurance habitation</a><a href="assurance-auto.html">Assurance auto</a><a href="assurance-moto.html">Assurance moto</a><a href="assurance-bateau.html">Assurance bateau</a></div>
-      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="tel:0647171642">06 47 17 16 42</a><span class="cfg-mails"><a href="mailto:Laurent@assurelo.fr" style="display:block;overflow-wrap:anywhere">Laurent@assurelo.fr</a><a href="mailto:contact@assurelo.fr" style="display:block;overflow-wrap:anywhere">contact@assurelo.fr</a></span><a class="cfg-iti cfg-adr" href="https://www.google.com/maps/dir/?api=1&amp;destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener">137 rue Madeleine Brès, 34130 Mauguio</a><p class="cfg-hor" style="margin-bottom:10px">Lundi au vendredi 9h–19h30, samedi 9h–12h30</p><a href="qui-suis-je.html">Qui suis-je ?</a><a href="envoyer-documents.html">Envoyer vos documents</a><a href="conseils.html">Conseils pratiques</a><a href="actualites.html">Actualités</a><a href="#avis">Avis clients</a><a href="#mentions">Mentions légales</a></div>
+      <div><h4>Le cabinet</h4><a class="cfg-tel cfg-telt" href="tel:0647171642">06 47 17 16 42</a><span class="cfg-mails"><a href="mailto:Laurent@assurelo.fr" style="display:block;overflow-wrap:anywhere">Laurent@assurelo.fr</a><a href="mailto:contact@assurelo.fr" style="display:block;overflow-wrap:anywhere">contact@assurelo.fr</a></span><a class="cfg-iti cfg-adr" href="https://www.google.com/maps/dir/?api=1&amp;destination=137+rue+Madeleine+Br%C3%A8s+34130+Mauguio" target="_blank" rel="noopener">137 rue Madeleine Brès, 34130 Mauguio</a><p class="cfg-hor" style="margin-bottom:10px">Lundi au vendredi 9h–19h30, samedi 9h–12h30</p><a href="qui-suis-je.html">Qui suis-je ?</a><a href="./?form=documents#contact">Envoyer des documents</a><a href="conseils.html">Conseils pratiques</a><a href="actualites.html">Actualités</a><a href="#avis">Avis clients</a><a href="#mentions">Mentions légales</a></div>
     </div>
     <div class="legal" id="legal">
   <p id="mentions"><strong style="color:#fff">ASSURELO</strong> – Laurent BOYAJEAN, entrepreneur individuel – 137 rue Madeleine Brès, 34130 Mauguio – 06 47 17 16 42 – Laurent@assurelo.fr – RCS Montpellier 824 134 373.</p>
@@ -886,7 +961,7 @@ footer{background:var(--navy);color:#e3e9f4;padding:64px 0 40px;border-top:5px s
   <p>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent (article L.519-6 du Code monétaire et financier). Attention ! Un crédit coûte de l'argent et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Pour un crédit immobilier, l'emprunteur dispose d'un délai de réflexion de dix jours avant d'accepter l'offre de prêt ; si le prêt n'est pas obtenu, le vendeur doit rembourser les sommes versées.</p>
   <p>Réclamations : ASSURELO Service Réclamation, 137 rue Madeleine Brès, 34130 Mauguio, ou <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a>. Un accusé de réception vous est adressé sous 10 jours ouvrables maximum et une réponse dans un délai maximum de 2 mois. En cas de désaccord avec la réponse, ou sans réponse dans ce délai, vous pouvez saisir gratuitement le médiateur désigné par ENDYA, association professionnelle agréée par l'ACPR dont ASSURELO est adhérent :</p>
   <p>• Pour le crédit : <strong style="color:#fff">ANM Conso</strong> (Association Nationale des Médiateurs), 2 rue de Colmar, 94300 Vincennes – <a href="https://www.anm-conso.com" target="_blank" rel="noopener">anm-conso.com</a>.<br>• Pour l'assurance : <strong style="color:#fff">La Médiation de l'Assurance</strong>, TSA 50110, 75441 Paris Cedex 09 – <a href="https://www.mediation-assurance.org" target="_blank" rel="noopener">mediation-assurance.org</a>.</p>
-  <p>Données personnelles : conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement (UE) 2016/679 (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité des données vous concernant. Vous pouvez l'exercer par e-mail à <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a> ou par courrier à ASSURELO Service Contentieux, 137 rue Madeleine Brès, 34130 Mauguio. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).<span id="rgpd-plus"> Formulaire de demande de rappel : les informations que vous saisissez servent uniquement à répondre à votre demande, à votre initiative. Elles sont acheminées jusqu&#39;à la boîte e-mail du cabinet par le prestataire Web3Forms (Web3Creative, Inde), qui en garde une copie 30 jours au plus. Le cabinet les conserve au plus 3 ans après notre dernier échange si aucun contrat n&#39;est conclu. Envoi de documents : les fichiers et informations transmis par la page « Envoyer vos documents » ou joints au formulaire de rappel servent uniquement à l&#39;étude de votre dossier. Ils sont acheminés jusqu&#39;à la boîte e-mail du cabinet par le service FormSubmit, qui ne conserve pas les fichiers et garde les informations écrites 30 jours au plus. Le cabinet les conserve le temps nécessaire à votre dossier et au respect de ses obligations légales.</span></p>
+  <p>Données personnelles : conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement (UE) 2016/679 (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité des données vous concernant. Vous pouvez l'exercer par e-mail à <a href="mailto:reclamations@assurelo.fr">reclamations@assurelo.fr</a> ou par courrier à ASSURELO Service Contentieux, 137 rue Madeleine Brès, 34130 Mauguio. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).<span id="rgpd-plus"> Formulaire de demande de rappel : les informations que vous saisissez servent uniquement à répondre à votre demande, à votre initiative. Elles sont acheminées jusqu&#39;à la boîte e-mail du cabinet par le prestataire Web3Forms (Web3Creative, Inde), qui en garde une copie 30 jours au plus. Le cabinet les conserve au plus 3 ans après notre dernier échange si aucun contrat n&#39;est conclu. Envoi de documents : les fichiers et informations transmis par le formulaire « Envoyer des documents » servent uniquement à l&#39;étude de votre dossier. Ils sont acheminés jusqu&#39;à la boîte e-mail du cabinet par le service FormSubmit, qui ne conserve pas les fichiers et garde les informations écrites 30 jours au plus. Le cabinet les conserve le temps nécessaire à votre dossier et au respect de ses obligations légales.</span></p>
   <p>Éditeur et directeur de la publication : Laurent BOYAJEAN. Hébergeur : GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – +1 877 448 4820. Les taux affichés sont des moyennes publiées par les sources citées et ne constituent pas une offre de prêt.</p></div>
   </div>
 </footer>
@@ -903,7 +978,6 @@ const CONFIG = {
   email: "Laurent@assurelo.fr",
   email2: "contact@assurelo.fr",
   web3forms: /*W3F*/"941c625a-d592-4ca0-bb63-cbc542d03e5c"/*FIN*/, /* clé Web3Forms : réglée dans _outils/contenu_plus.py */
-  documents: /*DOC*/"Laurent@assurelo.fr"/*FIN*/, /* adresse FormSubmit pour les pièces jointes : réglée dans _outils/contenu_plus.py */
   note: "5,0", avis: 43,
   orias: "17000527", siren: "824 134 373", mediateur: "ANM Conso (crédit) et La Médiation de l'Assurance (assurance), via ENDYA", hebergeur: "GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – +1 877 448 4820",
   reclamations: "reclamations@assurelo.fr",
@@ -997,7 +1071,13 @@ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 secs.forEach(s => spy.observe(s));
 const bcolBox = $(".bcol"), mePhoto = $(".hdr .me");
 new ResizeObserver(() => { mePhoto.style.height = bcolBox.offsetHeight + "px"; }).observe(bcolBox);
-const hdr = $("header"); addEventListener("scroll", () => hdr.classList.toggle("sc", scrollY > 60), {passive: true});
+/* Bandeau du haut : fixe, il se réduit en petit bandeau (comme sur les autres pages) dès qu'on fait défiler */
+const hdr = $("header"), hph = $("#hdr-ph");
+const hMesure = () => { const sc = hdr.classList.contains("sc"); if (sc) hdr.classList.remove("sc"); hph.style.height = hdr.offsetHeight + "px"; if (sc) hdr.classList.add("sc"); };
+hdr.classList.add("fx"); hMesure(); addEventListener("resize", hMesure); addEventListener("load", hMesure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(hMesure);
+let hSc = false; const hMaj = () => { const y = scrollY; if (!hSc && y > 80) { hSc = true; hdr.classList.add("sc"); } else if (hSc && y < 20) { hSc = false; hdr.classList.remove("sc"); } };
+addEventListener("scroll", hMaj, {passive: true}); hMaj();
 for (let i = BANKS.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [BANKS[i], BANKS[j]] = [BANKS[j], BANKS[i]]; }
 $("#banks").innerHTML = [...BANKS, ...BANKS].map((n, i) => `<span${i >= BANKS.length ? ' aria-hidden="true"' : ""}>${esc(n)}</span>`).join("");
 $("#strip").innerHTML = [...STRIP, ...STRIP].map(s => `<span>${esc(s)}</span>`).join("");
@@ -1138,37 +1218,11 @@ $("#s-dur").addEventListener("change", () => { setRates(); calc(); });
 $("#simf").addEventListener("input", calc);
 
 /* ——— Formulaire : envoi direct par Web3Forms si une clé est réglée, sinon message préparé ——— */
-if (CONFIG.documents && $("#c-pjz")) {
-  $("#c-pjz").hidden = false;
-  $("#c-pj").addEventListener("change", () => { const fs = [...$("#c-pj").files], tot = fs.reduce((a, f) => a + f.size, 0), el = $("#c-pjt");
-    const mo = v => v < 104858 ? "moins de 0,1\u00a0Mo" : (v / 1048576).toLocaleString("fr-FR", {maximumFractionDigits: 1}) + "\u00a0Mo";
-    el.classList.toggle("trop", fs.length > 6 || tot > 9.5 * 1048576);
-    el.textContent = !fs.length ? "PDF, photos ou fichiers Office, jusqu'à 6 fichiers et 9,5 Mo au total." : fs.length > 6 ? `${fs.length} fichiers : 6 au maximum par envoi.` : tot > 9.5 * 1048576 ? `Total : ${mo(tot)}, au-delà du maximum de 9,5\u00a0Mo.` : `${fs.length} fichier${fs.length > 1 ? "s" : ""}, ${mo(tot)} sur 9,5\u00a0Mo maximum.`; });
-}
 $("#cf").addEventListener("submit", async e => {
   e.preventDefault();
   const proj = $("#c-proj").value, out = $("#cf-out"), btn = $("#cf-btn");
   const t = `Demande de rappel – ${proj}\n\nNom : ${$("#c-nom").value}\nTéléphone : ${$("#c-tel").value}\nE-mail : ${$("#c-mail").value}\nÀ rappeler : ${$("#c-quand").value}\n\n${$("#c-msg").value}`;
   let echec = false;
-  const pj = $("#c-pj") ? [...$("#c-pj").files] : [];
-  if (pj.length && CONFIG.documents) {
-    /* Avec pièces jointes : envoi classique vers FormSubmit, qui transmet les fichiers par e-mail */
-    if ($("#c-hp").checked) return;
-    const tot = pj.reduce((a, f) => a + f.size, 0);
-    if (pj.length > 6 || tot > 9.5 * 1048576) { $("#c-pjt").textContent = "Trop de fichiers ou plus de 9,5 Mo au total : envoyez le reste depuis la page « Envoyer vos documents »."; $("#c-pjt").classList.add("trop"); return; }
-    const f2 = document.createElement("form");
-    f2.action = "https://formsubmit.co/" + encodeURIComponent(CONFIG.documents); f2.method = "POST"; f2.enctype = "multipart/form-data"; f2.hidden = true;
-    const champ = (n, v) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; f2.appendChild(i); };
-    champ("_subject", "Demande de rappel – " + proj + " (avec documents)"); champ("_next", "https://assurelo.fr/documents-recus.html"); champ("_template", "table");
-    champ("Nom", $("#c-nom").value); champ("Telephone", $("#c-tel").value); champ("email", $("#c-mail").value);
-    champ("Projet", proj); champ("A_rappeler", $("#c-quand").value); champ("Message", $("#c-msg").value);
-    try {
-      pj.forEach((f, k) => { const i = document.createElement("input"); i.type = "file"; i.name = "Document_" + (k + 1); const dt = new DataTransfer(); dt.items.add(f); i.files = dt.files; f2.appendChild(i); });
-    } catch { $("#c-pjt").textContent = "Votre navigateur ne permet pas de joindre les fichiers ici : utilisez la page « Envoyer vos documents »."; $("#c-pjt").classList.add("trop"); return; }
-    document.body.appendChild(f2); btn.disabled = true; btn.textContent = "Envoi en cours…";
-    if (window.goatcounter && goatcounter.count) goatcounter.count({path: "formulaire-documents", title: "Formulaire avec documents", event: true});
-    f2.submit(); return;
-  }
   if (CONFIG.web3forms) {
     btn.disabled = true; btn.textContent = "Envoi en cours…";
     try {

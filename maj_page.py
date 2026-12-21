@@ -171,7 +171,7 @@ def llms(D, archive):
           "", "## Pages utiles", "",
           f"- [Qui suis-je ?]({B}qui-suis-je.html) : Laurent Boyajean, son métier, ses engagements et ses agréments.",
           f"- [Conseils pratiques]({B}conseils.html)",
-          f"- [Envoyer vos documents]({B}envoyer-documents.html) : formulaire pour transmettre les pièces d'un dossier au cabinet (10 Mo par envoi).",
+          f"- [Envoyer des documents]({B}?form=documents#contact) : formulaire de la page d'accueil, à côté de la demande de rappel, pour transmettre les pièces d'un dossier (10 Mo par envoi).",
           f"- [Questions fréquentes]({B}#faq)",
           f"- [Toutes les actualités]({B}actualites.html)",
           f"- [Demande de rappel]({B}#contact)",
@@ -193,8 +193,6 @@ def plan_du_site(D, archive):
     urls += [(f"{B}{s['slug']}.html", D["maj"]) for s in SIMULATEURS]
     urls += [(f"{B}{g['slug']}.html", D["maj"] if g["dynamique"] else MAJ_PLUS) for g in GUIDES]
     urls += [(B + "conseils.html", MAJ_PLUS), (f"{B}{APROPOS['slug']}.html", MAJ_PLUS)]
-    if GP.reglages()["documents"]:
-        urls.append((B + "envoyer-documents.html", MAJ_PLUS))
     urls.append((B + "actualites.html", archive[0]["date"] if archive else D["maj"]))
     urls += [(f"{B}actualites/{a['slug']}.html", a.get("modifie") or a["date"]) for a in archive]
     lignes = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
@@ -206,6 +204,8 @@ def maj_reglages(html):
     et les colonnes du pied de page communes à toutes les pages."""
     R = GP.reglages()
     html = set_inner(html, "cta-plus", GP.cartes_contact_plus())
+    html = set_inner(html, "cf-tabs", GP.onglets_contact())
+    html = set_inner(html, "docs-zone", GP.form_documents())
     html = set_inner(html, "cf-rgpd", GP.mention_formulaire())
     plus = GP.rgpd_plus()
     html = set_inner(html, "rgpd-plus", (" " + esc(plus)) if plus else "")
@@ -213,8 +213,7 @@ def maj_reglages(html):
     html = set_inner(html, "pied-cols", cols)
     html, k1 = re.subn(r"<!--STATS-->.*?<!--/STATS-->", lambda _: "<!--STATS-->" + GP.stats_html() + "<!--/STATS-->", html, count=1, flags=re.S)
     html, k2 = re.subn(r'/\*W3F\*/".*?"/\*FIN\*/', lambda _: '/*W3F*/' + json.dumps(R["web3forms"]) + '/*FIN*/', html, count=1)
-    html, k3 = re.subn(r'/\*DOC\*/".*?"/\*FIN\*/', lambda _: '/*DOC*/' + json.dumps(R["documents"]) + '/*FIN*/', html, count=1)
-    if k1 != 1 or k2 != 1 or k3 != 1:
+    if k1 != 1 or k2 != 1:
         sys.exit("Repère STATS ou W3F introuvable dans index.html. Rien n'a été modifié.")
     return html
 
@@ -273,13 +272,12 @@ def main():
     for x in GUIDES:
         fichiers[x["slug"] + ".html"] = GP.page_guide(x, D)
     fichiers["conseils.html"] = GP.page_sommaire(archive)
-    fichiers["guides.html"] = GP.page_ancienne_adresse()
+    fichiers["guides.html"] = GP.page_redirection("conseils.html", "Conseils pratiques")
     fichiers[APROPOS["slug"] + ".html"] = GP.page_apropos()
-    if GP.page_documents():
-        fichiers["envoyer-documents.html"] = GP.page_documents()
-        fichiers["documents-recus.html"] = GP.page_documents_recus()
+    fichiers["envoyer-documents.html"] = GP.page_redirection("./?form=documents#contact", "Envoyer des documents")
+    fichiers["documents-recus.html"] = GP.page_redirection("./?documents=ok#contact", "Documents envoyés")
     for f, txt in fichiers.items():
-        if f.endswith(".html") and ("</html>" not in txt or (len(txt) < 2000 and f != "guides.html")):
+        if f.endswith(".html") and ("</html>" not in txt or (len(txt) < 2000 and f not in ("guides.html", "envoyer-documents.html", "documents-recus.html"))):
             sys.exit(f"Page {f} anormale. Rien n'a été modifié.")
 
     os.makedirs(P("actualites"), exist_ok=True)

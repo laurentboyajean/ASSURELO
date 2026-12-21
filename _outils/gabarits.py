@@ -152,12 +152,19 @@ def tete(titre, desc, url, r, ld_obj, og_type="website"):
 """
 
 
-def entete(r):
+def entete(r, actif=None):
+    """Petit bandeau du haut des pages intérieures (même menu que le bandeau réduit de l'accueil)."""
     h = accueil(r)
+    menu = [("Crédit", f"{h}#financements", "credit"), ("Assurances", f"{h}#assurances", "assurances"),
+            ("Simulateurs", f"{h}#simulateurs", "simulateurs"), ("Conseils", f"{r}conseils.html", "conseils"),
+            ("Actualités", f"{r}actualites.html", "actualites"), ("Qui suis-je ?", f"{r}qui-suis-je.html", "moi"),
+            ("Contact", f"{h}#contact", None)]
+    ON = ' class="on" aria-current="page"'
+    liens = "".join(f'<a href="{href}"{ON if actif and cle == actif else ""}>{e(lib)}</a>' for lib, href, cle in menu)
     return f"""<header class="top">
   <div class="w hd">
     <a class="lg" href="{h}"><img src="{r}logo.png" alt="Assurelo, assurances et crédits" width="518" height="274"></a>
-    <nav aria-label="Menu principal"><a href="{h}#financements">Crédit</a><a href="{h}#assurances">Assurances</a><a href="{h}#simulateurs">Simulateurs</a><a href="{r}conseils.html">Conseils</a><a href="{r}actualites.html">Actualités</a><a href="{r}qui-suis-je.html">Qui suis-je ?</a><a href="{h}#contact">Contact</a></nav>
+    <nav aria-label="Menu principal">{liens}</nav>
     <a class="btn g tel" href="{SITE['tel_href']}">{TEL_SVG}<span>{SITE['tel']}</span></a>
   </div>
 </header>
@@ -262,7 +269,7 @@ def page_service(p):
         return '<section class="bloc"%s>%s%s</section>' % (ident, titre_s, blocs_html(s["blocs"], r))
     sections = "\n".join(section(s) for s in p["sections"])
     liens = "".join(carte_service(PAR_SLUG[s], r) for s in p["liens"])
-    return (tete(p["titre"], p["desc"], url, r, graph) + entete(r) + f"""<main>
+    return (tete(p["titre"], p["desc"], url, r, graph) + entete(r, "credit" if p["groupe"] == "credit" else "assurances") + f"""<main>
 <section class="hero2">
   <div class="w">
     <nav class="fil" aria-label="Fil d'Ariane"><a href="./">Accueil</a><span aria-hidden="true">›</span><a href="./{ancre}">{e(groupe)}</a><span aria-hidden="true">›</span><span aria-current="page">{e(p['court'])}</span></nav>
@@ -306,7 +313,7 @@ def page_actualites(archive):
             {"@type": "ListItem", "position": 2, "name": "Actualités", "item": url}]},
     ]}
     cartes = "".join(carte_article(a, r) for a in archive) or "<p>Les premiers articles arrivent bientôt.</p>"
-    return (tete(titre, desc, url, r, graph) + entete(r) + f"""<main>
+    return (tete(titre, desc, url, r, graph) + entete(r, "actualites") + f"""<main>
 <section class="hero2">
   <div class="w">
     <nav class="fil" aria-label="Fil d'Ariane"><a href="./">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Actualités</span></nav>
@@ -342,7 +349,7 @@ def page_article(a):
     srcs = "".join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s.get("nom") or s["url"])}</a></li>'
                    for s in a.get("sources") or [] if str(s.get("url", "")).startswith("https://"))
     srcs = f'<aside class="srcs"><b>Sources</b><ul>{srcs}</ul></aside>' if srcs else ""
-    return (tete(titre, a["chapo"], url, r, graph, "article") + entete(r) + f"""<main>
+    return (tete(titre, a["chapo"], url, r, graph, "article") + entete(r, "actualites") + f"""<main>
 <section class="hero2 art">
   <div class="w">
     <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><a href="../actualites.html">Actualités</a></nav>

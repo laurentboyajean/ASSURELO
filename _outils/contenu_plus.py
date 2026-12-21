@@ -142,7 +142,7 @@ GUIDES = [
             ]),
             dict(h="3. Préparer votre dossier de prêt", blocs=[
                 ("p", "Les banques demandent en général : pièce d'identité, trois derniers bulletins de salaire, deux derniers avis d'imposition, trois derniers relevés de compte et justificatif d'apport. Pour un indépendant, ajoutez les deux ou trois derniers bilans."),
-                ("p", "Des comptes bien tenus pendant les mois qui précèdent la demande, sans découvert, rassurent la banque. Vous pouvez me transmettre vos pièces depuis la page [Envoyer vos documents](envoyer-documents.html)."),
+                ("p", "Des comptes bien tenus pendant les mois qui précèdent la demande, sans découvert, rassurent la banque. Vous pouvez me transmettre vos pièces depuis le formulaire [Envoyer des documents](./?form=documents#contact) de la page d'accueil."),
             ]),
             dict(h="4. Signer le compromis de vente", blocs=[
                 ("ul", ["Faites inscrire une condition suspensive d'obtention de prêt, avec le montant, la durée et le taux maximal. Sa durée est d'au moins un mois.",
