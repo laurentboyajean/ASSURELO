@@ -269,7 +269,7 @@ APROPOS = dict(
         ]),
         dict(h="Mes agréments", blocs=[
             ("ul", ["Courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA), immatriculé à l'ORIAS sous le n° 17 000 527, vérifiable sur [orias.fr](https://www.orias.fr).",
-                    "Mandataire (MIOBSP) de FBS CONSULTING pour le regroupement de crédits.",
+                    "Mandataire (MIOBSP) pour le regroupement de crédits.",
                     "Adhérent d'ENDYA, association professionnelle agréée par l'ACPR, qui désigne les médiateurs en cas de litige.",
                     "Responsabilité civile professionnelle et garantie financière conformes au Code des assurances.",
                     "Formation continue chaque année en crédit immobilier et en distribution d'assurance, comme la loi l'impose."]),

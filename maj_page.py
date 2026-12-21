@@ -159,7 +159,7 @@ def llms(D, archive):
          "- Horaires : du lundi au vendredi de 9 h à 19 h 30, le samedi de 9 h à 12 h 30",
          "- Secteur : Mauguio (dont Carnon), Montpellier, " + ", ".join(COMMUNES[1:]) + ", tout l'Hérault et au-delà (suivi possible par téléphone, e-mail ou visio)",
          "- Avis clients : 5,0 sur 5 sur Google (43 avis)",
-         "- Statut : courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA), immatriculé à l'ORIAS sous le n° 17 000 527 (vérifiable sur orias.fr) ; mandataire (MIOBSP) de FBS CONSULTING pour le regroupement de crédits ; adhérent de l'association professionnelle ENDYA",
+         "- Statut : courtier en opérations de banque et en services de paiement (COBSP) et courtier en assurance (COA), immatriculé à l'ORIAS sous le n° 17 000 527 (vérifiable sur orias.fr) ; mandataire (MIOBSP) pour le regroupement de crédits ; adhérent de l'association professionnelle ENDYA",
          "- SIREN : 824 134 373 (RCS Montpellier)",
          f"- Site : {B}", ""]
     for g in ("credit", "pro", "part"):
