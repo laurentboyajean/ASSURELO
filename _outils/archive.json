@@ -21,7 +21,9 @@
     "url": "https://www.mysweetimmo.com/2026/09/29/credit-immobilier-le-taux-dusure-passe-a-540/"
    }
   ],
-  "slug": "2026-12-16-taux-d-usure-pourquoi-certains-dossiers-se-retrouvent-bloques"
+  "service": "pret-immobilier",
+  "slug": "2026-12-16-taux-d-usure-pourquoi-certains-dossiers-se-retrouvent-bloques",
+  "modifie": "2026-12-21"
  },
  {
   "cat": "Taux",
@@ -45,7 +47,9 @@
     "url": "https://journaldeleconomie.fr/immobilier-les-taux-de-credit-progressent-au-quatrieme-trimestre-2026/"
    }
   ],
-  "slug": "2026-12-16-credit-immobilier-la-hausse-des-taux-s-accelere-en-fin-d-annee"
+  "service": "pret-immobilier",
+  "slug": "2026-12-16-credit-immobilier-la-hausse-des-taux-s-accelere-en-fin-d-annee",
+  "modifie": "2026-12-21"
  },
  {
   "cat": "Assurance",
@@ -69,6 +73,8 @@
     "url": "https://www.quechoisir.org/conseils-assurance-emprunteur-questions-reponses-sur-la-resiliation-annuelle-n50208/"
    }
   ],
-  "slug": "2026-12-16-assurance-emprunteur-changer-de-contrat-pour-alleger-son-pret"
+  "service": "assurance-emprunteur",
+  "slug": "2026-12-16-assurance-emprunteur-changer-de-contrat-pour-alleger-son-pret",
+  "modifie": "2026-12-21"
  }
 ]

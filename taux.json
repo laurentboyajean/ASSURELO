@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-16",
+  "maj": "2026-12-21",
   "marche": {
     "mois": "décembre 2026",
     "texte": "Taux nominaux moyens du marché, hors assurance, relevés début décembre 2026. Indicatifs et non contractuels.",
@@ -55,15 +55,21 @@
     ]
   },
   "bce": {
-    "depot": 2.50,
-    "depuis": "16 septembre 2026",
-    "note": "Prochaine décision le 17 décembre 2026 : une hausse à 2,75 % est largement attendue.",
-    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.fr.html"
+    "depot": 2.75,
+    "depuis": "23 décembre 2026",
+    "note": "Hausse de 0,25 point décidée le 17 décembre 2026, la BCE jugeant le choc énergétique plus durable que prévu. Prochaine réunion le 4 février 2027.",
+    "url": "https://www.banque-france.fr/fr/communiques-de-presse/decisions-de-politique-monetaire-29"
   },
-  "oat": null,
+  "oat": {
+    "valeur": 4.52,
+    "date": "18 décembre 2026",
+    "source": "Trading Economics",
+    "url": "https://fr.tradingeconomics.com/france/government-bond-yield"
+  },
   "articles": [
     {
       "cat": "Taux",
+      "service": "pret-immobilier",
       "date": "2026-12-16",
       "lecture": "3 min",
       "titre": "Crédit immobilier : la hausse des taux s'accélère en fin d'année",
@@ -81,6 +87,7 @@
     },
     {
       "cat": "Banques",
+      "service": "pret-immobilier",
       "date": "2026-12-16",
       "lecture": "3 min",
       "titre": "Taux d'usure : pourquoi certains dossiers se retrouvent bloqués",
@@ -98,6 +105,7 @@
     },
     {
       "cat": "Assurance",
+      "service": "assurance-emprunteur",
       "date": "2026-12-16",
       "lecture": "3 min",
       "titre": "Assurance emprunteur : changer de contrat pour alléger son prêt",
