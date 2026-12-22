@@ -101,8 +101,33 @@ def service_article(a):
     return SERVICE_PAR_RUBRIQUE.get(str(a.get("cat", "")).lower(), "pret-immobilier")
 
 
+CLES_DATE = ("dateModified", "datePublished", "dateCreated")
+
+
+def date_heure(d):
+    """« 2026-12-21 » -> « 2026-12-21T09:00:00+01:00 » (heure de Paris) : Google veut une date ET une heure."""
+    if not isinstance(d, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+        return d
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        dec = datetime.fromisoformat(d + "T09:00:00").replace(tzinfo=ZoneInfo("Europe/Paris")).strftime("%z")
+        dec = dec[:3] + ":" + dec[3:]
+    except Exception:
+        dec = "+01:00"
+    return f"{d}T09:00:00{dec}"
+
+
+def _dates(o):
+    if isinstance(o, dict):
+        return {k: (date_heure(v) if k in CLES_DATE else _dates(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_dates(x) for x in o]
+    return o
+
+
 def ld(obj):
-    return json.dumps(obj, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return json.dumps(_dates(obj), ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
 def icone(path, cls=""):

@@ -256,7 +256,7 @@ def main():
     if k != 1:
         sys.exit("Repère FALLBACK introuvable. Rien n'a été modifié.")
     neuf = maj_reglages(neuf)
-    neuf, k = re.subn(r'"dateModified": "\d{4}-\d{2}-\d{2}"', f'"dateModified": "{D["maj"]}"', neuf, count=1)
+    neuf, k = re.subn(r'"dateModified": "\d{4}-\d{2}-\d{2}(T[0-9:+-]+)?"', f'"dateModified": "{G.date_heure(D["maj"])}"', neuf, count=1)
     if k != 1 or "</html>" not in neuf or len(neuf) < 0.8 * len(html):
         sys.exit("Résultat inattendu. Rien n'a été modifié.")
 
